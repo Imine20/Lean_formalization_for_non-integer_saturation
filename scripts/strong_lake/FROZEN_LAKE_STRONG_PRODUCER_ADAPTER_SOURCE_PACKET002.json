@@ -1,0 +1,28 @@
+{
+  "schema": "PUBLIC_FRESH_LAKE_STRONG_PRODUCER_ADAPTER_SOURCE_PACKET_V2",
+  "UTC": "2026-10-19T12:51:41.130153+00:00",
+  "Source_only": true,
+  "execution_release": false,
+  "review_pass": null,
+  "author_AST_and_exact_text_only": true,
+  "author_candidate_Lean_Lake_WSL_compiler_guard_proof_execution": false,
+  "author_opaque_object_hash": false,
+  "base_audit_source_packet_sha256": "adcbdcbd2711063f1102f2893ad6df943b0dc452a444ce73e3b6d18a30eb66d9",
+  "base_driver_source_sha256": "9f5efed8d6ad5ab0c7ab2740913e57bd50fd8b5951e54e9d9c120719e6a8df5a",
+  "Lake_producer_Source_packet_sha256": "19b68c9c53f802e33deac5756041299204d87fa7e77d320e5a633da579b153a5",
+  "Lake_producer_interface_sha256": "006810fe2ba3f37c296d4ce9256498f043c1c8b2ec657d0d1a6e59e7ff407f07",
+  "file_sha256": {
+    "strong_audit_v2.py": "a21c29ed916886569eb28b0382f28e9e620ac1a06876ed408edaf46a633de7fa",
+    "EXACT_BASELINE_TO_LAKE_PRODUCER_ADAPTER.diff": "cdc5b4173e32f510b41f44ffd086544f8182627ad24fc8000f3c0b3d2495848e",
+    "README.md": "50dbe0f20ab1a15de9c63c203e32e11ba464ce9f84d7d5463f21bef8215cb33e",
+    "SOURCE_ONLY_QA.json": "1d87123d2984411895133fb8ea80c336faac35ea8e1b8a990d08a187195205b4"
+  },
+  "input_BUILD_RESULT_schema": "FRESH_PUBLIC772_LAKE_PROJECT_BUILD_RESULT_V1",
+  "output_STRONG_RESULT_schema": "PUBLIC_FRESH_WHOLE772_STRONG_AUDIT_RESULT_V2",
+  "unchanged_functions": 22,
+  "fresh_strong_21_reference_kernel_and4body_obligations_unchanged": true,
+  "no_per_module_wait_fabrication": true,
+  "actual_build_result": null,
+  "actual_strong_audit_result": null,
+  "whole_source_acceptance": false
+}

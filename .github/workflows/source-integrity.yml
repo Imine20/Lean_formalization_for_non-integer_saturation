@@ -1,0 +1,23 @@
+name: Source integrity
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fresh-checkout:
+    name: Fresh checkout and exact source manifest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify all source and release hashes
+        run: python3 -B scripts/verify_source_manifest.py --release-manifest
+      - name: Record scope
+        run: |
+          echo 'This job checks a fresh checkout and exact source bytes.'
+          echo 'Full Lean compilation and independent replay have separate run receipts and commands.'

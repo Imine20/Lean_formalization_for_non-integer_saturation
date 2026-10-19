@@ -1,0 +1,70 @@
+{
+  "RawOLeanReconciliation.lean": {
+    "original_sha256": "31cccea644ecd4cf91bb40f1d9b510b5c3bfdb3c302bc5c8f5a68bb783dcfc82",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/source/RawOLeanReconciliation.lean"
+  },
+  "RawOLeanClosure.lean": {
+    "original_sha256": "190e717931f01df656a10b9c4229b31f4bda713096edc3d12b1c93d43f3ede35",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/source/RawOLeanClosure.lean"
+  },
+  "OfficialReplayModuleBatches.lean": {
+    "original_sha256": "8708f9ef55d1142a139066f705644e4e23cb8b69efb423d9aa5ccc8a533ea0b3",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/source/OfficialReplayModuleBatches.lean"
+  },
+  "ReplayControlsAndAxioms753.lean": {
+    "original_sha256": "604a07802199056cfa4b18bb397991b6596cd049a197772b621f263cc3c6f5ce",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/source/ReplayControlsAndAxioms753.lean"
+  },
+  "ProjectionReferenceV2.lean": {
+    "original_sha256": "735da121ef553fd2c75cc62ce61b3989ec4ffb0d2609425374eca1fbdd692a97",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/source/ProjectionReferenceV2.lean"
+  },
+  "ImportedRawReachableV2.lean": {
+    "original_sha256": "9d6faadb7edd884e2176a445e39d85766532684831131168e0f6712ec3c7ba39",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/source/ImportedRawReachableV2.lean"
+  },
+  "Operator30PartsProbe.lean": {
+    "original_sha256": "207cb347a76664e15c9d6f1c8876d3eb7e87ec40b7a1955bee90f73a14a0fd17",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/source/Operator30PartsProbe.lean"
+  },
+  "Std3Containment.lean": {
+    "original_sha256": "0b4ccc27e8192d984f75bf99d2ac5503d3ad753b7e52c463635b697e375292de",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/production006/Std3Containment.lean"
+  },
+  "SingleEnvironmentRaw.lean": {
+    "original_sha256": "1135160a654d4a71181bdffa1b15d021b79469ec935c6412ab481840769fdbb8",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/production006/SingleEnvironmentRaw.lean"
+  },
+  "CanonicalCompleteWitness.lean": {
+    "original_sha256": "073c7be3b6b33d7cdf88f1385d1e95840697a6e4cc284580766f3cf65f5072a0",
+    "portable_delta": "Qualified realpath roots replace hardcoded E realm; global complete-part count actual inventory, all module/part/CI gates retained",
+    "byte_identical": false,
+    "reviewed_algorithm_origin_role": "accepted-source/production006/CanonicalCompleteWitness.lean"
+  },
+  "SingleEnvironmentContext.lean": {
+    "original_sha256": "72bfd251d608c95e2eefcde74c3bd43eae8fe683ca82dcbc90b4125836b3bd0d",
+    "portable_delta": "Only E realm -> qualified explicitroots gate",
+    "byte_identical": false,
+    "reviewed_algorithm_origin_role": "accepted-source/production010/SingleEnvironmentContext.lean"
+  },
+  "FullImportedBody.lean": {
+    "original_sha256": "b0073896ca55cccb6b9de156b9e7645de751e7ec83f8eafe5cf27f6fb8489341",
+    "byte_identical": true,
+    "reviewed_algorithm_origin_role": "accepted-source/import_body_full002/FullImportedBody.lean"
+  },
+  "PortableOwnerKernel.lean": {
+    "original_sha256": "a3031002869ce27bb78bfb99ba2ab0aaa3c42dcff01021e34f84a2780150c91a",
+    "byte_identical": false,
+    "portable_delta": "Fixed3owner/count parameterization; existing CanonicalCompleteWitness+typedRAW added to originalreference; same officialownerreplay/fullCIassertion, plus existing complete-body scanner phase. No historical certificate reuse.",
+    "reviewed_algorithm_origin_role": "accepted-source/owner_pilot002/OwnerKernelPilot.lean"
+  }
+}

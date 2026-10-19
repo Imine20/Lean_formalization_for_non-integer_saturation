@@ -1,0 +1,9 @@
+.lake/
+verification_results/
+__pycache__/
+*.pyc
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.trace

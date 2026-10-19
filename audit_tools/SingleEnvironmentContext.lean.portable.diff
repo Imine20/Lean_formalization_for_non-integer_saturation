@@ -1,0 +1,13 @@
+--- reviewed/SingleEnvironmentContext.lean
++++ portable/SingleEnvironmentContext.lean
+@@ -50,9 +50,7 @@
+     unless actualParts.map (fun p => p.toString) == expectedParts do
+       throw <| IO.userError s!"Complete serialized parts differ: {mod}"
+     for p in actualParts do
+-      let real ← IO.FS.realPath p
+-      unless real.toString.startsWith "/mnt/e/" do
+-        throw <| IO.userError "Qualified part escaped immutable E input realm"
++      CanonicalCompleteWitness.qualifiedPart p probe
+ 
+ def checkProjectHeaders (raw : IndependentRawOLean.Result) (headers : Array Json)
+     (projectUniverse : Array Name) : IO Unit := do
