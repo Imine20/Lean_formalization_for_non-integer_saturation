@@ -1,0 +1,108 @@
+--- driver_source005/strong_audit435.py
++++ driver_source006/strong_audit435.py
+@@ -11,6 +11,7 @@
+ from pathlib import Path
+ import resource
+ import signal
++import stat
+ import subprocess
+ import sys
+ import time
+@@ -22,6 +23,9 @@
+ CLAIMED_OUTPUT = None
+ NAMESPACE_EXTRA_ROOTS = []
+ HOST_STOP_MARKER = None
++TASK_CLEAN_INPUT_CACHE = False
++TASK_CACHE_CONTENT_ROOTS = ()
++TASK_CACHE_WORKSPACE_ROOT = None
+ LEAN_NAMES = ['Native435ScopeContract', 'RawOLeanReconciliation', 'RawOLeanClosure',
+               'OfficialReplayModuleBatches', 'ReplayControlsAndAxioms753', 'ProjectionReferenceV2',
+               'ImportedRawReachableV2', 'Std3Containment', 'SingleEnvironmentRaw',
+@@ -39,7 +43,13 @@
+ def read(path):
+     p = Path(path)
+     need(p.stat().st_size <= 512 * 1024 ** 2, "Oversized JSON: " + str(p))
+-    return json.loads(p.read_text(encoding="utf-8"))
++    if not TASK_CLEAN_INPUT_CACHE:
++        return json.loads(p.read_text(encoding="utf-8"))
++    # Match Path.read_text exactly: strict UTF-8, text mode, universal newlines.
++    with p.open("r", encoding="utf-8") as stream:
++        value = json.loads(stream.read())
++        task_clean_input_cache(stream, p)
++        return value
+ 
+ 
+ 
+@@ -57,6 +67,7 @@
+     with Path(path).open("rb") as stream:
+         for block in iter(lambda: stream.read(1024 * 1024), b""):
+             value.update(block)
++        task_clean_input_cache(stream, path)
+     return value.hexdigest()
+ 
+ 
+@@ -122,6 +133,32 @@
+                                  'directory' if path.is_dir() else 'file' if path.is_file() else 'other']
+     return result
+ 
++
++
++def task_cache_advice_scope(path, size):
++    """Only selected ROOT/runtime content, or >=8MiB within this selected build task."""
++    return (any(path == root or root in path.parents for root in TASK_CACHE_CONTENT_ROOTS) or
++            (TASK_CACHE_WORKSPACE_ROOT is not None and size >= 8 * 1024 ** 2 and
++             (path == TASK_CACHE_WORKSPACE_ROOT or TASK_CACHE_WORKSPACE_ROOT in path.parents)))
++
++
++def task_clean_input_cache(stream, path):
++    """Read-only hint on this fully read fd; errors fail closed, never global cache control."""
++    if not TASK_CLEAN_INPUT_CACHE:
++        return
++    fd = stream.fileno()
++    before = os.fstat(fd)
++    actual = Path(os.readlink('/proc/self/fd/%d' % fd)).resolve(strict=True)
++    if not task_cache_advice_scope(actual, before.st_size):
++        return
++    fields = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_uid', 'st_gid',
++              'st_size', 'st_mtime_ns', 'st_ctime_ns')
++    signature = lambda value: tuple(getattr(value, field) for field in fields)
++    need(stat.S_ISREG(before.st_mode) and actual == Path(path).resolve(strict=True) and
++         signature(actual.stat()) == signature(before), 'Task cache input fd/path identity differs')
++    os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
++    need(signature(os.fstat(fd)) == signature(before) and signature(actual.stat()) == signature(before),
++         'Task cache input identity changed during read-only advice')
+ 
+ 
+ def memory_available():
+@@ -1243,6 +1280,7 @@
+ 
+ def main():
+     global ROOT, AUDIT, CLAIMED_OUTPUT, NAMESPACE_EXTRA_ROOTS, HOST_STOP_MARKER
++    global TASK_CLEAN_INPUT_CACHE, TASK_CACHE_CONTENT_ROOTS, TASK_CACHE_WORKSPACE_ROOT
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--stage', required=True, choices=['discover', 'freeze', 'accept'])
+     for option in ['repository-root', 'lean-source-root', 'lean-source-packet', 'driver-source-packet',
+@@ -1259,6 +1297,7 @@
+     parser.add_argument('--max-batch-modules', type=int, default=48)
+     parser.add_argument('--quiescent-inputs', action='store_true', required=True)
+     parser.add_argument('--host-stop-marker', type=Path)
++    parser.add_argument('--task-clean-input-cache', action='store_true')
+     args = parser.parse_args()
+     try:
+         need(sys.platform == 'linux' and sys.flags.optimize == 0 and Path('/proc/self/stat').is_file(),
+@@ -1276,6 +1315,15 @@
+             need(not os.path.lexists(HOST_STOP_MARKER), 'Host stop marker exists before stage admission')
+         NAMESPACE_EXTRA_ROOTS = [runtime / 'bin', runtime / 'lib', ROOT / 'src', AUDIT]
+         need(ROOT.is_dir() and AUDIT.is_dir() and runtime.is_dir(), 'Selected roots must be actual directories')
++        if args.task_clean_input_cache:
++            need(hasattr(os, 'posix_fadvise') and hasattr(os, 'POSIX_FADV_DONTNEED'),
++                 'Selected task-clean-input-cache requires Linux POSIX_FADV_DONTNEED')
++            workspace = local_path(args.build_result).resolve(strict=True).parent.parent
++            need(workspace != Path(workspace.anchor) and workspace in ROOT.parents,
++                 'Task cache workspace must be the selected build task enclosing the repository')
++            TASK_CACHE_CONTENT_ROOTS = (ROOT, runtime)
++            TASK_CACHE_WORKSPACE_ROOT = workspace
++            TASK_CLEAN_INPUT_CACHE = True
+         manifest, records, sources = source_inputs(args)
+         build = read(args.build_result)
+         project = Path(build['project_object_root']).resolve(strict=True)

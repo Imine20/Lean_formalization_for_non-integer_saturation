@@ -102,6 +102,6 @@ theorem rank_split (CA : Submodule F2 (I → F2))
 theorem exists_projection_kernel (CA : Submodule F2 (I → F2)) :
     ∃ P : (I → F2) →ₗ[F2] (I → F2), LinearMap.ker P = CA := by
   obtain ⟨D, hD⟩ := CA.exists_isCompl
-  exact ⟨Submodule.IsCompl.projection hD.symm, Submodule.IsCompl.projection_ker hD.symm⟩
+  exact ⟨Submodule.projection D CA hD.symm, Submodule.ker_projection hD.symm⟩
 
 end FractionalDimension.KPHighRankIndependent

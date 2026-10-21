@@ -67,7 +67,9 @@ theorem propertyStar_distance (U : Submodule F2 (K → F2)) (r t : ℕ)
   have hd : Module.finrank F2 V = 1 := finrank_span_singleton hne
   have hv : V ≤ U := Submodule.span_le.mpr (by
     intro y hy
-    simpa only [Set.mem_singleton_iff.mp hy] using hx)
+    have hyx : y = x := Set.mem_singleton_iff.mp hy
+    subst y
+    exact hx)
   have hs := h V (sparse_singleton x t hw) (by omega) (by omega)
   have he : U ⊓ V = V := inf_eq_right.mpr hv
   rw [he, hd] at hs

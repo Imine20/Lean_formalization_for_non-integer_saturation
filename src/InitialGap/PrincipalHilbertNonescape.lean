@@ -14,12 +14,12 @@ open PrincipalFixedCuspCore20261016 PrincipalCanonicalNonescape20261016
 variable (N : ℕ) [NeZero N]
 
 def scalarMask (K : Set (PrincipalSurface N)) (hK : MeasurableSet K) (u : ScalarL2 N) : ScalarL2 N :=
-  (MemLp.indicator hK (Lp.memLp u)).toLp (K.indicator (u : PrincipalSurface N → ℝ))
+  (MemLp.indicator hK.nullMeasurableSet (Lp.memLp u)).toLp (K.indicator (u : PrincipalSurface N → ℝ))
 
 lemma scalarMask_ae (K : Set (PrincipalSurface N)) (hK : MeasurableSet K) (u : ScalarL2 N) :
     (scalarMask N K hK u : PrincipalSurface N → ℝ) =ᵐ[principalBundleMeasure N]
       K.indicator (u : PrincipalSurface N → ℝ) :=
-  (MemLp.indicator hK (Lp.memLp u)).coeFn_toLp
+  (MemLp.indicator hK.nullMeasurableSet (Lp.memLp u)).coeFn_toLp
 
 lemma scalarMask_add (K : Set (PrincipalSurface N)) (hK : MeasurableSet K) (u v : ScalarL2 N) :
     scalarMask N K hK (u+v) = scalarMask N K hK u + scalarMask N K hK v := by
@@ -55,7 +55,9 @@ lemma scalarMask_norm_le (K : Set (PrincipalSurface N)) (hK : MeasurableSet K) (
 def scalarMaskCLM (K : Set (PrincipalSurface N)) (hK : MeasurableSet K) : ScalarL2 N →L[ℝ] ScalarL2 N :=
   ({toFun := scalarMask N K hK, map_add' := scalarMask_add N K hK,
     map_smul' := scalarMask_smul N K hK} : ScalarL2 N →ₗ[ℝ] ScalarL2 N).mkContinuous 1
-      (fun u => by simpa only [one_mul] using scalarMask_norm_le N K hK u)
+      (fun u => by
+        change ‖scalarMask N K hK u‖ ≤ 1 * ‖u‖
+        simpa only [one_mul] using scalarMask_norm_le N K hK u)
 
 lemma scalarMask_norm_sq (K : Set (PrincipalSurface N)) (hK : MeasurableSet K) (u : ScalarL2 N) :
     ‖scalarMask N K hK u‖ ^ 2 = ∫ q in K, u q ^ 2 ∂principalBundleMeasure N := by
@@ -99,7 +101,11 @@ lemma core_l2_nonescape (Y : ℝ) (hY : 1 ≤ Y) (u : scalarL2Core N) :
   have h := actual_compact_core_nonescape_integral N Y hY f f.property.1 f.property.2
   rw [← scalarOperator_norm_sq N f, ← coreRestriction_scalarOperator_norm_sq N Y f,
     ← gradientOperator_norm_sq N (show 3 ≤ N from Fact.out) f] at h
-  simpa only [scalar_coreHilbertLift,gradient_coreHilbertLift,l2GradientOperator_scalarCoreEquiv] using h
+  simp only [scalar_coreHilbertLift,gradient_coreHilbertLift,l2GradientOperator_scalarCoreEquiv]
+  change ‖scalarOperator N f‖ ^ 2 ≤
+    (1+32*CuspHardy.cutoffC^2) * ‖coreRestriction N Y (scalarOperator N f)‖ ^ 2 +
+      8 * ‖gradientOperator N (show 3 ≤ N from Fact.out) f‖ ^ 2
+  exact h
 
 /-- The genuine original fixed compact mass controls every actual closed-gradient
 form-domain element. This is a continuous extension from the proved dense core. -/

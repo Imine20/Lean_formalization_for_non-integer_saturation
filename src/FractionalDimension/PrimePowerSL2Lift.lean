@@ -13,20 +13,28 @@ def L {S : Type*} [CommRing S] (t : S) : SL(2, S) :=
 
 @[simp] theorem map_U {S T : Type*} [CommRing S] [CommRing T]
     (f : S →+* T) (t : S) : SpecialLinearGroup.map f (U t) = U (f t) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [U, SpecialLinearGroup.map_apply_coe]
+  apply SpecialLinearGroup.ext
+  intro i j
+  change f ((!![1, t; 0, 1] : Matrix (Fin 2) (Fin 2) S) i j) =
+    (!![1, f t; 0, 1] : Matrix (Fin 2) (Fin 2) T) i j
+  fin_cases i <;> fin_cases j <;> simp
 @[simp] theorem map_L {S T : Type*} [CommRing S] [CommRing T]
     (f : S →+* T) (t : S) : SpecialLinearGroup.map f (L t) = L (f t) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [L, SpecialLinearGroup.map_apply_coe]
+  apply SpecialLinearGroup.ext
+  intro i j
+  change f ((!![1, 0; t, 1] : Matrix (Fin 2) (Fin 2) S) i j) =
+    (!![1, 0; f t, 1] : Matrix (Fin 2) (Fin 2) T) i j
+  fin_cases i <;> fin_cases j <;> simp
 
 /-- Explicit four-factor diagonal identity, fixing the product order. -/
 theorem diagonal_factorization {S : Type*} [CommRing S] (a v : S) (h : a * v = 1) :
     ((U (a - 1) * L 1 * U (v - 1) * L (-a) : SL(2, S)) : Matrix (Fin 2) (Fin 2) S) =
       !![a, 0; 0, v] := by
+  change ((!![1, a - 1; 0, 1] : Matrix (Fin 2) (Fin 2) S) *
+    !![1, 0; 1, 1] * !![1, v - 1; 0, 1] * !![1, 0; -a, 1]) = _
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [U, L, SpecialLinearGroup.coe_mul] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
     first | ring1 | linear_combination h | linear_combination -h | linear_combination a * h
 
 /-- The six elementary factors of the count module's actual matrix. -/

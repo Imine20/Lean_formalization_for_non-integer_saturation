@@ -118,13 +118,15 @@ theorem physical_closure_iff {ι : Type*}
       exact ((phase_fixes_code_iff CX CZ h (c i) (hc i) _ _).mp hfix).1
     have he (i : ι) : u i = pauliUnit (g i).1 (g i).2 := by
       apply Units.ext
-      simpa [hc1 i] using hu i
+      change (u i).val = P (g i).1 (g i).2
+      rw [hu i, hc1 i, one_smul]
     refine ⟨hc1,span_eq_of_operator_closure CX CZ h g ?_⟩
     simpa only [funext he] using hcl
   · rintro ⟨hc1,hs⟩
     have he (i : ι) : u i = pauliUnit (g i).1 (g i).2 := by
       apply Units.ext
-      simpa [hc1 i] using hu i
+      change (u i).val = P (g i).1 (g i).2
+      rw [hu i, hc1 i, one_smul]
     simpa only [funext he] using closure_mixed CX CZ h g hs
 
 /-- The physical support-edge graph of every such arbitrarily indexed list
@@ -186,9 +188,10 @@ theorem presentationOfPhysical_graph_exact {xChecks zChecks : ℕ} {ι : Type*}
 def physicalOperatorGraph {ι : Type*} (u : ι → OperatorUnits n) : SimpleGraph (Fin n) where
   Adj q r := q ≠ r ∧ ∃ i, operatorNonidentityAt (u i).val q ∧ operatorNonidentityAt (u i).val r
   symm := by
+    constructor
     rintro q r ⟨hne,i,hq,hr⟩
     exact ⟨hne.symm,i,hr,hq⟩
-  loopless := by intro q h; exact h.1 rfl
+  loopless := by constructor; intro q h; exact h.1 rfl
 
 theorem presentationOfPhysical_graph_eq {xChecks zChecks : ℕ} {ι : Type*}
     (HX : Matrix (Fin xChecks) (Fin n) F2) (HZ : Matrix (Fin zChecks) (Fin n) F2)

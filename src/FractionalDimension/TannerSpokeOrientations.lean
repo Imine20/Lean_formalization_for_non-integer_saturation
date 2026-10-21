@@ -39,9 +39,10 @@ theorem supported_x_orientation_occurs
   refine ⟨sq,hmatch.1,?_,?_⟩
   · exact (congrArg (fun y : Bool×G×R×ZLoc => y.1) hmatch.2.1).trans hyb
   · have hq := hmatch.2.2
-    fin_cases s
-    · exact Or.inl (by simpa only [qCorner,ite_true] using hq)
-    · exact Or.inr (by simpa [qCorner] using hq)
+    unfold qCorner at hq
+    split_ifs at hq
+    · exact Or.inl hq
+    · exact Or.inr hq
 
 theorem supported_z_orientation_occurs
     (a : I→G) (b : J→G) (invI : I≃I) (invJ : J≃J)
@@ -68,9 +69,10 @@ theorem supported_z_orientation_occurs
   refine ⟨sq,?_,hmatch.2.1,?_⟩
   · exact (congrArg (fun x : Bool×G×U×V => x.1) hmatch.1).trans hxb
   · have hq := hmatch.2.2
-    fin_cases s
-    · exact Or.inl (by simpa only [qCorner,ite_true] using hq)
-    · exact Or.inr (by simpa [qCorner] using hq)
+    unfold qCorner at hq
+    split_ifs at hq
+    · exact Or.inl hq
+    · exact Or.inr hq
 
 end FractionalDimension.TannerSubdivision
 

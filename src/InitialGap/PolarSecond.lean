@@ -27,7 +27,7 @@ theorem polarDenom_hasDerivAt_radius (t θ : ℝ) :
 theorem polarDenom_hasDerivAt_angle (t θ : ℝ) :
     HasDerivAt (polarDenom t) (sinh t * sin θ) θ := by
   convert (hasDerivAt_const θ (cosh t)).sub
-    ((hasDerivAt_cos θ).const_mul (sinh t)) using 1 <;> ring
+    ((hasDerivAt_cos θ).const_mul (sinh t)) using 1 <;> first | rfl | ring
 
 theorem polarRadialVelocity_hasDerivAt (t θ : ℝ) :
     HasDerivAt (fun r => polarRadialVelocity r θ) (polarRadialAcceleration t θ) t := by
@@ -46,7 +46,8 @@ theorem polarAngularVelocity_hasDerivAt (t θ : ℝ) :
   have hx := ((((hasDerivAt_cos θ).const_mul (cosh t)).sub_const (sinh t)).const_mul
     (sinh t)).div hD (pow_ne_zero 2 hd)
   have hy := ((hasDerivAt_sin θ).const_mul (-sinh t)).div hD (pow_ne_zero 2 hd)
-  convert hx.prodMk hy using 1 <;>
-    dsimp [polarAngularVelocity, polarAngularAcceleration] <;> field_simp [hd] <;> ring
+  convert hx.prodMk hy using 1 <;> first
+    | rfl
+    | (dsimp [polarAngularVelocity, polarAngularAcceleration] <;> field_simp [hd] <;> ring)
 
 end InitialGap.SphericalMultiplier20261016

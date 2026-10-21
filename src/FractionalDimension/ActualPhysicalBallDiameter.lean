@@ -82,7 +82,8 @@ theorem actual_star_ball_card_bounds
         S ell a b invI invJ u v r z hA hB hu hv hr hz c using 1
       apply congrArg Finset.card
       ext w
-      simp only [Finset.mem_filter,Finset.mem_univ,true_and])
+      simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+      exact Iff.rfl)
 
 /-- This is the same physical graph as the code's actual star presentation.
 No metric, diameter, connectedness or projection certificate is an input. -/
@@ -198,10 +199,16 @@ theorem balanced_actual_star_ball_diameter_constants
       exact Nat.succ_le_iff.mpr (pow_pos (by decide) _)
     have hscaleL (k : ℕ) (hk : k≤S.ratios.length) :
         l*(suffixScale S.ratios k:ℝ)^alpha ≤ (CongruenceDigits.branching ell:ℝ)^(S.ratios.length-k) := by
-      simpa only [hlen] using (hcompare m k (by simpa only [hlen] using hk)).1
+      rw [hlen]
+      change l*(suffixScale (balancedRatios lo hi theta m) k:ℝ)^alpha ≤
+        (CongruenceDigits.branching ell:ℝ)^(m-k)
+      exact (hcompare m k (by simpa only [hlen] using hk)).1
     have hscaleU (k : ℕ) (hk : k≤S.ratios.length) :
         (CongruenceDigits.branching ell:ℝ)^(S.ratios.length-k) ≤ U0*(suffixScale S.ratios k:ℝ)^alpha := by
-      simpa only [hlen] using (hcompare m k (by simpa only [hlen] using hk)).2
+      rw [hlen]
+      change (CongruenceDigits.branching ell:ℝ)^(m-k) ≤
+        U0*(suffixScale (balancedRatios lo hi theta m) k:ℝ)^alpha
+      exact (hcompare m k (by simpa only [hlen] using hk)).2
     constructor
     · have hg := carrierBall_power_upper S (integralPrefixEncoding ell S.ratios.length)
         hi hb hupper alpha U0 ha hU hscaleU

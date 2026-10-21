@@ -28,11 +28,14 @@ theorem closure_mixed {ι : Type*} (CX CZ : Submodule (ZMod 2) (Bits n))
       | add p q hp hq ihp ihq =>
         have hp' : p ∈ CX.prod CZ := by rw [← hs]; exact hp
         have hq' : q ∈ CX.prod CZ := by rw [← hs]; exact hq
+        change pauliUnit (p.1 + q.1) (p.2 + q.2) ∈ G
         simpa only [pauliUnit_mul p.1 p.2 q.1 q.2 (h hq'.1 p.2 hp'.2)] using G.mul_mem ihp ihq
       | smul c p hp ih =>
         fin_cases c
-        · simpa using G.one_mem
-        · simpa using ih
+        · change pauliUnit ((0 : ZMod 2) • p.1) ((0 : ZMod 2) • p.2) ∈ G
+          simpa only [zero_smul, pauliUnit_zero] using G.one_mem
+        · change pauliUnit ((1 : ZMod 2) • p.1) ((1 : ZMod 2) • p.2) ∈ G
+          simpa only [one_smul] using ih
     exact hforall (a,b) hp
 
 theorem X_commutes_P_iff (a b c : Bits n) :

@@ -49,8 +49,8 @@ theorem compactParameter_hasDerivAt {F : ℝ × ℝ → ℝ}
   have hvslice (r : ℝ) : Continuous (fun θ => parameterVelocity F (r, θ)) :=
     hv.comp (continuous_const.prodMk continuous_id)
   apply (hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (μ := volume.restrict (Set.Icc a b)) (ε := 1) (bound := fun _ => C)
-    (by norm_num)
+    (μ := volume.restrict (Set.Icc a b)) (s := ball t 1) (bound := fun _ => C)
+    (Metric.ball_mem_nhds t (by norm_num))
     (Filter.Eventually.of_forall (fun r => (hslice r).aestronglyMeasurable))
     ((hslice t).continuousOn.integrableOn_Icc)
     (hvslice t).aestronglyMeasurable ?_

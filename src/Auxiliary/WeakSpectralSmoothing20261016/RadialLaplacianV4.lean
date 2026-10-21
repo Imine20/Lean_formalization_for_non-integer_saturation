@@ -27,7 +27,7 @@ lemma radialArgument_dy (a b x y : ℝ) (hb : b ≠ 0) (hy : y ≠ 0) :
   have h := (((hasDerivAt_id y).sub_const b).pow 2).const_add ((x-a)^2)
   have hd := (hasDerivAt_id y).const_mul (4*b)
   convert h.div hd (by exact mul_ne_zero (mul_ne_zero (by norm_num) hb) hy : 4*b*y ≠ 0) using 1 <;>
-    dsimp [radialArgument] <;> field_simp <;> ring
+    (try funext t) <;> dsimp [radialArgument] <;> field_simp <;> ring
 
 lemma radialArgument_dyy (a b x y : ℝ) (hb : b ≠ 0) (hy : y ≠ 0) :
     HasDerivAt (fun y => (y^2-(x-a)^2-b^2)/(4*b*y^2))
@@ -35,7 +35,7 @@ lemma radialArgument_dyy (a b x y : ℝ) (hb : b ≠ 0) (hy : y ≠ 0) :
   have hn := (((hasDerivAt_id y).pow 2).sub_const ((x-a)^2)).sub_const (b^2)
   have hd := ((hasDerivAt_id y).pow 2).const_mul (4*b)
   convert hn.div hd (by exact mul_ne_zero (mul_ne_zero (by norm_num) hb) (pow_ne_zero _ hy) : 4*b*y^2 ≠ 0) using 1 <;>
-    simp only [Pi.pow_apply,id_eq] <;> field_simp <;> ring
+    (try funext t) <;> simp only [Pi.pow_apply, Pi.div_apply, id_eq] <;> field_simp <;> ring
 
 lemma radial_profile_partialXX {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (a b : ℝ) (p : ℝ × ℝ) :
@@ -51,8 +51,11 @@ lemma radial_profile_partialXX {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     exact ((hφd _).hasDerivAt.comp x (radialArgument_dx a b p.2 x)).deriv
   change deriv (deriv (fun x => φ (radialArgument a b (x,p.2)))) p.1 = _
   rw [he]
-  convert (((hφdd _).hasDerivAt.comp p.1 (radialArgument_dx a b p.2 p.1)).mul
-    (radialArgument_dxx a b p.2 p.1)).deriv using 1 <;> simp only [Function.comp_apply] <;> ring
+  have hh := (((hφdd _).hasDerivAt.comp p.1 (radialArgument_dx a b p.2 p.1)).mul
+    (radialArgument_dxx a b p.2 p.1)).deriv
+  change deriv (fun x => deriv φ (radialArgument a b (x,p.2)) *
+    ((x-a)/(2*b*p.2))) p.1 = _ at hh
+  simpa only [Function.comp_apply, Prod.eta, pow_two, mul_assoc] using hh
 
 lemma radial_profile_partialYY {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (a b : ℝ) (hb : b ≠ 0) (p : ℝ × ℝ) (hy : p.2 ≠ 0) :
@@ -70,8 +73,11 @@ lemma radial_profile_partialYY {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     exact ((hφd _).hasDerivAt.comp y (radialArgument_dy a b p.1 y hb hy')).deriv
   change deriv (deriv (fun y => φ (radialArgument a b (p.1,y)))) p.2 = _
   rw [he.deriv_eq]
-  convert (((hφdd _).hasDerivAt.comp p.2 (radialArgument_dy a b p.1 p.2 hb hy)).mul
-    (radialArgument_dyy a b p.1 p.2 hb hy)).deriv using 1 <;> simp only [Function.comp_apply] <;> ring
+  have hh := (((hφdd _).hasDerivAt.comp p.2 (radialArgument_dy a b p.1 p.2 hb hy)).mul
+    (radialArgument_dyy a b p.1 p.2 hb hy)).deriv
+  change deriv (fun y => deriv φ (radialArgument a b (p.1,y)) *
+    ((y^2-(p.1-a)^2-b^2)/(4*b*y^2))) p.2 = _ at hh
+  simpa only [Function.comp_apply, Prod.eta, pow_two, mul_assoc] using hh
 
 lemma radialArgument_actual (z w : ℍ) :
     radialArgument w.re w.im (z.re,z.im) = pointPair z w := by

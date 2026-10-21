@@ -129,7 +129,10 @@ theorem exists_replaceDigits_walk {H : Type*} {b : ℕ}
   | empty =>
     have hend : c = (⟨replaceDigits encode c.sheet target ∅, c.x, c.y⟩ : Cell H S.length) := by
       simp
-    exact ⟨SimpleGraph.Walk.nil.copy rfl hend, by simp⟩
+    exact ⟨SimpleGraph.Walk.nil.copy rfl hend,
+      (SimpleGraph.Walk.length_copy
+        (SimpleGraph.Walk.nil : (cellGraph S.ratios encode).Walk c c) rfl hend).le.trans
+          (Nat.zero_le _)⟩
   | @insert i A hi ih =>
     obtain ⟨p, hp⟩ := ih
     let cA : Cell H S.length := ⟨replaceDigits encode c.sheet target A, c.x, c.y⟩
@@ -140,8 +143,10 @@ theorem exists_replaceDigits_walk {H : Type*} {b : ℕ}
       · exact (replaceDigits_insert encode c.sheet target A i).symm
       · rfl
       · rfl
-    refine ⟨(p.append q).copy rfl hend, ?_⟩
-    simp only [SimpleGraph.Walk.length_copy, SimpleGraph.Walk.length_append]
+    have hlen : ((p.append q).copy rfl hend).length = p.length + q.length :=
+      (SimpleGraph.Walk.length_copy (p.append q) rfl hend).trans
+        (SimpleGraph.Walk.length_append p q)
+    refine ⟨(p.append q).copy rfl hend, hlen.le.trans ?_⟩
     rw [Finset.sum_insert hi]
     omega
 
@@ -159,26 +164,35 @@ theorem exists_sheet_change_walk {H : Type*} {b : ℕ}
     · exact replaceDigits_univ encode c.sheet target
     · rfl
     · rfl
-  exact ⟨p.copy rfl hend, by simpa only [SimpleGraph.Walk.length_copy] using hp⟩
+  exact ⟨p.copy rfl hend, (SimpleGraph.Walk.length_copy p rfl hend).le.trans hp⟩
 
 /-- Actual carrier-cell diameter is at most five times the subdivision side. -/
 theorem exists_walk_length_le_five_side {H : Type*} {b : ℕ}
     (S : SubdivisionData) (encode : H ≃ DigitWord b S.ratios.length)
     (c d : Cell H S.length) :
     ∃ p : (cellGraph S.ratios encode).Walk c d, p.length ≤ 5 * S.length := by
+  have hnum (s L : ℕ) (hs : 2 * s ≤ L) : 5 * s + 2 * L ≤ 5 * L := by
+    omega
   obtain ⟨p, hp⟩ := exists_sheet_change_walk S encode c d.sheet
   obtain ⟨q, hq⟩ := exists_same_sheet_walk encode
     (⟨d.sheet, c.x, c.y⟩ : Cell H S.length) d rfl
+  have hlen := SimpleGraph.Walk.length_append p q
   refine ⟨p.append q, ?_⟩
   have hsum := child_suffix_sum_bound S.ratios S.three_le
-  have hcx := c.x.isLt
-  have hdx := d.x.isLt
-  have hcy := c.y.isLt
-  have hdy := d.y.isLt
-  simp only [SimpleGraph.Walk.length_append]
-  dsimp [coordinateGap] at hq
   change 2 * (∑ i : Fin S.ratios.length, suffixScale S.ratios (i.val + 1)) ≤ S.length at hsum
-  omega
+  have hgap (a b : ℕ) (ha : a < S.length) (hb : b < S.length) :
+      coordinateGap a b ≤ S.length := by
+    unfold coordinateGap
+    omega
+  have hqgap : q.length = coordinateGap c.x.val d.x.val +
+      coordinateGap c.y.val d.y.val := hq
+  have hqbound : q.length ≤ 2 * S.length := by
+    rw [hqgap]
+    have hx := hgap c.x.val d.x.val c.x.isLt d.x.isLt
+    have hy := hgap c.y.val d.y.val c.y.isLt d.y.isLt
+    omega
+  exact hlen.le.trans
+    ((Nat.add_le_add hp hqbound).trans (hnum _ _ hsum))
 
 theorem cellGraph_preconnected {H : Type*} {b : ℕ}
     (S : SubdivisionData) (encode : H ≃ DigitWord b S.ratios.length) :

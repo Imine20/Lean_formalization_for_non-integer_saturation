@@ -172,7 +172,8 @@ theorem gridAdj_rev_iff (L : ℕ) (p q : Grid L) :
 theorem rawUnitAdj_rawDual_iff (C : TannerSquares X Q Z F) (L : ℕ)
     (a b : RawVertex C L) :
     rawUnitAdj (dualSquares C) L (rawDual C L a) (rawDual C L b) ↔ rawUnitAdj C L a b := by
-  cases a <;> cases b <;> simp [rawDual, rawUnitAdj, gridAdj_rev_iff]
+  cases a <;> cases b <;> simp [rawDual, rawUnitAdj, gridAdj_rev_iff] <;>
+    exact fun _ => Iff.rfl
 
 theorem unitAdj_siteDual_iff (C : TannerSquares X Q Z F) (L : ℕ) (hL : 0 < L)
     (v w : Site C L) :
@@ -278,7 +279,18 @@ theorem dualPauli_weight (C : TannerSquares X Q Z F) (L : ℕ) (hodd : L % 2 = 1
   apply Finset.card_equiv (finQSiteDualEquiv C L hodd).symm
   intro i
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, nonidentityAt, dualPauli]
-  exact or_comm
+  constructor
+  · intro hi
+    have hp := (Finset.mem_filter.mp hi).2
+    change p.2 ((finQSiteDualEquiv C L hodd).symm i) ≠ 0 ∨
+      p.1 ((finQSiteDualEquiv C L hodd).symm i) ≠ 0 at hp
+    exact hp.symm
+  · intro hi
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _, ?_⟩
+    change p.2 ((finQSiteDualEquiv C L hodd).symm i) ≠ 0 ∨
+      p.1 ((finQSiteDualEquiv C L hodd).symm i) ≠ 0
+    exact hi.symm
 
 theorem dual_HZ_mulVec (C : TannerSquares X Q Z F) (L : ℕ) (hodd : L % 2 = 1)
     (w : QSite C L → F2) (x : XSite C L) :

@@ -44,9 +44,12 @@ theorem integralSheetLift_contDiffAt (N : ℕ) (f : PrincipalSurface N → ℝ)
 theorem stripCoordinate_vertical_hasDerivAt (x y : ℝ) :
     HasDerivAt (fun t : ℝ => stripCoordinate (x,t)) Complex.I y := by
   have ho : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 y := by
-    simpa using (Complex.ofRealCLM.hasDerivAt (x := y))
-  convert (ho.mul_const Complex.I).const_add ((x-1/2 : ℝ) : ℂ) using 1
-  simp
+    convert (Complex.ofRealCLM.hasDerivAt (x := y)) using 1 <;> rfl
+  convert (ho.mul_const Complex.I).const_add ((x-1/2 : ℝ) : ℂ) using 1 <;>
+    first
+    | rfl
+    | (funext t; simp [stripCoordinate])
+    | simp [stripCoordinate]
 
 /-- The derivative used by Hardy is the actual scalar coordinate differential. -/
 theorem sheetValue_vertical_hasDerivAt (N : ℕ) (f : PrincipalSurface N → ℝ)
@@ -64,7 +67,7 @@ theorem sheetValue_continuousOn_rectangle (N : ℕ) (f : PrincipalSurface N → 
   intro p hp
   let z : ℍ := ⟨stripCoordinate p, by simpa using lt_of_lt_of_le ha hp.2.1⟩
   have hs : ContinuousAt (integralSheetLift N f g) (stripCoordinate p) := by
-    simpa only [z, UpperHalfPlane.coe_mk_subtype] using
+    simpa only [z, UpperHalfPlane.coe_mk] using
       (integralSheetLift_contDiffAt N f hf g z).continuousAt
   exact (hs.comp stripCoordinate_continuous.continuousAt).continuousWithinAt
 
@@ -74,7 +77,7 @@ theorem sheetVertical_continuousOn_rectangle (N : ℕ) (f : PrincipalSurface N �
   intro p hp
   let z : ℍ := ⟨stripCoordinate p, by simpa using lt_of_lt_of_le ha hp.2.1⟩
   have hd : ContinuousAt (fderiv ℝ (integralSheetLift N f g)) (stripCoordinate p) := by
-    simpa only [z, UpperHalfPlane.coe_mk_subtype] using
+    simpa only [z, UpperHalfPlane.coe_mk] using
       ((integralSheetLift_contDiffAt N f hf g z).fderiv_right
         (m := 0) (by simp)).continuousAt
   exact ((hd.clm_apply continuousAt_const).comp
@@ -140,9 +143,9 @@ theorem sheetEnergyRatio_eq_euclidean (N : ℕ) (f : PrincipalSurface N → ℝ)
     sheetEnergyRatio N f hf.differentiable g p = sheetEuclideanEnergy N f g p := by
   let z : ℍ := ⟨stripCoordinate p, by simpa using hp⟩
   have hz : UpperHalfPlane.ofComplex (stripCoordinate p) = z := by
-    simpa only [z, UpperHalfPlane.coe_mk_subtype] using UpperHalfPlane.ofComplex_apply z
+    simpa only [z, UpperHalfPlane.coe_mk] using UpperHalfPlane.ofComplex_apply z
   rw [sheetEnergyRatio, hz, ← integralSheetLift_energy N f hf.differentiable g z]
-  simp only [cotangentNormSq, z, UpperHalfPlane.im, UpperHalfPlane.coe_mk_subtype,
+  simp only [cotangentNormSq, z, UpperHalfPlane.im, UpperHalfPlane.coe_mk,
     stripCoordinate_im, sheetEuclideanEnergy]
   field_simp [hp.ne']
 
@@ -155,7 +158,7 @@ theorem sheetEuclideanEnergy_continuousOn_rectangle (N : ℕ)
     intro p hp
     let z : ℍ := ⟨stripCoordinate p, by simpa using lt_of_lt_of_le ha hp.2.1⟩
     have hc : ContinuousAt (fderiv ℝ (integralSheetLift N f g)) (stripCoordinate p) := by
-      simpa only [z, UpperHalfPlane.coe_mk_subtype] using
+      simpa only [z, UpperHalfPlane.coe_mk] using
         ((integralSheetLift_contDiffAt N f hf g z).fderiv_right (m := 0) (by simp)).continuousAt
     exact (hc.comp stripCoordinate_continuous.continuousAt).continuousWithinAt
   have h1 : ContinuousOn (fun p : ℝ × ℝ =>
@@ -166,8 +169,11 @@ theorem sheetEuclideanEnergy_continuousOn_rectangle (N : ℕ)
       ((fderiv ℝ (integralSheetLift N f g) (stripCoordinate p) Complex.I : ℝ) : ℂ))
       ((Icc 0 W) ×ˢ (Icc a b)) :=
     Complex.continuous_ofReal.comp_continuousOn (hd.clm_apply continuousOn_const)
-  simpa only [sheetEuclideanEnergy, gradientCoordinates] using
-    Complex.continuous_normSq.comp_continuousOn (h1.add (hI.mul continuousOn_const))
+  convert Complex.continuous_normSq.comp_continuousOn
+    (h1.add (hI.mul continuousOn_const)) using 1 <;>
+    first
+    | rfl
+    | (funext p; rfl)
 
 theorem sheetEnergyRatio_continuousOn_rectangle (N : ℕ)
     (f : PrincipalSurface N → ℝ) (hf : SmoothScalar N f) (g : IntegralGroup)
@@ -193,9 +199,9 @@ theorem rectangle_vertical_energy_le_original (N : ℕ) (f : PrincipalSurface N 
   have hpos : 0 < p.2 := lt_of_lt_of_le ha hp.2.1
   have hz : UpperHalfPlane.ofComplex (stripCoordinate p) =
       (⟨stripCoordinate p, by simpa using hpos⟩ : ℍ) := by
-    simpa only [UpperHalfPlane.coe_mk_subtype] using
+    simpa only [UpperHalfPlane.coe_mk] using
       UpperHalfPlane.ofComplex_apply (⟨stripCoordinate p, by simpa using hpos⟩ : ℍ)
-  simpa only [sheetEnergyRatio, hz] using sheetVertical_sq_le_energy N f hf g p hpos
+  simpa only [sheetEnergyRatio, hz, Pi.pow_apply] using sheetVertical_sq_le_energy N f hf g p hpos
 
 /-- Actual per-sheet Hardy transfer with ONE endpoint before ALL sheets and the
 ORIGINAL quotient energy on the right; constants are independent of N,f,g,Y. -/
@@ -209,8 +215,8 @@ theorem actual_sheet_original_energy_cutoff_tail (N : ℕ) (f : PrincipalSurface
   obtain ⟨B,hB,hYB,htail⟩ := actual_sheet_rectangle_cutoff_tail N f hf hc Y hY
   refine ⟨B,hB,hYB,?_⟩
   intro g
-  exact (htail g).trans (add_le_add_right
+  exact (htail g).trans (add_le_add
     (mul_le_mul_of_nonneg_left
-      (rectangle_vertical_energy_le_original N f hf g 1 Y B hY) (by norm_num)) _)
+      (rectangle_vertical_energy_le_original N f hf g 1 Y B hY) (by norm_num : (0 : ℝ) ≤ 8)) le_rfl)
 
 end InitialGap.PrincipalSheetHardy20261016

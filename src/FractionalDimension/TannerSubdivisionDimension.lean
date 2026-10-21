@@ -23,8 +23,9 @@ theorem seed_matrices_commute :
     let HZ : Matrix (Bool × G × R × ZLoc) (Face G I J) F2 := zEntry a b invI invJ r z
     HX * HZ.transpose = 0 := by
   ext x y
-  simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.zero_apply] using
-    seed_entries_orthogonal a b invI invJ u v r z hA hB x y
+  change (∑ f : Face G I J, xEntry a b invI invJ u v x f *
+    zEntry a b invI invJ r z y f) = 0
+  exact seed_entries_orthogonal a b invI invJ u v r z hA hB x y
 
 omit [DecidableEq I] [DecidableEq J] in
 /-- The two seed constructors have exactly the same stabilizer, including every

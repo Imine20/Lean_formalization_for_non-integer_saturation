@@ -274,7 +274,7 @@ theorem matrixBox_total_count (N R : ℤ) (hN : 3 ≤ N) :
     ∑ t ∈ traceRange N R, ∑ a ∈ diagonalRange N R,
       2*(a*(t-a)-1).natAbs.divisors.card := by
   classical
-  have hs := Finset.filter_card_add_filter_neg_card_eq_card
+  have hs := Finset.card_filter_add_card_filter_not
     (s := matrixBox N R) (p := fun x => x.2.1*x.2.2.1=0)
   have hz := matrixBox_zero_product_count N R hN
   have hn := matrixBox_divisor_bound N R

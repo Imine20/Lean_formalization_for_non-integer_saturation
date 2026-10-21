@@ -1,0 +1,213 @@
+{
+  "schema": "OFFICIAL435_SELECTED_RUNTIME_MEMBER_EXPECTATIONS_V1",
+  "Lean_version": "4.35.0",
+  "official_archive_name": "lean-4.35.0-linux.tar.zst",
+  "official_archive_url": "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst",
+  "official_archive_bytes": 594481375,
+  "official_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "selection_scope": "The exact43 executables/shared-library regular files and symlink entries used by the original bootstrap; all runtime Source/olean files are not claimed by this expectation file.",
+  "selected_members": [
+    {
+      "relative": "lib/libunwind.so",
+      "symlink": "libunwind.so.1"
+    },
+    {
+      "relative": "lib/libatomic.so.1",
+      "symlink": "libatomic.so.1.2.0"
+    },
+    {
+      "relative": "lib/libgcc_s.so",
+      "symlink": "libgcc_s.so.1"
+    },
+    {
+      "relative": "lib/libunwind.so.1.0",
+      "bytes": 69928,
+      "sha256": "da12c79a1651232a6c36a2844e01c612d5e002d759401356c5a8ac597f7e2890"
+    },
+    {
+      "relative": "lib/glibc/libc.so",
+      "bytes": 1998936,
+      "sha256": "e256592ceadd9c7c4256e92e845b0899d297d5bd4a6ad932048db5cd5e799e0d"
+    },
+    {
+      "relative": "lib/glibc/libpthread.so",
+      "bytes": 137184,
+      "sha256": "27ba14f60ea7a4d46579879c87e206de33eaac0ccd130d87e6ef4cb3fa28cf86"
+    },
+    {
+      "relative": "lib/glibc/librt.so",
+      "bytes": 41696,
+      "sha256": "542ef722b42111dbeaa9f1f6579b933e7bbf1c95466f4dc3604d7905d657e924"
+    },
+    {
+      "relative": "lib/glibc/ld-linux-x86.so",
+      "bytes": 174680,
+      "sha256": "cf102aa2866d69b6b1b6f5195da0031deb7fbae374a0c2f677a1fffc9e01f3f2"
+    },
+    {
+      "relative": "lib/glibc/libdl.so",
+      "bytes": 18528,
+      "sha256": "fc529305501bfce8aa9f614c041c936827cefed5c2c533abbb1867d5ebf84a55"
+    },
+    {
+      "relative": "lib/glibc/ld.so",
+      "bytes": 174680,
+      "sha256": "cf102aa2866d69b6b1b6f5195da0031deb7fbae374a0c2f677a1fffc9e01f3f2"
+    },
+    {
+      "relative": "lib/glibc/libm.so",
+      "bytes": 1440248,
+      "sha256": "dd9e596df3c48d1805c235fc5b89161c4942dc6641200a813fa75914152d04e9"
+    },
+    {
+      "relative": "lib/glibc/libutil.so",
+      "bytes": 13688,
+      "sha256": "e659053ca496683d5da0e9d571c7c12cb990239a04f60ff94a8e32e6bc1f46c3"
+    },
+    {
+      "relative": "lib/libc++.so",
+      "bytes": 37,
+      "sha256": "9a82146864488c9d491a6e60be5af3ca986a9af57f6057763c5c0a8dda85a66e"
+    },
+    {
+      "relative": "lib/libc++abi.so.1.0",
+      "bytes": 406584,
+      "sha256": "43ae4baf280de152662d88ed938cef229022900e13457683b6a19ae82fafac66"
+    },
+    {
+      "relative": "lib/libc++abi.so",
+      "symlink": "libc++abi.so.1"
+    },
+    {
+      "relative": "lib/libc++.so.1.0",
+      "bytes": 1347456,
+      "sha256": "f074b78d387f3b0db490e3e61289300ee4cf3c4cdb89a7485983e5605cee6c68"
+    },
+    {
+      "relative": "lib/libunwind.so.1",
+      "symlink": "libunwind.so.1.0"
+    },
+    {
+      "relative": "lib/libLLVM.so.23.1",
+      "bytes": 78470160,
+      "sha256": "d156f2240517cf3e363dbe74492491494f74300a2a0513f8606f802dca2f2fbe"
+    },
+    {
+      "relative": "lib/lean/libInit_shared.so",
+      "bytes": 6264,
+      "sha256": "7831b707e868cee76c353d26649fbd8981b2f4d7e0329af55bbf4fa9e0c69350"
+    },
+    {
+      "relative": "lib/lean/libleanshared_2.so",
+      "bytes": 6264,
+      "sha256": "141cbfdb3bc2016cd68e0bebc2e5494818213b462ed985afa6d975d4872fb8ec"
+    },
+    {
+      "relative": "lib/lean/libleanshared_1.so",
+      "bytes": 6264,
+      "sha256": "691bf49d9e542a15808fad9d1f8c5df45860166f77efa57961b5335e65a3a0ed"
+    },
+    {
+      "relative": "lib/lean/libLake_shared.so",
+      "bytes": 14070032,
+      "sha256": "d68867df340056b40726fde3939a9d2021901cc6944f971dd6a6a778bd9ea25b"
+    },
+    {
+      "relative": "lib/lean/libleanshared.so",
+      "bytes": 231113560,
+      "sha256": "efef27df56f2197139afe12f1a2b63913a05f1aba81ce88824c44100431ed8c4"
+    },
+    {
+      "relative": "lib/libz.so.1.2.11",
+      "bytes": 100640,
+      "sha256": "d0aeafffcfe309a107a857dfa1f9afd0db90796d32c2b735a3959eccb317f5b4"
+    },
+    {
+      "relative": "lib/libLLVM-23.so",
+      "symlink": "libLLVM.so.23.1"
+    },
+    {
+      "relative": "lib/libgcc_s.so.1",
+      "bytes": 102664,
+      "sha256": "3f499bb3b14f33c5c321f52015d385c145c7bd4551a66c5fcff4262c833f2d2a"
+    },
+    {
+      "relative": "lib/libc++.so.1",
+      "symlink": "libc++.so.1.0"
+    },
+    {
+      "relative": "lib/libz.so.1",
+      "symlink": "libz.so.1.2.11"
+    },
+    {
+      "relative": "lib/libLLVM.so",
+      "symlink": "libLLVM.so.23.1"
+    },
+    {
+      "relative": "lib/libatomic.so",
+      "symlink": "libatomic.so.1.2.0"
+    },
+    {
+      "relative": "lib/libz.so",
+      "symlink": "libz.so.1.2.11"
+    },
+    {
+      "relative": "lib/libclang-cpp.so.23.1",
+      "bytes": 67766536,
+      "sha256": "d7adb9dfd7170742a0dce7773e4ffe5903830b11c2af316908058516017fcc92"
+    },
+    {
+      "relative": "lib/libc++abi.so.1",
+      "symlink": "libc++abi.so.1.0"
+    },
+    {
+      "relative": "lib/libatomic.so.1.2.0",
+      "bytes": 26416,
+      "sha256": "b2d3f7d9ebf9a0d5dc9caedcb33a43f6ac1b33221ada1f029147d8a66db43c09"
+    },
+    {
+      "relative": "lib/libclang-cpp.so",
+      "symlink": "libclang-cpp.so.23.1"
+    },
+    {
+      "relative": "bin/lake",
+      "bytes": 13416,
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    {
+      "relative": "bin/leanchecker",
+      "bytes": 59656,
+      "sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6"
+    },
+    {
+      "relative": "bin/lean4lean",
+      "bytes": 36897680,
+      "sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+    },
+    {
+      "relative": "bin/leanchecker-paranoid",
+      "bytes": 8858080,
+      "sha256": "ca74d1e9a856149ed05acb600d8931a574dd9f465745beeaf93e3de7b7cbe274"
+    },
+    {
+      "relative": "bin/nanoda_bin",
+      "bytes": 1339280,
+      "sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    {
+      "relative": "bin/con-leche",
+      "bytes": 17613744,
+      "sha256": "23a32522ea2c79f4ec8b48916272b37a423bda171e57cd83cfcf142eec50e621"
+    },
+    {
+      "relative": "bin/lean",
+      "bytes": 9024,
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    {
+      "relative": "bin/con-ron",
+      "bytes": 2945520,
+      "sha256": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec"
+    }
+  ]
+}

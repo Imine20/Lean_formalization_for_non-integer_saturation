@@ -59,10 +59,15 @@ def finiteDotForm {A : Type*} [Fintype A] : LinearMap.BilinForm F2 (A → F2) :=
 theorem finiteDotForm_nondegenerate {A : Type*} [Fintype A] :
     (finiteDotForm (A := A)).Nondegenerate := by
   classical
-  intro x hx
-  funext a
-  have h := hx (Pi.single a 1)
-  simpa [finiteDotForm, Pi.single_apply, mul_ite] using h
+  constructor
+  · intro x hx
+    funext a
+    have h := hx (Pi.single a 1)
+    simpa [finiteDotForm, Pi.single_apply, mul_ite] using h
+  · intro x hx
+    funext a
+    have h := hx (Pi.single a 1)
+    simpa [finiteDotForm, Pi.single_apply, ite_mul] using h
 
 theorem finiteDotForm_isRefl {A : Type*} [Fintype A] :
     (finiteDotForm (A := A)).IsRefl := by

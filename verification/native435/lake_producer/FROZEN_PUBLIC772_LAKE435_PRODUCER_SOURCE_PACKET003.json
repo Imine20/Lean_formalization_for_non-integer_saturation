@@ -1,0 +1,49 @@
+{
+  "schema": "FROZEN_PUBLIC772_LAKE435_PRODUCER_SOURCE_PACKET_V3",
+  "Source_only": true,
+  "author_executed": false,
+  "selected_producer": "build_public_lake435_v3.py",
+  "selected_interface": "FROZEN_PUBLIC772_LAKE435_PRODUCER_INTERFACE003.json",
+  "result_schema": "FRESH_PUBLIC772_LAKE_PROJECT_BUILD_RESULT_V2_LEAN435",
+  "file_pins": {
+    "build_public_lake435_v3.py": {
+      "bytes": 24454,
+      "sha256": "7e1ce3905db5985853cc4cf1d9e04459e6bda2122be18361038baa9bb249cda9"
+    },
+    "prepare_dependency_build_v2.py": {
+      "bytes": 16602,
+      "sha256": "1ab7cd4d5c97272fc42865c1111e39f18533142a45e28e37d2769dabf1f6e61d"
+    },
+    "FROZEN_PUBLIC772_LAKE435_PRODUCER_INTERFACE003.json": {
+      "bytes": 6940,
+      "sha256": "0ed68a3eec166c8be1b53b55b7c318108012260eab78638ff68bc42178a34b9e"
+    },
+    "EXACT_WHOLE_PRODUCER002_TO003_COLLECT_INDEPENDENT_ERRORS.diff": {
+      "bytes": 2327,
+      "sha256": "c0673e63588aaddbc2a1be95926692819328118ff288cef3c894b70dad9546b3"
+    },
+    "HELD_PUBLIC772_LAKE435_PRODUCER003_HANDOFF.json": {
+      "bytes": 4203,
+      "sha256": "3c58df5f5c4e6f2ef412a1290f20ccdd2d300a9bd96cee9fdfe4b7e9bbae3433"
+    },
+    "WHOLE435_LAKE_PRODUCER003_COLLECT_MODE_INCREMENTAL_ENGLISH_LEDGER001.json": {
+      "bytes": 2272,
+      "sha256": "d29de8bca106499f300639ea161af92756dcbec70300df2798bc2352bd773cdf"
+    }
+  },
+  "repository_inputs": "Explicit current manifest CLI SHA, actual Source namespace, current lock/lakefile and complete source/runtime/dependency BEFORE+AFTER guards.",
+  "reviewed_runtime_executor": {
+    "schema": "MIGRATE435_NATIVE_ACTUAL_WAIT_V4",
+    "Root_execution_required": true
+  },
+  "unselected_previous_packet": {
+    "path": "FROZEN_PUBLIC772_LAKE435_PRODUCER_SOURCE_PACKET002.json",
+    "bytes": 2457,
+    "sha256": "6453bd7b412eb0f791aa6735ca123fd9ee3160dda89050a93161fa9a4d6e4c76"
+  },
+  "change_scope": "Optional false-by-default independent errors collection; omit only --fail-fast when enabled; record Boolean. Ten non-main functions exact.",
+  "old424_object_reuse": false,
+  "new435_partial_reuse_explicit": true,
+  "per_module_native_child_waits_claimed": false,
+  "whole772_build_or_strong_acceptance": false
+}

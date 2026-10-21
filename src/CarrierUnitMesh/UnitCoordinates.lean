@@ -1,6 +1,8 @@
 import CarrierUnitMesh.CoarseBallComparisons
 import Mathlib.Combinatorics.SimpleGraph.Diam
 
+set_option backward.isDefEq.respectTransparency false
+
 /-! SOURCE-ONLY candidate. No Lean execution or kernel acceptance is claimed.
 Actual coordinate potentials descend to the two licensed quotients. Every
 edge changes their sum by at most one. All global reachability comes from the

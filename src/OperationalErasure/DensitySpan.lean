@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Tactic
 
 /-! Source-only density-state/all-matrix equivalence for an arbitrary complex
@@ -45,7 +46,7 @@ private theorem fixed_positive_of_fixed_density (Q : Matrix α α ℂ)
   have htn : t ≠ 0 := by
     intro h
     apply htrace
-    simpa only [h, Complex.ofReal_zero] using he.symm
+    simpa [h] using he.symm
   let σ : Matrix α α ℂ := ((t⁻¹ : ℝ) : ℂ) • ρ
   have hσpos : σ.PosSemidef := hpos.smul
     ((RCLike.ofReal_nonneg (K := ℂ)).mpr (inv_nonneg.mpr ht))

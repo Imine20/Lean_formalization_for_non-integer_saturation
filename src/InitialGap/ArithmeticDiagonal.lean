@@ -55,7 +55,7 @@ theorem diagonal_le_weighted_box (N : ℕ) (hN : 3 ≤ N) {R : ℝ} (hR : 0 ≤ 
     have hle : seedOverlap R I I ≤ ∫⁻ x, cutoffSeed R I x ∂halfPlaneArea := by
       apply lintegral_mono
       intro x
-      simpa using mul_le_mul_left' (cutoffSeed_le_one R I x) (cutoffSeed R I x)
+      simpa using mul_le_mul_left (cutoffSeed_le_one R I x) (cutoffSeed R I x)
     have hh := ENNReal.toReal_mono ENNReal.ofReal_ne_top (hle.trans (cutoff_seed_area_linear hR I))
     rw [ENNReal.toReal_ofReal (show 0 ≤ 64*(R+1) by positivity)] at hh
     simpa only [f, one_smul] using hh

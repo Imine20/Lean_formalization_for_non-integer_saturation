@@ -55,9 +55,13 @@ theorem psi_one {Y y : ℝ} (hY : 0 < Y) (hy : 2 * Y ≤ y) : psi Y y = 1 := by
 
 theorem psi_hasDeriv {Y : ℝ} (hY : 0 < Y) (y : ℝ) :
     HasDerivAt (psi Y) (deriv Real.smoothTransition ((y-Y)/Y) / Y) y := by
+  change HasDerivAt (fun x : ℝ => Real.smoothTransition ((x - Y) / Y))
+    (deriv Real.smoothTransition ((y - Y) / Y) / Y) y
   have hd := ((Real.smoothTransition.contDiff (n := 1)).differentiable_one ((y-Y)/Y)).hasDerivAt
   convert hd.comp y (((hasDerivAt_id y).sub_const Y).div_const Y) using 1 <;>
-    simp [psi, div_eq_mul_inv]
+    first
+    | rfl
+    | simp only [Function.comp_def, id_eq, div_eq_mul_inv, one_mul]
 
 theorem psi_deriv_bound {Y : ℝ} (hY : 0 < Y) (y : ℝ) :
     |deriv (psi Y) y| ≤ cutoffC / Y := by

@@ -1,0 +1,73 @@
+{
+  "schema": "INERT_NATIVE435_DRIVER006_STATIC_SOURCE_QA_V1",
+  "Source_only": true,
+  "candidate_controls_or_cache_policy_executed_by_author": false,
+  "Python38_AST_parse": true,
+  "old_top_level_functions": 41,
+  "new_top_level_functions": 43,
+  "raw_identical_old_functions": [
+    "need",
+    "save",
+    "ref",
+    "utc",
+    "typed_key",
+    "names",
+    "pins",
+    "unchanged",
+    "namespace",
+    "memory_available",
+    "start_ticks",
+    "run_child",
+    "view",
+    "check_projections",
+    "native_project_result",
+    "fresh_certificate",
+    "local_path",
+    "verified_reference",
+    "inside",
+    "packet_inputs",
+    "source_inputs",
+    "build_tools",
+    "module_text",
+    "discovery_view",
+    "verify_child_reference",
+    "complete_manifest",
+    "derive_batches",
+    "qualify_tools",
+    "discovery_stage",
+    "qualify_discovery",
+    "derive_contract",
+    "dependency_manifest_origin",
+    "acceptance_stage",
+    "verified_phase",
+    "compare_build_guards",
+    "qualify_lake_producer",
+    "acceptance_components",
+    "finish_body_and_guards"
+  ],
+  "only_changed_old_functions": [
+    "read",
+    "sha",
+    "main"
+  ],
+  "added_helpers": [
+    "task_cache_advice_scope",
+    "task_clean_input_cache"
+  ],
+  "all207_original_need_conditions_preserved_in_per_function_order": true,
+  "old_need_count": 207,
+  "new_need_count": 211,
+  "all_original_qualify_replay_body_and_wait_algorithms_raw_identical": true,
+  "output_schemas_unchanged": true,
+  "Lean15_packet_unchanged": "1e86b965c10c163f628769088589d24f102d385e62df9d8d110ea8ac720a638c",
+  "new_Source": {
+    "bytes": 97110,
+    "sha256": "fd7cf542807d5aaa348af1ca0080112db32a8eb899c6f54a6bd5072a545c7586"
+  },
+  "old_Source": {
+    "bytes": 94467,
+    "sha256": "7bd82716a276a2cbd293187074ba7ccd819124bef270072c7b084a64ea1f3739"
+  },
+  "separate_selected_synthetic_controls": "reviews/strong_driver006_controls_source001/check_driver006_read_sha_cache_controls_v2.py",
+  "real_peak_host_recovery_or_acceptance_claimed": false
+}

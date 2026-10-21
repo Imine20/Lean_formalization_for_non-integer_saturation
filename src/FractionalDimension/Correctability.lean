@@ -74,8 +74,10 @@ theorem symplecticBilin_isRefl (n : ℕ) : (symplecticBilin n).IsRefl :=
   (symplecticBilin_isAlt n).isRefl
 
 theorem symplectic_eq_zero_comm (p q : Pauli n) :
-    symplectic p q = 0 ↔ symplectic q p = 0 :=
-  (symplecticBilin_isRefl n).ortho_comm
+    symplectic p q = 0 ↔ symplectic q p = 0 := by
+  constructor
+  · exact symplecticBilin_isRefl n p q
+  · exact symplecticBilin_isRefl n q p
 
 theorem symplectic_single_z (p : Pauli n) (i : Fin n) :
     symplectic p (0, Pi.single i 1) = p.1 i := by
@@ -89,14 +91,23 @@ theorem symplectic_single_x (p : Pauli n) (i : Fin n) :
 
 /-- Every coordinate is detected by a one-site probe; there is no radical. -/
 theorem symplecticBilin_nondegenerate (n : ℕ) : (symplecticBilin n).Nondegenerate := by
-  intro p hp
-  apply Prod.ext
-  · funext i
-    have h := hp (0, Pi.single i 1)
-    simpa only [symplecticBilin_apply, symplectic_single_z] using h
-  · funext i
-    have h := hp (Pi.single i 1, 0)
-    simpa only [symplecticBilin_apply, symplectic_single_x, neg_eq_zero] using h
+  have hleft : ∀ p : Pauli n, (∀ q, symplecticBilin n p q = 0) → p = 0 := by
+    intro p hp
+    apply Prod.ext
+    · funext i
+      change p.1 i = 0
+      have h := hp (0, Pi.single i 1)
+      simpa only [symplecticBilin_apply, symplectic_single_z] using h
+    · funext i
+      change p.2 i = 0
+      have h := hp (Pi.single i 1, 0)
+      simpa only [symplecticBilin_apply, symplectic_single_x, neg_eq_zero] using h
+  constructor
+  · exact hleft
+  · intro p hp
+    apply hleft p
+    intro q
+    exact (symplectic_eq_zero_comm p q).mpr (hp q)
 
 /-- Both Pauli coordinates vanish outside the specified region. -/
 def Supported (p : Pauli n) (U : Finset (Fin n)) : Prop :=
@@ -337,7 +348,7 @@ theorem correctable_union_of_separated {C : BinaryStabilizer n}
   have hcU := P.restrict_mem_centralizer_of_separated hUV hsep hp hc
   have hsep' : ∀ q ∈ V, ∀ r ∈ U, ¬ P.graph.Adj q r := by
     intro q hq r hr h
-    exact hsep r hr q hq (P.graph.symm h)
+    exact hsep r hr q hq (P.graph.adj_symm h)
   have hp' : Supported p (V ∪ U) := by simpa [Finset.union_comm] using hp
   have hcV := P.restrict_mem_centralizer_of_separated hUV.symm hsep' hp' hc
   have hsU := hU _ (restrictPauli_supported U p) hcU

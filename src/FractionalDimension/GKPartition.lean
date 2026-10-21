@@ -42,12 +42,35 @@ def corner11Equiv (a : I → G) (b : J → G) (invI : I ≃ I) (invJ : J ≃ J) 
 theorem weight_eq_sum_view00 (w : Face G I J → F2) :
     weight w = ∑ h : G, gridWeight (view00 w h) := by
   classical
-  simp only [gridWeight, weight, view00, Finset.card_eq_sum_ones, Finset.sum_filter]
-  rw [Fintype.sum_prod_type]
-  apply Finset.sum_congr rfl
-  intro h _
-  rw [Fintype.sum_prod_type]
-  exact Finset.sum_comm
+  let count : G → I → J → ℕ := fun h i j => if w (h, i, j) = 0 then 0 else 1
+  calc
+    weight w = ∑ h : G, ∑ i : I, ∑ j : J, count h i j := by
+      unfold weight
+      rw [Finset.card_eq_sum_ones, Finset.sum_filter, Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl
+      intro h _
+      rw [Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      by_cases hzero : w (h, i, j) = 0 <;> simp [count, hzero]
+    _ = ∑ h : G, ∑ j : J, ∑ i : I, count h i j := by
+      apply Finset.sum_congr rfl
+      intro h _
+      exact Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+        (f := fun (i : I) (j : J) => count h i j)
+    _ = ∑ h : G, gridWeight (view00 w h) := by
+      apply Finset.sum_congr rfl
+      intro h _
+      unfold gridWeight
+      apply Finset.sum_congr rfl
+      intro j _
+      unfold weight
+      rw [Finset.card_eq_sum_ones, Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hzero : w (h, i, j) = 0 <;> simp [count, view00, hzero]
 
 theorem weight_eq_sum_view10 (a : I → G) (invI : I ≃ I) (w : Face G I J → F2) :
     weight w = ∑ h : G, gridWeight (view10 a invI w h) := by

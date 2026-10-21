@@ -4,7 +4,9 @@ namespace FractionalDimension.LinkedSupportGeneralPairing
 open SupportMinimal EvenPairing LinkedSupport
 
 theorem binary_cases (x : ZMod 2) : x = 0 ∨ x = 1 := by
-  fin_cases x <;> simp
+  fin_cases x
+  · exact Or.inl rfl
+  · exact Or.inr rfl
 
 /-- A set closed under a row's matching has zero restricted dot product. -/
 theorem restrict_orthogonal {n : ℕ} (u v : Word n)
@@ -51,7 +53,7 @@ theorem closed_subset_eq_support {n : ℕ} {J : Type*}
     (hc : ∀ j (x : overlap u (rows j)), x.val ∈ t →
       (mate j x).val ∈ t) : t = support u := by
   have hr : restrict u t ∈ dual (dual C) := by
-    change ∀ v ∈ dual C, (dotForm n).IsOrtho v (restrict u t)
+    change ∀ v ∈ dual C, (dotForm n) v (restrict u t) = 0
     rw [← hspan]
     intro v hv
     refine Submodule.span_induction (fun v hv => ?_) ?_ ?_ ?_ hv
@@ -59,7 +61,7 @@ theorem closed_subset_eq_support {n : ℕ} {J : Type*}
       change dotProduct (rows j) (restrict u t) = 0
       rw [dotProduct_comm]
       exact restrict_orthogonal u (rows j) (mate j) (hinv j) (hfree j) t (hc j)
-    · simp [LinearMap.BilinForm.IsOrtho]
+    · simp only [map_zero, LinearMap.zero_apply]
     · intro a b _ _ ha hb
       change (dotForm n) (a + b) (restrict u t) = 0
       rw [map_add, LinearMap.add_apply, ha, hb, add_zero]
@@ -84,7 +86,7 @@ theorem orthogonal_subset_eq_support {n : ℕ} {J : Type*}
     (t : Finset (Fin n)) (ht : t ⊆ support u) (hne : t.Nonempty)
     (horth : ∀ j, ∑ i, restrict u t i * rows j i = 0) : t = support u := by
   have hr : restrict u t ∈ dual (dual C) := by
-    change ∀ v ∈ dual C, (dotForm n).IsOrtho v (restrict u t)
+    change ∀ v ∈ dual C, (dotForm n) v (restrict u t) = 0
     rw [← hspan]
     intro v hv
     refine Submodule.span_induction (fun v hv => ?_) ?_ ?_ ?_ hv
@@ -92,7 +94,7 @@ theorem orthogonal_subset_eq_support {n : ℕ} {J : Type*}
       change dotProduct (rows j) (restrict u t) = 0
       rw [dotProduct_comm]
       exact horth j
-    · simp [LinearMap.BilinForm.IsOrtho]
+    · simp only [map_zero, LinearMap.zero_apply]
     · intro a b _ _ ha hb
       change (dotForm n) (a + b) (restrict u t) = 0
       rw [map_add, LinearMap.add_apply, ha, hb, add_zero]

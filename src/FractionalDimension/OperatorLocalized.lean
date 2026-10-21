@@ -2,6 +2,8 @@ import FractionalDimension.OperatorMinimum
 import FractionalDimension.LocalizedTradeoff
 import FractionalDimension.PhysicalScaleApplication
 
+set_option backward.isDefEq.respectTransparency false
+
 /-! Localized parameter theorems over ALL actual operator lists generating the
 fixed CSS stabilizer group. Arbitrary index universes, infinite repetition,
 high weight and nonlocal support remain admissible. The graph is the actual
@@ -47,8 +49,8 @@ theorem localized_bound_actual_operators {M : CSSMatrixFamily}
     congrFun (finitePresentation_graphs Q) m
   exact LocalizedBound.localized_parameter_bound (F m).presentation (F m).connected
     d R hd hd1 hR beta cb Cb Cs hbeta hcb hCb hCs
-    (by simpa only [hg] using hlower) (by simpa only [hg] using hupper)
-    (by simpa only [hg] using hsphere) hsmall
+    (by simpa only [hg, CSSMatrixFamily.toStabilizerFamily] using hlower) (by simpa only [hg, CSSMatrixFamily.toStabilizerFamily] using hupper)
+    (by simpa only [hg, CSSMatrixFamily.toStabilizerFamily] using hsphere) hsmall
 
 /-- The exact factor-twelve physical-scale theorem also covers all actual
 operator lists, with no coordinate decomposition or locality certificate. -/
@@ -75,7 +77,7 @@ theorem physical_tradeoff_actual_operators {M : CSSMatrixFamily}
     congrFun (finitePresentation_graphs Q) m
   exact PhysicalScaleApplication.physical_scale_parameter_tradeoff (F m).presentation (F m).connected
     d L hd hd1 beta cs Cs Cd eta hbeta hcs hCs hCd heta hdUpper
-    (by simpa only [hg] using hshellLower) (by simpa only [hg] using hshellUpper)
+    (by simpa only [hg, CSSMatrixFamily.toStabilizerFamily] using hshellLower) (by simpa only [hg, CSSMatrixFamily.toStabilizerFamily] using hshellUpper)
     hetaUpper hetaSmall hscale
 
 end

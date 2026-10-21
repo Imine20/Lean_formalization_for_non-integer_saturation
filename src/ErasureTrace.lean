@@ -92,7 +92,7 @@ lemma matrixEquiv_apply (A : CSSErrorSectors.Op (n:=n)) (x y : Bits n) :
 
 @[simp] lemma basisFun_apply (x y : Bits n) :
     EuclideanSpace.basisFun (Bits n) ℂ y x = if x=y then 1 else 0 := by
-  simp [EuclideanSpace.basisFun_apply,EuclideanSpace.single_apply]
+  simp [EuclideanSpace.basisFun_apply,PiLp.single_apply]
 
 end
 end ActualErasureTwirl

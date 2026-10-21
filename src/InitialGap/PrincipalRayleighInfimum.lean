@@ -47,7 +47,7 @@ theorem refining_riesz_weak_tendsto (F : Filter (WeakDual ℝ H)) (x : H)
     (hF : F ≤ 𝓝 (weakRiesz H x)) :
     Tendsto (fun φ => weakRiesz H (rieszInverse H φ)) F (𝓝 (weakRiesz H x)) := by
   change Filter.map (fun φ => weakRiesz H (rieszInverse H φ)) F ≤ 𝓝 (weakRiesz H x)
-  simpa only [weakRiesz_rieszInverse, Filter.map_id] using hF
+  simpa only [weakRiesz_rieszInverse, Filter.map_id'] using hF
 
 end Auxiliary.RayleighFilterTransport20261016
 

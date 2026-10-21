@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 
 open Set MeasureTheory
@@ -25,7 +26,10 @@ theorem hardy (a b : ℝ) (ha : 0 < a) (hab : a ≤ b)
     intro y hy
     rw [uIcc_of_le hab] at hy
     convert ((hd y hy).pow 2).div (hasDerivAt_id y) (hn y hy) using 1 <;>
-      simp only [Pi.pow_apply, id_eq] <;> field_simp <;> ring
+      first
+      | rfl
+      | (try simp only [Pi.pow_apply, Pi.div_apply, id_eq]) <;>
+        field_simp [hn y hy] <;> ring
   have hF := intervalIntegral.integral_eq_sub_of_hasDerivAt hD ((hK.const_mul 2).sub hI)
   simp only [ua, ub, zero_pow (by decide : 2 ≠ 0), zero_div, sub_self] at hF
   rw [intervalIntegral.integral_sub (hK.const_mul 2) hI,

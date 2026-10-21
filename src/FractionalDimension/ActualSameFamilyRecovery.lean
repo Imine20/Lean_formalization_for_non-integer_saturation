@@ -25,9 +25,10 @@ def projection (M : CSSMatrixFamily) (m : ℕ) :
 
 theorem projection_eq_rowCode (M : CSSMatrixFamily) (m : ℕ) :
     projection M m = matrixEquiv ((rowCode (M.HX m) (M.HZ m)).starProjection.toLinearMap) := by
-  unfold projection codeProjection
-  rw [rowCode_eq_cosetCode]
-  rfl
+  set_option backward.isDefEq.respectTransparency false in
+    unfold projection codeProjection
+    rw [rowCode_eq_cosetCode]
+    rfl
 
 /-- Finite correction-sector and reinsertion indices, with no supplied decoder. -/
 abbrev RecoveryIndex (M : CSSMatrixFamily) (m : ℕ) (R : Finset (Fin (M.n m))) :=
@@ -65,10 +66,58 @@ theorem recoveryProperties (M : CSSMatrixFamily) (m : ℕ)
   have hs : (M.toStabilizerFamily.code m).stabilizer =
       (CSSDistance.rowSpace (M.HX m)).prod (CSSDistance.rowSpace (M.HZ m)) :=
     CSSDistance.stabilizer_eq_prod_rowSpaces (M.HX m) (M.HZ m) (M.orthogonal m)
-  exact ⟨CSSRectangularRecovery.erasureRecoveryKraus_complete _ _ _ _ hs R hc,
-    CSSRectangularRecovery.erasureRecovery_trace _ _ _ _ hs R hc,
-    fun γ _ τ hτ => CSSRectangularRecovery.erasureRecovery_completely_positive _ _ _ _ R τ hτ,
-    fun ρ hρ => CSSRectangularRecovery.erasureRecovery_corrects _ _ _ _ hs R hc ρ hρ⟩
+  let targetFintype : Fintype (RecoveryIndex M m R) := inferInstance
+  let helperFintype : Fintype (RecoveryIndex M m R) :=
+    @instFintypeProd
+      (Sector (M.toStabilizerFamily.code m) R ⊕ Bits (M.toStabilizerFamily.n m))
+      (Local R)
+      (@instFintypeSum
+        (Sector (M.toStabilizerFamily.code m) R)
+        (Bits (M.toStabilizerFamily.n m))
+        (CSSErrorSectors.sectorFintype (M.toStabilizerFamily.code m) R)
+        Pi.instFintype)
+      Pi.instFintype
+  have hEnum : helperFintype = targetFintype := Subsingleton.elim _ _
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h :
+        (letI : Fintype (RecoveryIndex M m R) := helperFintype
+         (∑ a, (recoveryKraus M m R a).conjTranspose * recoveryKraus M m R a) = 1) := by
+      exact CSSRectangularRecovery.erasureRecoveryKraus_complete
+        (M.toStabilizerFamily.code m)
+        (CSSDistance.rowSpace (M.HX m)) (CSSDistance.rowSpace (M.HZ m))
+        (matrix_orthogonality (M.HX m) (M.HZ m) (M.orthogonal m)) hs R hc
+    rw [hEnum] at h
+    exact h
+  · intro τ
+    have h :
+        (letI : Fintype (RecoveryIndex M m R) := helperFintype
+         Matrix.trace (krausMap (recoveryKraus M m R) τ) = Matrix.trace τ) := by
+      exact CSSRectangularRecovery.erasureRecovery_trace
+        (M.toStabilizerFamily.code m)
+        (CSSDistance.rowSpace (M.HX m)) (CSSDistance.rowSpace (M.HZ m))
+        (matrix_orthogonality (M.HX m) (M.HZ m) (M.orthogonal m)) hs R hc τ
+    rw [hEnum] at h
+    exact h
+  · intro γ inst τ hτ
+    have h :
+        (letI : Fintype (RecoveryIndex M m R) := helperFintype
+         (amplifiedMap (recoveryKraus M m R) τ).PosSemidef) := by
+      exact CSSRectangularRecovery.erasureRecovery_completely_positive
+        (M.toStabilizerFamily.code m)
+        (CSSDistance.rowSpace (M.HX m)) (CSSDistance.rowSpace (M.HZ m))
+        (matrix_orthogonality (M.HX m) (M.HZ m) (M.orthogonal m)) R τ hτ
+    rw [hEnum] at h
+    exact h
+  · intro ρ hρ
+    have h :
+        (letI : Fintype (RecoveryIndex M m R) := helperFintype
+         krausMap (recoveryKraus M m R) (ActualErasureTwirl.partialTrace R ρ) = ρ) := by
+      exact CSSRectangularRecovery.erasureRecovery_corrects
+        (M.toStabilizerFamily.code m)
+        (CSSDistance.rowSpace (M.HX m)) (CSSDistance.rowSpace (M.HZ m))
+        (matrix_orthogonality (M.HX m) (M.HZ m) (M.orthogonal m)) hs R hc ρ hρ
+    rw [hEnum] at h
+    exact h
 
 /-- The strict threshold is the TRUE attained ordinary minimum, not a certified
 ceiling lower sequence. The actual code-distance proof derives correctability. -/

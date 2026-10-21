@@ -55,7 +55,9 @@ theorem core_cutoff_scalar_tendsto_zero [Fact (3 ≤ N)]
       (cutoff_upper N hN q c χ hχ)).toLp
       (fun w => χ w * scalarLift N ((scalarCoreEquiv N).symm (u j)) w)) atTop (𝓝 0) := by
   simp only [scalarCutoff_class N hN q c χ hχ, scalarOperator_coreRepresentative]
-  simpa using ((scalarCutoff N hN q c χ).continuous.tendsto 0).comp hu
+  change Tendsto ((scalarCutoff N hN q c χ) ∘
+    fun j => (u j : Lp ℝ 2 (principalBundleMeasure N))) atTop (𝓝 0)
+  simpa only [map_zero] using ((scalarCutoff N hN q c χ).continuous.tendsto 0).comp hu
 
 include hχ in
 lemma derivativeCutoff_ae (f : compactSmoothSpace N) (v : ℂ) :
@@ -168,7 +170,7 @@ theorem core_cutoff_derivative_tendsto [hFact : Fact (3 ≤ N)]
   have hg' := ((directionL2 v).continuous.tendsto (vectorCutoff N hFact.out q c χ g)).comp
     (((vectorCutoff N hFact.out q c χ).continuous.tendsto g).comp hg)
   have hu' := ((derivativeCutoff N hFact.out q c χ v).continuous.tendsto 0).comp hu
-  simpa only [map_zero, add_zero, l2GradientOperator, LinearMap.comp_apply,
+  simpa only [Function.comp, map_zero, add_zero, l2GradientOperator, LinearMap.comp_apply,
     LinearEquiv.coe_toLinearMap] using hg'.add hu'
 
 end InitialGap.PrincipalCutoffLimits20261016

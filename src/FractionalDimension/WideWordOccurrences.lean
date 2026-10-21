@@ -27,7 +27,11 @@ instance labelsNonempty {J : Type*} [Nonempty J] (n : ℕ) : Nonempty (Labels J 
 @[simp] theorem labels_card {J : Type*} [Fintype J] (n : ℕ) :
     Fintype.card (Labels J n) = Fintype.card J ^ n := by
   induction n with
-  | zero => simp [Labels]
+  | zero =>
+    calc
+      Fintype.card (Labels J 0) = Fintype.card Unit :=
+        Fintype.card_congr (Equiv.ulift : Labels J 0 ≃ Unit)
+      _ = Fintype.card J ^ 0 := by simp
   | succ n ih =>
     change Fintype.card (J × Labels J n) = _
     rw [Fintype.card_prod, ih, pow_succ, Nat.mul_comm]
@@ -50,11 +54,17 @@ theorem evolve_occurrences (T : ℕ → J → E →L[ℝ] E) (r n : ℕ) :
     evolve (averaged T) r n =
       ((Fintype.card J : ℝ)⁻¹ ^ n) • ∑ w : Labels J n, ordered T r n w := by
   induction n with
-  | zero => simp [evolve, Labels, ordered]
+  | zero =>
+    change ContinuousLinearMap.id ℝ E =
+      ((Fintype.card J : ℝ)⁻¹ ^ 0) •
+        ∑ _w : Labels J 0, ContinuousLinearMap.id ℝ E
+    simp only [pow_zero, one_smul, Finset.sum_const, Finset.card_univ,
+      labels_card, one_nsmul]
   | succ n ih =>
     simp only [evolve, averaged, ih, ContinuousLinearMap.smul_comp,
       ContinuousLinearMap.comp_smul, smul_smul]
-    change _ = _ • ∑ w : J × Labels J n, _
+    change _ = _ • ∑ w : J × Labels J n,
+      (T (r+n) w.1).comp (ordered T r n w.2)
     rw [Fintype.sum_prod_type]
     simp only [ordered, ← ContinuousLinearMap.mul_def, Finset.sum_mul, Finset.mul_sum]
     rw [pow_succ]

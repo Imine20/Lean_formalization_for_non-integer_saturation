@@ -41,6 +41,6 @@ theorem coefficient_limit_ae
   have hleft := (ha q).comp hφ.tendsto_atTop
   have hright := (tendsto_const_nhds (x := t) (f := atTop)).mul hq
   apply tendsto_nhds_unique hleft
-  simpa only [hid] using hright
+  simpa only [hid, Function.comp_def] using hright
 
 end InitialGap.WeakPretraceLimit20261016

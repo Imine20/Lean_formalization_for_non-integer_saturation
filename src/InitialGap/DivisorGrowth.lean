@@ -1,5 +1,5 @@
 import InitialGap.MatrixCount
-import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 set_option maxHeartbeats 1000000
@@ -74,7 +74,7 @@ lemma exponent_add_one_le_two_pow (v : ℕ) : (v : ℝ)+1 ≤ (2:ℝ)^v := by
         ← Real.rpow_natCast_mul (Nat.cast_nonneg p), mul_comm]
     simp_rw [he]
     rw [Real.finset_prod_rpow]
-    · have hn : ∏ p ∈ s, p^(m.factorization p) = m := Nat.factorization_prod_pow_eq_self hm0
+    · have hn : ∏ p ∈ s, p^(m.factorization p) = m := (Nat.prod_primeFactors_pow_factorization (n := m) hm0).symm
       norm_cast
       rw [hn]
     · intro p hp; positivity
@@ -82,7 +82,7 @@ lemma exponent_add_one_le_two_pow (v : ℕ) : (v : ℝ)+1 ≤ (2:ℝ)^v := by
   push_cast
   calc
     _ ≤ ∏ p ∈ s, c p * ((p:ℝ)^η)^(m.factorization p) :=
-      Finset.prod_le_prod (fun p hp => by positivity) hlocal
+      Finset.prod_le_prod₀ (fun p hp => by positivity) hlocal
     _ = (∏ p ∈ s, c p) * (m:ℝ)^η := by rw [Finset.prod_mul_distrib, hprod]
     _ ≤ C₀^P * (m:ℝ)^η := mul_le_mul_of_nonneg_right hconst (by positivity)
 
@@ -133,7 +133,7 @@ theorem matrixBox_power_bound (η : ℝ) (hη : 0 < η) :
       (((R-1)/N+1-(-R-1)/N).toNat:ℝ) *
       (2*(Density20261016.divisorEnvelope R:ℝ)) := by exact_mod_cast h
   apply hc.trans
-  apply add_le_add_left
+  apply add_le_add_right
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   nlinarith
 

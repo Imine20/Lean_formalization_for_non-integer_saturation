@@ -34,11 +34,16 @@ theorem eigenfunction_angularMean_ODE {f : ℝ × ℝ → ℝ} {lam : ℝ}
         (parameter_hasDerivAt hF t θ).deriv] at h
     exact h
   have hi := congrArg (fun g : ℝ → ℝ => ∫ θ in (0 : ℝ)..2 * π, g θ) (funext hp)
-  dsimp only at hi
   rw [intervalIntegral.integral_add
+      (f := fun θ : ℝ => parameterVelocity (parameterVelocity F) (t, θ) +
+        (cosh t / sinh t) * parameterVelocity F (t, θ))
+      (g := fun θ : ℝ => (sinh t ^ 2)⁻¹ * deriv (deriv (angularProfile f t)) θ)
       ((ha.add (continuous_const.mul hv)).intervalIntegrable 0 (2 * π))
       ((continuous_const.mul hc).intervalIntegrable 0 (2 * π)),
-    intervalIntegral.integral_add (ha.intervalIntegrable 0 (2 * π))
+    intervalIntegral.integral_add
+      (f := fun θ : ℝ => parameterVelocity (parameterVelocity F) (t, θ))
+      (g := fun θ : ℝ => (cosh t / sinh t) * parameterVelocity F (t, θ))
+      (ha.intervalIntegrable 0 (2 * π))
       ((continuous_const.mul hv).intervalIntegrable 0 (2 * π)),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul, angular_second_derivative_integral_zero hf t] at hi

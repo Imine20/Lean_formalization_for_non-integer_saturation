@@ -15,7 +15,7 @@ lemma smallerL2_ae {X : Type*} [MeasurableSpace X] (μ ν : Measure X) (h : ν �
 lemma smallerL2_norm {X : Type*} [MeasurableSpace X] (μ ν : Measure X) (h : ν ≤ μ)
     (u : Lp ℝ 2 μ) : ‖smallerL2 μ ν h u‖ ≤ ‖u‖ := by
   rw [smallerL2, Lp.norm_toLp, Lp.norm_def]
-  exact ENNReal.toReal_mono (Lp.memLp u).2.ne (eLpNorm_mono_measure _ h)
+  exact ENNReal.toReal_mono (Lp.memLp u).eLpNorm_ne_top (eLpNorm_mono_measure _ h)
 
 def smallerL2CLM {X : Type*} [MeasurableSpace X] (μ ν : Measure X) (h : ν ≤ μ) :
     Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 ν :=
@@ -84,7 +84,13 @@ theorem rectangleTransport_norm_eq (a b : Plane) (u : Lp ℝ 2 (volume : Measure
       rw [Lp.norm_def]
       exact congrArg ENNReal.toReal (eLpNorm_congr_ae (rectangleTransport_congr a b u f hf))
     _ = (eLpNorm (f ∘ planeComplex) 2 (volume.prod volume)).toReal := by
-      rw [Auxiliary.LocalRellich20261016.rectangleMeasure, eLpNorm_restrict_eq_of_support_subset hs]
+      have hfm : AEStronglyMeasurable (f ∘ planeComplex) (volume.prod volume) :=
+        (Lp.aestronglyMeasurable
+          (Lp.compMeasurePreserving planeComplex planeComplex_measurePreserving u)).congr
+            ((Lp.coeFn_compMeasurePreserving u planeComplex_measurePreserving).trans
+              (planeComplex_measurePreserving.quasiMeasurePreserving.ae hf))
+      rw [Auxiliary.LocalRellich20261016.rectangleMeasure,
+        eLpNorm_restrict_eq_of_support_subset hfm hs]
     _ = ‖Lp.compMeasurePreserving planeComplex planeComplex_measurePreserving u‖ := by
       rw [Lp.norm_def]
       apply congrArg ENNReal.toReal

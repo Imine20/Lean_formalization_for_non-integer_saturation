@@ -40,7 +40,7 @@ lemma band_le_core_sheet (N : ℕ) [NeZero N] (Y : ℝ)
     simp only [indicator_of_mem hb, indicator_of_mem hq]
     exact le_refl _
   · simp only [indicator_of_notMem hb]
-    exact zero_le _
+    exact zero_le
 
 lemma outside_core_le_tail_band (N : ℕ) [NeZero N] (f : PrincipalSurface N → ℝ)
     (Y B : ℝ) (c : IntegralGroup ⧸ CongruenceSubgroup.Gamma N)
@@ -95,11 +95,11 @@ theorem actual_compact_core_nonescape_lintegral (N : ℕ) [NeZero N]
     apply (outside_core_le_tail_band N f Y B c hzero).trans
     apply (hh c.out).trans
     exact add_le_add
-      (mul_le_mul_left' (lintegral_mono_set (fun z (hz : z ∈ fdBand Y B) => hz.1)) 8)
-      (mul_le_mul_left' (band_le_core_sheet N Y c M) _)
+      (mul_le_mul_right (lintegral_mono_set (fun z (hz : z ∈ fdBand Y B) => hz.1)) 8)
+      (mul_le_mul_right (band_le_core_sheet N Y c M) _)
   have hsum := Finset.sum_le_sum (fun c (hc : c ∈ Finset.univ) => hsheet c)
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at hsum
-  have hscaled := mul_le_mul_left' hsum (1/2 : ℝ≥0∞)
+  have hscaled := mul_le_mul_right hsum (1/2 : ℝ≥0∞)
   have hout : (∫⁻ q in Kᶜ, M q ∂principalBundleMeasure N) ≤
       8 * dirichletEnergy N f hf.differentiable +
       ENNReal.ofReal (32*CuspHardy.cutoffC^2) *
@@ -117,7 +117,7 @@ theorem actual_compact_core_nonescape_lintegral (N : ℕ) [NeZero N]
     _ ≤ (∫⁻ q in K, M q ∂principalBundleMeasure N) +
         (8 * dirichletEnergy N f hf.differentiable +
         ENNReal.ofReal (32*CuspHardy.cutoffC^2) *
-        (∫⁻ q in K, M q ∂principalBundleMeasure N)) := add_le_add_left hout _
+        (∫⁻ q in K, M q ∂principalBundleMeasure N)) := add_le_add le_rfl hout
     _ = _ := by
       rw [ENNReal.ofReal_add (by norm_num : (0 : ℝ) ≤ 1) (by positivity), ENNReal.ofReal_one]
       ring

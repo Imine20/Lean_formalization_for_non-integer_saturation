@@ -154,9 +154,11 @@ def cellGraph {H : Type*} {b : ℕ} (js : List ℕ)
   Adj c d := c ≠ d ∧ ∃ X Y : ℕ,
     CornerOf c X Y ∧ CornerOf d X Y ∧ SheetCompatible js encode c.sheet d.sheet X Y
   symm := by
+    constructor
     rintro c d ⟨hne, X, Y, hc, hd, hcompat⟩
     exact ⟨hne.symm, X, Y, hd, hc, sheetCompatible_symm hcompat⟩
   loopless := by
+    constructor
     intro c h
     exact h.1 rfl
 

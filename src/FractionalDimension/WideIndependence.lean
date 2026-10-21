@@ -247,7 +247,7 @@ theorem compressed_subinterval (R : OuterRotation X D) (t : J → Fin s → D) (
       (baseOperator R F)^n := by
   classical
   induction n with
-  | zero => simpa only [evolve, ContinuousLinearMap.comp_id, pow_zero] using
+  | zero => simpa only [evolve, ContinuousLinearMap.comp_id, pow_zero, ContinuousLinearMap.one_def] using
       (extract_embed (X := X × K) (Y := Fin s → D))
   | succ n ih =>
     apply ContinuousLinearMap.ext

@@ -1,12 +1,11 @@
 {
-  "schema": "PUBLIC_FRACTAL_DEPENDENCY_LOCK_V1",
+  "schema": "PUBLIC_FRACTAL_DEPENDENCY_LOCK435_V1",
   "lean": {
-    "version": "4.24.0",
-    "toolchain": "leanprover/lean4:v4.24.0",
-    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "version": "4.35.0",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "compiler_sha256": {
-      "linux": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c",
-      "windows": "20bc808248e38cf072f84f4eb389f8f98e5925d703bcbfa400d9dd44f310c4db"
+      "linux": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
     }
   },
   "packages_directory": ".lake/packages",
@@ -14,7 +13,7 @@
     {
       "name": "plausible",
       "url": "https://github.com/leanprover-community/plausible",
-      "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover-community"
@@ -22,7 +21,7 @@
     {
       "name": "LeanSearchClient",
       "url": "https://github.com/leanprover-community/LeanSearchClient",
-      "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover-community"
@@ -30,7 +29,7 @@
     {
       "name": "importGraph",
       "url": "https://github.com/leanprover-community/import-graph",
-      "rev": "d768126816be17600904726ca7976b185786e6b9",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover-community"
@@ -38,7 +37,7 @@
     {
       "name": "proofwidgets",
       "url": "https://github.com/leanprover-community/ProofWidgets4",
-      "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
       "configFile": "lakefile.lean",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover-community"
@@ -46,7 +45,7 @@
     {
       "name": "aesop",
       "url": "https://github.com/leanprover-community/aesop",
-      "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07",
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover-community"
@@ -54,7 +53,7 @@
     {
       "name": "Qq",
       "url": "https://github.com/leanprover-community/quote4",
-      "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover-community"
@@ -62,7 +61,7 @@
     {
       "name": "batteries",
       "url": "https://github.com/leanprover-community/batteries",
-      "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover-community"
@@ -70,7 +69,7 @@
     {
       "name": "Cli",
       "url": "https://github.com/leanprover/lean4-cli",
-      "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
       "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover"
@@ -78,34 +77,13 @@
     {
       "name": "mathlib",
       "url": "https://github.com/leanprover-community/mathlib4",
-      "rev": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "configFile": "lakefile.lean",
       "manifestFile": "lake-manifest.json",
       "scope": "leanprover-community"
     }
   ],
-  "patches": [
-    {
-      "module": "Mathlib.Data.NNRat.Defs",
-      "package": "mathlib",
-      "relative_source": "Mathlib/Data/NNRat/Defs.lean",
-      "release_source": "patches/Mathlib/Data/NNRat/Defs.lean",
-      "sha256": "2080b9ec93281b240de9151a98ebd06519d96941083270ae4093680d1620e6c8"
-    },
-    {
-      "module": "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
-      "package": "mathlib",
-      "relative_source": "Mathlib/Analysis/SpecialFunctions/Complex/CircleAddChar.lean",
-      "release_source": "patches/Mathlib/Analysis/SpecialFunctions/Complex/CircleAddChar.lean",
-      "sha256": "3c58a576cc8ccdaa089fbc45ea065c6682e65408f9859ed56e5335d5ad2d9c62"
-    }
-  ],
-  "accepted_dependency_contract_sha256": "dc3712dac61c4085d3ab5a07bc13c27b81170399438354ec9eeecccb31223327",
-  "mathlib_upstream_config_sha256": {
-    "lake-manifest.json": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
-    "lakefile.lean": "025a69a1b84f1f4b894d22fb0ac7422773468b1f93cda4372aa6be90bc3cdebe",
-    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
-  },
-  "public_release_source_only": true,
-  "patched_modules_and_all_affected_imports_must_be_built_from_these_sources": true
+  "patches": [],
+  "baseline_preserved_commit": "c6e933a86a6f0006f3363dc1635cbd14c926a3e6",
+  "migration_native_build_and_full_acceptance_passed": false
 }

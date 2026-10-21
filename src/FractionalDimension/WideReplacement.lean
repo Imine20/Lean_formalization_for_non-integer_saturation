@@ -41,7 +41,7 @@ theorem two_step_bound (A P F : E →L[ℝ] E) (l b : ℝ)
     _ ≤ ‖(P.comp F).comp P + ((A - P).comp F).comp P‖ +
         ‖(A.comp F).comp (A - P)‖ := norm_add_le _ _
     _ ≤ (‖(P.comp F).comp P‖ + ‖((A - P).comp F).comp P‖) +
-        ‖(A.comp F).comp (A - P)‖ := add_le_add_right (norm_add_le _ _) _
+        ‖(A.comp F).comp (A - P)‖ := add_le_add_left (norm_add_le _ _) _
     _ ≤ b + l + l := add_le_add (add_le_add hbias hleft) hright
     _ = b + 2 * l := by ring
 

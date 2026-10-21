@@ -52,10 +52,10 @@ theorem balanced_unit_graph_geometry {lo hi b : ℕ} {theta alpha : ℝ}
     split_ifs <;> omega
   have hscaleLower (k : ℕ) (hk : k≤S.ratios.length) :
       l*(suffixScale S.ratios k:ℝ)^alpha≤(b:ℝ)^(S.ratios.length-k) := by
-    simpa only [hlen] using (hcompare m k (by simpa only [hlen] using hk)).1
+    simpa only [S, balancedSubdivision, balancedRatios, List.length_ofFn] using (hcompare m k (by simpa only [hlen] using hk)).1
   have hscaleUpper (k : ℕ) (hk : k≤S.ratios.length) :
       (b:ℝ)^(S.ratios.length-k)≤U*(suffixScale S.ratios k:ℝ)^alpha := by
-    simpa only [hlen] using (hcompare m k (by simpa only [hlen] using hk)).2
+    simpa only [S, balancedSubdivision, balancedRatios, List.length_ofFn] using (hcompare m k (by simpa only [hlen] using hk)).2
   let g : H := encodedBaseSheet hb e
   have hf := fine_diameter_bounds S e g
   have hk := coarse_diameter_bounds S e g

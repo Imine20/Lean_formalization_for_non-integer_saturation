@@ -85,7 +85,6 @@ theorem rectangle_poincare (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 1 f)
         rw [hm1, integral_const_mul]
         congr 1
         exact (rectangle_integral (fun p => (dy f p)^2) ((continuous_dy f hf).pow 2) (a,c) (b,d)).symm
-      simp only [Function.comp_def] at hb
       rw [integral_add (integrable_const _) ((hi (fun p => verticalEnergy f c d p.1) (hvc.comp continuous_fst)).const_mul _),
         integral_const, integral_const_mul, hv, hmass] at hb
       simp only [smul_eq_mul] at hb
@@ -125,7 +124,8 @@ theorem rectangle_poincare (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 1 f)
     rw [hm1, integral_const_mul]
     congr 1
     exact (rectangle_integral_symm (fun p => (dx f p)^2) ((continuous_dx f hf).pow 2) (a,c) (b,d)).symm
-  simp only [Function.comp_def] at hb
+  change (∫ p, (f p-m)^2 ∂μ) ≤
+    ∫ p, 2*w*horizontalEnergy f a b p.2 + (2*h/w)*Ey ∂μ at hb
   rw [integral_add ((hi (fun p => horizontalEnergy f a b p.2) (hhc.comp continuous_snd)).const_mul _) (integrable_const _),
     integral_const_mul, integral_const, hx, hmass] at hb
   simp only [smul_eq_mul] at hb

@@ -1,6 +1,8 @@
 import FractionalDimension.NativePhysicalOccurrenceBoundsV1
 import FractionalDimension.SubdivisionStarGraph
 
+set_option backward.isDefEq.respectTransparency false
+
 /-! SOURCE_NOT_COMPILED. Exact finite relabeling to the manuscript's native BASE P.
 No Pauli-value deduplication, row replacement or altered Star completion is used.
 -/

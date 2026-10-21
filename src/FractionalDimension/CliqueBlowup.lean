@@ -7,9 +7,10 @@ namespace FractionalDimension.MetricTransport
 def cliqueBlowup {V W : Type*} (H : SimpleGraph W) (π : V → W) : SimpleGraph V where
   Adj a b := a≠b ∧ (π a=π b ∨ H.Adj (π a) (π b))
   symm := by
+    constructor
     intro a b hab
     exact ⟨Ne.symm hab.1, hab.2.elim (fun h => Or.inl h.symm) (fun h => Or.inr h.symm)⟩
-  loopless := fun _ h => h.1 rfl
+  loopless := by constructor; exact fun _ h => h.1 rfl
 
 theorem cliqueBlowup_adj_of_base_adj {V W : Type*} {H : SimpleGraph W}
     (π : V → W) {a b : V} (h : H.Adj (π a) (π b)) :
@@ -17,7 +18,8 @@ theorem cliqueBlowup_adj_of_base_adj {V W : Type*} {H : SimpleGraph W}
   refine ⟨?_,Or.inr h⟩
   intro hab
   subst b
-  exact H.loopless _ h
+  rcases H.loopless with ⟨hloop⟩
+  exact hloop _ h
 
 /-- Every base walk has an actual lift with prescribed endpoints, with exactly
 one possible extra edge when the base walk is trivial. -/

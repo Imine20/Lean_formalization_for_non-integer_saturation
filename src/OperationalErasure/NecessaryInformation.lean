@@ -52,8 +52,15 @@ theorem partialTrace_local_pauli_conjugation {n : ℕ} (R : Finset (Fin n))
     left_inv := by intro u; simp [← add_assoc, pairing_self_zero]
     right_inv := by intro u; simp [← add_assoc, pairing_self_zero]
   }
-  simpa only [e, add_comm] using
-    (Equiv.sum_comp e (fun u => ρ (join R u v) (join R u w)))
+  calc
+    (∑ u : Local R, ρ (join R (u + a) v) (join R (u + a) w)) =
+        ∑ u : Local R, ρ (join R (a + u) v) (join R (a + u) w) := by
+      apply Finset.sum_congr rfl
+      intro u _
+      exact congrArg (fun t : Local R => ρ (join R t v) (join R t w)) (add_comm u a)
+    _ = ∑ u : Local R, ρ (join R (e u) v) (join R (e u) w) := by rfl
+    _ = ∑ u : Local R, ρ (join R u v) (join R u w) :=
+      Equiv.sum_comp e (fun u => ρ (join R u v) (join R u w))
 
 /-- Therefore a local Pauli preserving the supported matrix algebra must act
 trivially by conjugation on that algebra. The support condition is intermediate;

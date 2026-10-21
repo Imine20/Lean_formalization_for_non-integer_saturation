@@ -119,7 +119,7 @@ theorem exists_uniform_family {J : Type*} [Fintype J] [Nonempty J]
     simp [inv, Equiv.trans_apply]
   have hwords : ∀ i, words (inv i) = (words i).reverse.map Sum.swap := by
     intro i
-    simpa only [words, inv, Equiv.trans_apply, Equiv.apply_symm_apply] using hword (r i)
+    simpa only [words, inv, Equiv.trans_apply, Equiv.apply_symm_apply, w, Equiv.sumComm_apply] using hword (r i)
   let b : Fin (1024*d) → CongruenceTower.GammaThree :=
     fun i => wordEval (symmetrize (TowerSchreierLazyCompleted.labels a)) (words i)
   have hb : ∀ i, b (inv i) = (b i)⁻¹ := by

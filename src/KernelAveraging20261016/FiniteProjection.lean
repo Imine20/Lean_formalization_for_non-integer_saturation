@@ -27,7 +27,7 @@ theorem averageRight_invariant (K : Subgroup G) [Fintype K]
     averageRight K f (x*k) = averageRight K f x := by
   unfold averageRight
   congr 1
-  simpa only [Subgroup.coe_mul,mul_assoc] using
+  simpa only [Equiv.coe_mulLeft,Subgroup.coe_mul,mul_assoc] using
     Equiv.sum_comp (Equiv.mulLeft k) (fun h : K => f (x*h))
 
 theorem averageRight_of_invariant (K : Subgroup G) [Fintype K]
@@ -77,7 +77,7 @@ theorem pair_averageRight (K : Subgroup G) [Fintype K] (f g : G → ℝ) :
       congr 1
       apply Finset.sum_congr rfl
       intro x hx
-      simpa only [Subgroup.coe_inv] using
+      simpa only [Equiv.inv_apply,Subgroup.coe_inv] using
         Equiv.sum_comp (Equiv.inv K) (fun k : K => f x*g (x*k))
 
 end

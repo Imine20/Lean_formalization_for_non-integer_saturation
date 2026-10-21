@@ -13,7 +13,7 @@ def affineAmbient (z : ℍ) (p : ℝ × ℝ) : ℝ × ℝ := (z.re, 0) + z.im �
   simp [affineAmbient]
 
 theorem affineAmbient_smooth (z : ℍ) : ContDiff ℝ ∞ (affineAmbient z) :=
-  contDiff_const.add (contDiff_const.smul contDiff_id)
+  contDiff_const.add (contDiff_const_smul z.im)
 
 theorem affineAmbient_mem (z : ℍ) {p : ℝ × ℝ} (hp : p ∈ upperCoordinateDomain) :
     affineAmbient z p ∈ upperCoordinateDomain := by

@@ -77,7 +77,7 @@ theorem principal_mass_bound (N : ℕ) [NeZero N] :
   rw [principalBundle_mass]
   calc
     _ ≤ (1/2 : ℝ≥0∞) * Fintype.card (IntegralGroup ⧸ CongruenceSubgroup.Gamma N) * 2 :=
-      mul_le_mul_left' modular_area_le_two _
+      mul_le_mul_of_nonneg_left modular_area_le_two zero_le
     _ = _ := by
       rw [mul_right_comm, one_div, ENNReal.inv_mul_cancel (by norm_num) (by norm_num), one_mul]
 

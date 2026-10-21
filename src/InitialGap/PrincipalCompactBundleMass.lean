@@ -53,7 +53,7 @@ theorem fixedHead_test_le_compactBundle (Y D : ℝ)
   rw [← lintegral_indicator (fixedCuspCore_measurable N Y),
     principalBundle_lintegral N _ (hF.indicator (fixedCuspCore_measurable N Y)),
     compactBundle_lintegral N D F hF]
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply Finset.sum_le_sum
   intro c _
   rw [← lintegral_indicator modularFD_measurable,
@@ -66,9 +66,9 @@ theorem fixedHead_test_le_compactBundle (Y D : ℝ)
       simp only [indicator_of_mem hz, indicator_of_mem hq, indicator_of_mem hc]
       exact le_rfl
     · simp only [indicator_of_mem hz, indicator_of_notMem hq]
-      exact zero_le _
+      exact zero_le
   · simp only [indicator_of_notMem hz]
-    exact zero_le _
+    exact zero_le
 
 /-- UNIFORM-IN-N measure comparison, derived from the true bundle formula. -/
 theorem exists_uniform_fixedHead_measure_domination (Y : ℝ) :

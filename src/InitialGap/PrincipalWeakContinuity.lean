@@ -1,6 +1,6 @@
 import InitialGap.PrincipalWeakCompactness
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Topology.Semicontinuous
+import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Topology.Compactness.Compact
 
 noncomputable section
@@ -60,8 +60,8 @@ theorem weakMap_norm_eq (T : H →L[ℝ] K) (φ : WeakDual ℝ H) :
 /-- Weak lower semicontinuity of the actual target norm. -/
 theorem mapNorm_lowerSemicontinuous (T : H →L[ℝ] K) :
     LowerSemicontinuous (fun φ : WeakDual ℝ H => ‖T (rieszInverse H φ)‖) := by
-  simpa only [weakMap_norm_eq] using
-    (dualNorm_lowerSemicontinuous K).comp_continuous (weakMap_continuous T)
+  simpa only [Function.comp_def, weakMap_norm_eq] using
+    (dualNorm_lowerSemicontinuous K).comp (weakMap_continuous T)
 
 theorem weakMap_tendsto {ι : Type*} (T : H →L[ℝ] K) (l : Filter ι)
     (u : ι → H) (x : H)

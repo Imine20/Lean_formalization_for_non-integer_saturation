@@ -55,7 +55,7 @@ theorem extractOuter_norm : ‖extractOuter (X := X) (K := K)‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
   intro v
   change ‖extract (reindex.symm v)‖ ≤ 1 * ‖v‖
-  simpa using extractLinear_norm_le (reindex.symm v)
+  simpa [extract, LinearMap.mkContinuous_apply] using extractLinear_norm_le (reindex.symm v)
 
 theorem projection_eq : baseProjection (X := X) (K := K) = embedOuter.comp extractOuter := by
   ext v p

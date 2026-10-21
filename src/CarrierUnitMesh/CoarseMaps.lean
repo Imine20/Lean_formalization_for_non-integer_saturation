@@ -15,9 +15,11 @@ def coarseUnitGraph (js : List ℕ) (e : H ≃ DigitWord b js.length) :
     carrierVertexMk e g X Y=v ∧ carrierVertexMk e g X' Y'=w ∧
       UnitStep X.val Y.val X'.val Y'.val
   symm := by
+    constructor
     rintro v w ⟨g,X,Y,X',Y',hv,hw,hs⟩
     exact ⟨g,X',Y',X,Y,hw,hv,unitStep_symm hs⟩
   loopless := by
+    constructor
     rintro v ⟨g,X,Y,X',Y',hv,hw,hs⟩
     obtain ⟨hX,hY,_⟩ := (carrierVertexMk_eq_iff e g g X Y X' Y').mp (hv.trans hw.symm)
     have hx := congrArg Fin.val hX

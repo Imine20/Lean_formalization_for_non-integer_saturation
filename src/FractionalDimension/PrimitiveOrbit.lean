@@ -25,7 +25,8 @@ def inclusion (u : ℕ) : H u →* M₂ (R u) where
 
 /-- The actual conjugation orbit under the liftable Γ(3) subgroup. -/
 def Orbit (u : ℕ) (A : M₂ (R u)) : Set (M₂ (R u)) :=
-  @MulAction.orbit (H u) _ _ (conjugationAction (inclusion u)) A
+  letI := conjugationAction (inclusion u)
+  MulAction.orbit (H u) A
 
 /-- An orbit-cardinality estimate proved from the actual group and actual primitive centralizer. -/
 theorem orbit_lower (u : ℕ) (a b c : R u) (hp : CentralizerCount.Primitive u a b c) :
@@ -40,6 +41,7 @@ theorem orbit_lower (u : ℕ) (a b c : R u) (hp : CentralizerCount.Primitive u a
   let C := CentralizerCount.Centralizer A
   letI : Fintype C := Fintype.ofFinite _
   let f : S → C := fun g => ⟨g.1.1, by
+    change inclusion u g.1 * A = A * inclusion u g.1
     have hg : inclusion u g.1 * A * inclusion u g.1⁻¹ = A := g.2
     have hh := congrArg (fun B : M₂ (R u) => B * inclusion u g.1) hg
     simpa only [mul_assoc, ← map_mul, inv_mul_cancel, map_one, mul_one] using hh⟩

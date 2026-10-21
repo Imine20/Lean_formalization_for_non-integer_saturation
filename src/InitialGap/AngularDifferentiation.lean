@@ -15,9 +15,16 @@ theorem angularMean_hasDerivAt {f : ℝ × ℝ → ℝ}
     HasDerivAt (angularMean f) (angularVelocity f t) t := by
   have h := (compactParameter_hasDerivAt (polarPullback_smooth hf) t 0 (2 * π)).div_const (2 * π)
   have hle : (0 : ℝ) ≤ 2 * π := by positivity
-  simpa only [angularMean, angularVelocity, integral_Icc_eq_integral_Ioc,
-    ← intervalIntegral.integral_of_le hle, Function.comp_apply,
-    angularProfile] using h
+  convert h using 1 <;>
+    first
+    | rfl
+    | (funext x
+       simp only [angularMean, angularVelocity, integral_Icc_eq_integral_Ioc,
+         ← intervalIntegral.integral_of_le hle, Function.comp_apply,
+         angularProfile])
+    | simp only [angularMean, angularVelocity, integral_Icc_eq_integral_Ioc,
+        ← intervalIntegral.integral_of_le hle, Function.comp_apply,
+        angularProfile]
 
 /-- Pointwise center velocity comes from the genuine ambient differential. -/
 theorem parameterVelocity_center {f : ℝ × ℝ → ℝ}
@@ -40,9 +47,12 @@ theorem angularVelocity_zero {f : ℝ × ℝ → ℝ}
     rfl
   unfold angularVelocity
   simp_rw [he]
+  have hs : Continuous (fun θ : ℝ => sin θ * L (1, 0)) := by fun_prop
+  have hc : Continuous (fun θ : ℝ => cos θ * L (0, 1)) := by fun_prop
   rw [intervalIntegral.integral_add
-    ((continuous_sin.mul continuous_const).intervalIntegrable 0 (2 * π))
-    ((continuous_cos.mul continuous_const).intervalIntegrable 0 (2 * π)),
+    (f := fun θ : ℝ => sin θ * L (1, 0))
+    (g := fun θ : ℝ => cos θ * L (0, 1))
+    (hs.intervalIntegrable 0 (2 * π)) (hc.intervalIntegrable 0 (2 * π)),
     intervalIntegral.integral_mul_const, intervalIntegral.integral_mul_const]
   simp [integral_sin, integral_cos]
 
@@ -56,7 +66,13 @@ theorem angularVelocity_hasDerivAt {f : ℝ × ℝ → ℝ}
   have h := (compactParameter_hasDerivAt
     (parameterVelocity_smooth (polarPullback_smooth hf)) t 0 (2 * π)).div_const (2 * π)
   have hle : (0 : ℝ) ≤ 2 * π := by positivity
-  simpa only [angularVelocity, angularAcceleration, integral_Icc_eq_integral_Ioc,
-    ← intervalIntegral.integral_of_le hle] using h
+  convert h using 1 <;>
+    first
+    | rfl
+    | (funext x
+       simp only [angularVelocity, angularAcceleration, integral_Icc_eq_integral_Ioc,
+         ← intervalIntegral.integral_of_le hle])
+    | simp only [angularVelocity, angularAcceleration, integral_Icc_eq_integral_Ioc,
+        ← intervalIntegral.integral_of_le hle]
 
 end InitialGap.SphericalMultiplier20261016

@@ -2,6 +2,7 @@ import InitialGap.PrincipalComplexAtlas
 import InitialGap.PrincipalChartTransitions
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-! Smooth compatibility of the actual principal quotient atlas.
 No supplied smooth atlas, transition function, or manifold certificate is used. -/

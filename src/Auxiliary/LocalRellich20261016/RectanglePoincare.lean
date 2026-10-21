@@ -30,8 +30,9 @@ theorem mean_deviation_sq_le {α : Type*} [MeasurableSpace α]
   rw [he] at h
   have algebra : ∀ (m t e : ℝ), 0 < m → (m*t)^2 ≤ m*e → t^2*m ≤ e := by
     intro m t e hm h
-    apply (mul_le_mul_left hm).mp
-    nlinarith only [h]
+    have hcancel : m * (t^2*m) ≤ m*e := by nlinarith only [h]
+    have hdiv := div_le_div_of_nonneg_right hcancel hm.le
+    simpa [ne_of_gt hm] using hdiv
   exact algebra _ _ _ hm h
 
 /-- Continuity supplies every integrability hypothesis on an actual closed rectangle. -/

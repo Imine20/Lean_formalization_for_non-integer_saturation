@@ -25,9 +25,10 @@ theorem supported_x_occurs
   obtain ⟨⟨sq,s⟩,hmatch,_⟩ := exactSquares_unique_path a b invI invJ u v r z hA hB x f y hx hy
   refine ⟨sq,hmatch.1,?_⟩
   have hq := hmatch.2.2
-  fin_cases s
-  · exact Or.inl (by simpa only [qCorner,ite_true] using hq)
-  · exact Or.inr (by simpa [qCorner] using hq)
+  unfold qCorner at hq
+  split_ifs at hq
+  · exact Or.inl hq
+  · exact Or.inr hq
 
 /-- An actual supported Z incidence is retained in a named paired face. -/
 theorem supported_z_occurs
@@ -49,9 +50,10 @@ theorem supported_z_occurs
   obtain ⟨⟨sq,s⟩,hmatch,_⟩ := exactSquares_unique_path a b invI invJ u v r z hA hB x f y hx hy
   refine ⟨sq,hmatch.2.1,?_⟩
   have hq := hmatch.2.2
-  fin_cases s
-  · exact Or.inl (by simpa only [qCorner,ite_true] using hq)
-  · exact Or.inr (by simpa [qCorner] using hq)
+  unfold qCorner at hq
+  split_ifs at hq
+  · exact Or.inl hq
+  · exact Or.inr hq
 
 /-- Coverage of all actual original incidence edges follows from local full
 support and exact sorted pairing; it is not an additional construction input. -/

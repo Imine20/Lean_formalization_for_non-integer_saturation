@@ -85,10 +85,12 @@ def graph (P : GeneratingPresentation C) : SimpleGraph (Fin n) where
     ∃ j : Fin P.generatorCount, nonidentityAt (P.generator j) q ∧
       nonidentityAt (P.generator j) r
   symm := by
+    constructor
     intro q r h
     rcases h with ⟨hne, j, hq, hr⟩
     exact ⟨hne.symm, j, hr, hq⟩
   loopless := by
+    constructor
     intro q h
     exact h.1 rfl
 

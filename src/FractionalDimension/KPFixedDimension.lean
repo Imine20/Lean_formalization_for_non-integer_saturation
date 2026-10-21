@@ -58,7 +58,7 @@ theorem grassmannian_scaled_mono (m n k : ℕ) (hm : m ≤ n) (hk : k ≤ m) :
   simp only [Fintype.card_fin]
   have he : (2 : ℕ) ^ ((n-m)*k) = ∏ _i : Fin k, 2 ^ (n-m) := by simp [← pow_mul]
   rw [he, ← Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro i _; exact Nat.zero_le _
   · intro i _
     have hi : (2 : ℕ)^i.val ≤ 2^m := Nat.pow_le_pow_right (by decide) (by omega)

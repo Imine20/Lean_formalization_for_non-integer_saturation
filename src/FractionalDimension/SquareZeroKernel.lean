@@ -26,8 +26,9 @@ def fromCoordinates (p : Coordinates f) : Kernel f := by
     linear_combination -haa-hbc
   · apply SpecialLinearGroup.ext
     intro i j
-    fin_cases i <;> fin_cases j <;>
-      simp [SpecialLinearGroup.map_apply_coe, ha, hb, hc]
+    change f ((!![1+a, b; c, 1-a] : Matrix (Fin 2) (Fin 2) R) i j) =
+      (1 : Matrix (Fin 2) (Fin 2) S) i j
+    fin_cases i <;> fin_cases j <;> simp [ha, hb, hc]
 
 def toCoordinates (g : Kernel f) : Coordinates f := by
   have hg : SpecialLinearGroup.map f g.1 = 1 := g.2
@@ -80,8 +81,13 @@ theorem fromCoordinates_add (p q : Coordinates f) :
   have hca := h p.2.2 q.1
   have hac := h p.1 q.2.2
   have hcb := h p.2.2 q.2.1
+  change (!![1 + ((p+q).1 : R), ((p+q).2.1 : R);
+      ((p+q).2.2 : R), 1 - ((p+q).1 : R)] : Matrix (Fin 2) (Fin 2) R) i j =
+    ((!![1 + (p.1 : R), (p.2.1 : R); (p.2.2 : R), 1 - (p.1 : R)] :
+      Matrix (Fin 2) (Fin 2) R) *
+      !![1 + (q.1 : R), (q.2.1 : R); (q.2.2 : R), 1 - (q.1 : R)]) i j
   fin_cases i <;> fin_cases j <;>
-    simp [fromCoordinates, SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
     first | (linear_combination -haa-hbc) | (linear_combination -hab+hba) |
       (linear_combination -hca+hac) | (linear_combination -hcb-haa)
 

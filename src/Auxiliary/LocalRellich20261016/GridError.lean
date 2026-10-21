@@ -52,7 +52,7 @@ theorem grid_cell_core_estimate {a b : Plane} (hx : a.1 < b.1) (hy : a.2 < b.2)
     filter_upwards [huy'] with p hp
     rw [hp]
   rw [hid, hidx, hidy]
-  simpa only [l, r, cellLower, cellUpper, meshPoint_step] using hp
+  simpa only [ν, l, r, cellLower, cellUpper, meshPoint_step] using hp
 
 /-- Summed Poincare error for the genuine C1 graph and the concrete finite grid. -/
 theorem grid_core_error_sq {a b : Plane} (hx : a.1 < b.1) (hy : a.2 < b.2)

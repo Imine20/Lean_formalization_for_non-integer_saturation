@@ -119,16 +119,19 @@ theorem physical_upper_witness
     (hseed : (FiniteCSS.code C.HX C.HZ horth).HasLogical) :
     ∃ p : Pauli (Fintype.card (QSite C L)),
       (codeOfUniquePaths C (fun x z => by
-        simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.zero_apply]
-          using congrFun (congrFun horth x) z) hpaths L hodd).Logical p ∧
+        have hh := congrFun (congrFun horth x) z
+        change (∑ q : Q, C.HX x q * C.HZ z q) = 0 at hh
+        exact hh) hpaths L hodd).Logical p ∧
       pauliWeight p ≤ (1 + ((L - 1) / 2) * D) * Fintype.card Q := by
   obtain ⟨p, hp⟩ := hseed
   have hsplit := CSSDistance.logical_pure_component_weight
     (FiniteCSS.onFin C.HX) (FiniteCSS.onFin C.HZ)
     (FiniteCSS.onFin_orthogonal C.HX C.HZ horth) p hp
   let hphys := physical_matrices_commute_of_unique_paths C
-    (fun x z => by simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.zero_apply]
-      using congrFun (congrFun horth x) z) hpaths L hodd
+    (fun x z => by
+      have hh := congrFun (congrFun horth x) z
+      change (∑ q : Q, C.HX x q * C.HZ z q) = 0 at hh
+      exact hh) hpaths L hodd
   rcases hsplit with ⟨hx, _⟩ | ⟨hz, _⟩
   · let w : Q → F2 := fun q => p.1 (Fintype.equivFin Q q)
     have hw : finWord w = p.1 := by funext i; simp [finWord, w]

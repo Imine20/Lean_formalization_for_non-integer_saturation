@@ -1,0 +1,125 @@
+{
+  "schema": "NATIVE435_AUDIT_LEAN_PORT_SOURCE_PACKET001",
+  "packet_revision": 2,
+  "Source_only": true,
+  "actual_compile_pass": null,
+  "actual_native435_project_build_pass": null,
+  "actual_acceptance_pass": false,
+  "Python_acceptance_controller_port_included": false,
+  "target_Lean_version": "4.35.0",
+  "target_PROJECT_modules": 772,
+  "discovery_and_acceptance_roles_separated": true,
+  "new_runtime_counts": null,
+  "build_order": [
+    "Native435ScopeContract",
+    "RawOLeanReconciliation",
+    "RawOLeanClosure",
+    "OfficialReplayModuleBatches",
+    "ReplayControlsAndAxioms753",
+    "ProjectionReferenceV2",
+    "ImportedRawReachableV2",
+    "Std3Containment",
+    "SingleEnvironmentRaw",
+    "CanonicalCompleteWitness",
+    "SingleEnvironmentContext",
+    "PortableOwnerKernel",
+    "Operator30PartsProbe",
+    "FullImportedBody",
+    "Native435Discover"
+  ],
+  "mains": [
+    "SingleEnvironmentContext",
+    "PortableOwnerKernel",
+    "Operator30PartsProbe",
+    "FullImportedBody",
+    "Native435Discover"
+  ],
+  "file_pins": {
+    "ported_sources002/Native435ScopeContract.lean": {
+      "bytes": 4682,
+      "sha256": "fee3a19903ccdcea348cff7f36b20c5bc8075b6e43e721a62d25b0218d68e7fc"
+    },
+    "ported_sources002/RawOLeanReconciliation.lean": {
+      "bytes": 14943,
+      "sha256": "23b7e72d306738496c527d0337fc8d46cd590b24f85f5f7f409a546eb6f71f41"
+    },
+    "ported_sources002/RawOLeanClosure.lean": {
+      "bytes": 3450,
+      "sha256": "541b8c0c123211695e6f1a65d8af3f7be9e5f4dba60fee763826de8da1a62c19"
+    },
+    "ported_sources002/OfficialReplayModuleBatches.lean": {
+      "bytes": 4586,
+      "sha256": "2a78a4b0bf94cb5e6f361f561867b0bbda015194861fe1dc77b8c0c2b5c96e7b"
+    },
+    "ported_sources002/ReplayControlsAndAxioms753.lean": {
+      "bytes": 4582,
+      "sha256": "02d6faba3c75b17c45ba25d1bebd1b3a14875d19a33238636c8653fe23f2cc7a"
+    },
+    "ported_sources002/ProjectionReferenceV2.lean": {
+      "bytes": 6274,
+      "sha256": "735da121ef553fd2c75cc62ce61b3989ec4ffb0d2609425374eca1fbdd692a97"
+    },
+    "ported_sources002/ImportedRawReachableV2.lean": {
+      "bytes": 10913,
+      "sha256": "9d6faadb7edd884e2176a445e39d85766532684831131168e0f6712ec3c7ba39"
+    },
+    "ported_sources002/Std3Containment.lean": {
+      "bytes": 4316,
+      "sha256": "51e649b0501e72ed7fd3a175f259e5fabe53e14d20490df286aaab089f8d1393"
+    },
+    "ported_sources002/SingleEnvironmentRaw.lean": {
+      "bytes": 8678,
+      "sha256": "42d11bf94ef76134f99f754f4030b7f3772c79fc82566e892c43a670072ac9cc"
+    },
+    "ported_sources002/CanonicalCompleteWitness.lean": {
+      "bytes": 11262,
+      "sha256": "ae4ab73b3e30dc131cbfe12703eb7d9d935b84dc0b1501617f73d4c5db295b84"
+    },
+    "ported_sources002/SingleEnvironmentContext.lean": {
+      "bytes": 33744,
+      "sha256": "fb9f2cd1ed4e05d62c103cb57a2363d542a5571d7b2a30c09aa72d21dbb309e3"
+    },
+    "ported_sources002/PortableOwnerKernel.lean": {
+      "bytes": 11920,
+      "sha256": "37c59c2570e8ec2064997f59ee4bfd920ead4d9ff4ff791593184e80c7d0267d"
+    },
+    "ported_sources002/Operator30PartsProbe.lean": {
+      "bytes": 2507,
+      "sha256": "207cb347a76664e15c9d6f1c8876d3eb7e87ec40b7a1955bee90f73a14a0fd17"
+    },
+    "ported_sources002/FullImportedBody.lean": {
+      "bytes": 9229,
+      "sha256": "2364d4e128e73db7593a8c40684fd74c6fac9905d6b53789a575f99468419cee"
+    },
+    "ported_sources002/Native435Discover.lean": {
+      "bytes": 6052,
+      "sha256": "a679bda47fb8a27acdcff2be24c546d813401d72acc55426b8f46ce836087afa"
+    }
+  },
+  "parent_immutable_Lean_packet": {
+    "path": "E:/Codex/.codex/visualizations/2026/10/16/01a14423-d307-7970-9314-019f2b4981dc/migrate_lean435_20261020/reviews/audit_port001/FROZEN_NATIVE435_AUDIT_LEAN_SOURCE_PACKET001.json",
+    "bytes": 4591,
+    "sha256": "1e86b965c10c163f628769088589d24f102d385e62df9d8d110ea8ac720a638c"
+  },
+  "single_changed_Source_candidate": {
+    "path": "E:/Codex/.codex/visualizations/2026/10/16/01a14423-d307-7970-9314-019f2b4981dc/migrate_lean435_20261020/reviews/strong435_clean_base_reference_prefix_candidate001/candidates001/SingleEnvironmentContext.lean",
+    "bytes": 33744,
+    "sha256": "fb9f2cd1ed4e05d62c103cb57a2363d542a5571d7b2a30c09aa72d21dbb309e3"
+  },
+  "independent_prefix_Source_peer": {
+    "path": "E:/Codex/.codex/visualizations/2026/10/16/01a14423-d307-7970-9314-019f2b4981dc/migrate_lean435_20261020/reviews/strong435_clean_base_reference_prefix_peer001/INDEPENDENT_HELD_CLEAN_BASE_REFERENCE_PREFIX001_COMPLETE_SOURCE_REVIEW001.json",
+    "bytes": 7704,
+    "sha256": "955ac2ecc170c9dc9a7f140594e6fb2fd12f440422f8d6ebef17e1bfd66f0a9e"
+  },
+  "selected_successor_delta": "Only SingleEnvironmentContext reference import order normalized to exact checked external-header prefix B then unchanged current scope; all owned/absence/fullCI/replay/control predicates preserved.",
+  "execution_selection_pending_Root_actual_diagnostic_and_review": true,
+  "old_packet_and_receipts_preserved": true,
+  "helper_object_reuse_admission_added": false,
+  "required_followups": [
+    "Root complete named collision diagnostic and isolated candidate qualification",
+    "Root review and explicit new Source packet selection",
+    "Fresh all35 genuine tool emit/cc/link0 steps via unchanged driver006",
+    "Fresh discovery and independently selected exact freeze",
+    "One complete fresh strong acceptance including all owner/project R/K, bodies, controls and final guards"
+  ]
+}

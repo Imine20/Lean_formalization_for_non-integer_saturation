@@ -30,9 +30,9 @@ theorem actualGradient_energy_measurable (n : ℕ) (Y : ℝ) (hY : 4 ≤ Y)
     (f : OriginalGroup n → ℝ) :
     Measurable (fun z : ℍ => ENNReal.ofReal (z.im ^ 2 * Complex.normSq (actualGradientY n Y f z))) := by
   have hc : Continuous (fun z : ℍ => z.im ^ 2 * Complex.normSq (actualGradientY n Y f z)) := by
-    simpa only [liftedEnergy, actualGradientY, InitialGap.PrincipalHyperbolicDifferential20261016.cotangentNormSq]
-      using liftedEnergy_continuous (3 ^ (n + 1)) (actualCandidate n Y f)
-        (actualCandidate_smoothScalar n Y hY f)
+    change Continuous (liftedEnergy (3 ^ (n + 1)) (actualCandidate n Y f))
+    exact liftedEnergy_continuous (3 ^ (n + 1)) (actualCandidate n Y f)
+      (actualCandidate_smoothScalar n Y hY f)
   exact ENNReal.measurable_ofReal.comp hc.measurable
 
 /-- Exact full-group finite sum, including the central1/2 of the original measure. -/

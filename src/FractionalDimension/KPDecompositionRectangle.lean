@@ -189,8 +189,27 @@ theorem heavy_count_le {K : Type*} [Fintype K] (w : K → ℕ)
 theorem gridWeight_eq_row_sum (x : I → J → F2) :
     gridWeight x = ∑ i, weight (x i) := by
   classical
-  simp only [gridWeight, weight, Finset.card_filter]
-  exact Finset.sum_comm
+  let count : J → I → ℕ := fun j i => if x i j = 0 then 0 else 1
+  calc
+    gridWeight x = ∑ j : J, ∑ i : I, count j i := by
+      unfold gridWeight
+      apply Finset.sum_congr rfl
+      intro j _
+      unfold weight
+      rw [Finset.card_eq_sum_ones, Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hzero : x i j = 0 <;> simp [count, hzero]
+    _ = ∑ i : I, ∑ j : J, count j i :=
+      Finset.sum_comm (s := Finset.univ) (t := Finset.univ) (f := count)
+    _ = ∑ i : I, weight (x i) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      unfold weight
+      rw [Finset.card_eq_sum_ones, Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro j _
+      by_cases hzero : x i j = 0 <;> simp [count, hzero]
 
 /-- A zero rectangle whose excluded lines are heavy gives the exact
 quantitative decomposition inequality, with coefficient t/2. -/

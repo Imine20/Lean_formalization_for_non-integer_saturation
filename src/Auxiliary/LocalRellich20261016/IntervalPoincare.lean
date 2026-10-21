@@ -51,7 +51,8 @@ theorem interval_poincare (f : ℝ → ℝ) (hf : ContDiff ℝ 1 f)
     have hmul := mul_le_mul_of_nonneg_left hbound hm.le
     have hcancel : m^2 * (f x - intervalMean f a b)^2 ≤ m^2 * (m*E) := by
       nlinarith
-    exact (mul_le_mul_left (sq_pos_of_pos hm)).mp hcancel
+    have hdiv := div_le_div_of_nonneg_right hcancel (sq_nonneg m)
+    simpa [pow_ne_zero 2 hm0] using hdiv
   have hc : Continuous (fun x => (f x - intervalMean f a b)^2) :=
     (hf.continuous.sub continuous_const).pow 2
   have h := intervalIntegral.integral_mono_on hab.le (hc.intervalIntegrable _ _)

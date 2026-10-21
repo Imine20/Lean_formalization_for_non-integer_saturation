@@ -46,7 +46,7 @@ theorem seedOverlap_ambient (R : ℝ) (g : IntegralGroup) (z w : ℍ) :
     seedOverlap R (g • z) (g • w) = seedOverlap R z w := by
   have h := (action_area_preserving g).lintegral_comp
     ((cutoffSeed_measurable R (g • z)).mul (cutoffSeed_measurable R (g • w)))
-  simpa only [cutoffSeed_invariant] using h.symm
+  simpa only [seedOverlap, Pi.mul_apply, cutoffSeed_invariant] using h.symm
 
 theorem overlap_ambient (N : ℕ) (R : ℝ) (g : IntegralGroup) (z w : ℍ) :
     overlap N R (g • z) (g • w) = overlap N R z w := by

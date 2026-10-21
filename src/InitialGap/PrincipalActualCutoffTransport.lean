@@ -74,7 +74,10 @@ def vectorCutoff : Lp ℂ 2 (principalBundleMeasure N) →L[ℝ] Lp ℂ 2 (volum
 
 lemma vectorCutoff_norm (u : Lp ℂ 2 (principalBundleMeasure N)) :
     ‖vectorCutoff N hN q c χ u‖ ≤ ‖u‖ := by
-  simpa using weightedL2_norm N hN q (vectorCoefficient N hN c χ)
+  change ‖weightedL2 N hN q (vectorCoefficient N hN c χ)
+    (vectorCoefficient_measurable N hN c χ) 1 zero_le_one
+    (vector_coefficient_bound N hN q c χ) u‖ ≤ ‖u‖
+  simpa only [one_mul] using weightedL2_norm N hN q (vectorCoefficient N hN c χ)
     (vectorCoefficient_measurable N hN c χ) 1 zero_le_one
     (vector_coefficient_bound N hN q c χ) u
 

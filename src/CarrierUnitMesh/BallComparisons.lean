@@ -1,6 +1,8 @@
 import CarrierUnitMesh.FiberCounts
 import FractionalDimension.CliqueBlowupSpheres
 
+set_option backward.isDefEq.respectTransparency false
+
 /-! Genuine finite closed balls in the original cell graph and literal refined
 unit graph. All finiteness is derived internally from the actual encoding.
 This source is a candidate pending native verification. -/

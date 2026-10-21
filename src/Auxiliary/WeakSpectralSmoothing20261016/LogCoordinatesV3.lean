@@ -18,7 +18,7 @@ def logCoordinates : ℍ ≃ₜ ℝ × ℝ where
   toFun z := (z.re, Real.log z.im)
   invFun := logPlane
   left_inv z := by
-    apply UpperHalfPlane.ext'
+    apply UpperHalfPlane.ext_re_im
     · rfl
     · exact Real.exp_log z.im_pos
   right_inv p := by

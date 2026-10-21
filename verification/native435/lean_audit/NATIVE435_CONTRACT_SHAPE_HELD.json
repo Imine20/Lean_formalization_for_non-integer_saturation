@@ -1,0 +1,28 @@
+{
+  "schema": "NATIVE435_FROZEN_STRONG_SCOPE_CONTRACT_V1",
+  "Lean_version": "4.35.0",
+  "frozen_for_acceptance": false,
+  "source_manifest_sha256": null,
+  "dependency_lock_sha256": null,
+  "runtime_lean_sha256": null,
+  "discovery_result_sha256": null,
+  "discovery_actual_wait_sha256": null,
+  "project_modules": null,
+  "imported_modules": null,
+  "expected": {
+    "project_modules": 772,
+    "imported_modules": null,
+    "complete_parts": null,
+    "raw_unique": null,
+    "raw_occurrences": null,
+    "exact_duplicates": null,
+    "semantic_PROJECT_roots": null,
+    "canonical_PUBLIC_borrowed_roots": null,
+    "actual_PROJECT_context_replayed_unique": null
+  },
+  "public_owners": null,
+  "selected_borrowed_roots": null,
+  "project_batches": null,
+  "project_source_sha256": null,
+  "qualification_note": "HELD SHAPE ONLY. Not accepted by Native435ScopeContract.load. Root must authenticate complete native435 discovery, actual waits, coherent dependencies/objects, source/header correspondence and all byte/route pins before freezing a different actual contract."
+}

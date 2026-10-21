@@ -17,7 +17,11 @@ instance principalSecondCountable (N : ℕ) : SecondCountableTopology (Principal
 no alternate measurable surface is introduced. -/
 theorem principalSurface_borelSpace (N : ℕ) : BorelSpace (PrincipalSurface N) := by
   letI : T2Space (PrincipalSurface N) := principalSurface_t2 N
-  letI : PolishSpace ℍ := UpperHalfPlane.isOpen_upperHalfPlaneSet.polishSpace
+  letI : PolishSpace ℍ := by
+    letI : PolishSpace UpperHalfPlane.upperHalfPlaneSet :=
+      UpperHalfPlane.isOpen_upperHalfPlaneSet.polishSpace
+    exact (UpperHalfPlane.isEmbedding_coe.toHomeomorph.trans
+      (Homeomorph.setCongr UpperHalfPlane.range_coe)).isClosedEmbedding.polishSpace
   exact Quotient.borelSpace
 
 /-- The actually chosen chart is measurable on its true open source. -/

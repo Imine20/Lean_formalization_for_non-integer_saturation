@@ -18,7 +18,9 @@ theorem l2_coe_sum {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
     ⇑(∑ i ∈ s, v i) =ᵐ[μ] fun p => ∑ i ∈ s, v i p := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (Lp.coeFn_zero ℝ 2 μ)
+  | empty =>
+    filter_upwards [Lp.coeFn_zero ℝ 2 μ] with p hp
+    simpa only [Finset.sum_empty, Pi.zero_apply] using hp
   | @insert i s hnot ih =>
     simp only [Finset.sum_insert hnot]
     filter_upwards [Lp.coeFn_add (v i) (∑ j ∈ s, v j), ih] with p hp hq

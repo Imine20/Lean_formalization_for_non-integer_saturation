@@ -67,7 +67,8 @@ lemma affineComplex_actual (z x : ℍ) : affineComplex z x = (affine z x : ℂ) 
 lemma affineComplex_derivative (z : ℍ) (w : ℂ) :
     HasFDerivAt (affineComplex z) (complexDifferential (z.im : ℂ)) w := by
   change HasFDerivAt (fun w : ℂ => (z.re : ℂ) + (z.im : ℂ)*w) _ w
-  simpa only [mul_one, complexDifferential] using
+  simpa only [mul_one, complexDifferential, id_eq,
+    ContinuousLinearMap.smulRight_one_eq_toSpanSingleton] using
     (((hasDerivAt_id w).const_mul (z.im : ℂ)).const_add (z.re : ℂ)).hasFDerivAt.restrictScalars ℝ
 
 lemma affineComplex_injective (z : ℍ) : Function.Injective (affineComplex z) := by

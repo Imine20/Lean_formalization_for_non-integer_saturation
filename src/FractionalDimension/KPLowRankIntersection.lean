@@ -71,9 +71,17 @@ theorem row_col_dimension (x : I → J → F2) :
     · intro hv
       ext i
       exact hv (x i) (Submodule.subset_span ⟨i,rfl⟩)
-  have h := LinearMap.finrank_range_add_finrank_ker (Matrix.mulVecLin x)
-  rw [Matrix.range_mulVecLin, hk,
-    LinearMap.BilinForm.finrank_orthogonal dotBilin_nondegenerate dotBilin_isRefl] at h
+  have hrank : Module.finrank F2 (LinearMap.range (Matrix.mulVecLin x)) =
+      Module.finrank F2 (colSpan x) := by
+    exact congrArg (fun W : Submodule F2 (I → F2) => Module.finrank F2 W)
+      (Matrix.range_mulVecLin (fun i j => x i j))
+  have hkerRank : Module.finrank F2 (LinearMap.ker (Matrix.mulVecLin x)) =
+      Module.finrank F2 (J → F2) - Module.finrank F2 (rowSpan x) :=
+    (congrArg (fun W : Submodule F2 (J → F2) => Module.finrank F2 W) hk).trans
+      (LinearMap.BilinForm.finrank_orthogonal
+        (B := dotBilin (K := J)) dotBilin_nondegenerate (rowSpan x))
+  have h := (congrArg₂ (fun a b : ℕ => a + b) hrank hkerRank).symm.trans
+    (LinearMap.finrank_range_add_finrank_ker (Matrix.mulVecLin x))
   have hb := (rowSpan x).finrank_le
   simp only [Module.finrank_fintype_fun_eq_card] at h hb
   change Module.finrank F2 (colSpan x) +

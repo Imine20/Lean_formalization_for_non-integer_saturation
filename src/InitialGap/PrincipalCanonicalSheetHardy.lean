@@ -43,7 +43,10 @@ lemma canonical_band_energy (N : ℕ) (f : PrincipalSurface N → ℝ) (hf : Smo
     (fun z => energyDensity N f hf.differentiable (bundleMap N g (UpperHalfPlane.ofComplex z)))
     (hcont.integrableOn_compact (isCompact_Icc.prod isCompact_Icc))
     (fun p hp => energyDensity_nonneg N f hf.differentiable _)
-  simpa only [UpperHalfPlane.ofComplex_apply, sheetEnergyRatio] using h
+  change _ = ENNReal.ofReal (CuspHardy.rectangleIntegral 1 a b
+    (fun p => energyDensity N f hf.differentiable
+      (bundleMap N g (UpperHalfPlane.ofComplex (stripCoordinate p))) / p.2 ^ 2))
+  simpa only [UpperHalfPlane.ofComplex_apply] using h
 
 lemma rectangle_mass_nonneg (N : ℕ) (f : PrincipalSurface N → ℝ) (g : IntegralGroup) (a b : ℝ) :
     0 ≤ CuspHardy.rectangleIntegral 1 a b (fun p => sheetValue N f g p ^ 2 / p.2 ^ 2) := by
@@ -78,11 +81,11 @@ theorem actual_canonical_sheet_cutoff_tail (N : ℕ) (f : PrincipalSurface N →
     (by
       intro x hx
       rw [sheetValue_eq_bundleMap N f g (x,B) hB]
-      exact hvanish g _ (by simpa only [UpperHalfPlane.im, UpperHalfPlane.coe_mk_subtype,
+      exact hvanish g _ (by simpa only [UpperHalfPlane.im, UpperHalfPlane.coe_mk,
         stripCoordinate_im] using (le_refl B)))
-  have hreal := hraw.trans (add_le_add_right
+  have hreal := hraw.trans (add_le_add
     (mul_le_mul_of_nonneg_left (rectangle_vertical_energy_le_original N f hf g 1 Y B hpos)
-      (by norm_num)) _)
+      (by norm_num : (0 : ℝ) ≤ 8)) le_rfl)
   have h := ENNReal.ofReal_le_ofReal hreal
   rw [ENNReal.ofReal_add
       (mul_nonneg (by norm_num) (rectangle_energy_nonneg N f hf.differentiable g Y B))

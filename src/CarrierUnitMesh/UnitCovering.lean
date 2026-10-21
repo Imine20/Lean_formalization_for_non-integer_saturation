@@ -121,6 +121,14 @@ theorem balanced_unit_uniformCover {H : ℕ → Type u} {lo hi b : ℕ} {theta a
   constructor
   · letI : ∀ m, Fintype (RefinedVertex (S m).ratios (encode m)) :=
       fun m => refinedVertexFintype (encode m)
+    have hball (m : ℕ) (v : RefinedVertex (S m).ratios (encode m)) (rad : ℕ) :
+        refinedBall (S m) (encode m) v rad =
+          CliqueBlowupSpheres.ball (refinedUnitGraph (S m).ratios (encode m)) v rad := by
+      ext w
+      exact (_root_.FractionalDimension.CarrierUnitMesh.mem_refinedBall
+        (S m) (encode m) v w rad).trans
+        (_root_.FractionalDimension.CliqueBlowupSpheres.mem_ball
+          (refinedUnitGraph (S m).ratios (encode m)) v w rad).symm
     change UniformCover (fun m => Fintype.card (RefinedVertex (S m).ratios (encode m)))
       (fun m => unitIndexedGraph (refinedUnitGraph (S m).ratios (encode m))) (alpha+2)
     apply unitIndexed_uniformCover_of_counts
@@ -128,12 +136,22 @@ theorem balanced_unit_uniformCover {H : ℕ → Type u} {lo hi b : ℕ} {theta a
       (fun m => (hgeom' m).1.1)
     · intro m v rad hrad hrD
       have h := ((hgeom' m).2.2.1 v rad).2 hrD
+      rw [hball] at h
       simpa only [Nat.max_eq_right hrad] using h
     · intro m v rad hrad
       have h := ((hgeom' m).2.2.1 v rad).1
+      rw [hball] at h
       simpa only [Nat.max_eq_right hrad] using h
   · letI : ∀ m, Fintype (CarrierVertex (S m).ratios (encode m)) :=
       fun m => coarseVertexFintype (encode m)
+    have hball (m : ℕ) (v : CarrierVertex (S m).ratios (encode m)) (rad : ℕ) :
+        coarseBall (S m) (encode m) v rad =
+          CliqueBlowupSpheres.ball (coarseUnitGraph (S m).ratios (encode m)) v rad := by
+      ext w
+      exact (_root_.FractionalDimension.CarrierUnitMesh.mem_coarseBall
+        (S m) (encode m) v w rad).trans
+        (_root_.FractionalDimension.CliqueBlowupSpheres.mem_ball
+          (coarseUnitGraph (S m).ratios (encode m)) v w rad).symm
     change UniformCover (fun m => Fintype.card (CarrierVertex (S m).ratios (encode m)))
       (fun m => unitIndexedGraph (coarseUnitGraph (S m).ratios (encode m))) (alpha+2)
     apply unitIndexed_uniformCover_of_counts
@@ -141,9 +159,11 @@ theorem balanced_unit_uniformCover {H : ℕ → Type u} {lo hi b : ℕ} {theta a
       (fun m => (hgeom' m).2.1.1)
     · intro m v rad hrad hrD
       have h := ((hgeom' m).2.2.2 v rad).2 hrD
+      rw [hball] at h
       simpa only [Nat.max_eq_right hrad] using h
     · intro m v rad hrad
       have h := ((hgeom' m).2.2.2 v rad).1
+      rw [hball] at h
       simpa only [Nat.max_eq_right hrad] using h
 
 end

@@ -88,7 +88,8 @@ theorem ambientRatioY_eventuallyEq_radial_on_fd (Y : ℝ) (hY : 4 ≤ Y) (z : �
     (isOpen_lt continuous_const Complex.continuous_im).mem_nhds hy
   filter_upwards [hnx, hny] with w hwx hwy
   have hw : 0 < w.im := by linarith
-  simpa only [ambientRatioY, psiY, UpperHalfPlane.ofComplex_apply_of_im_pos hw] using
+  simpa only [ambientRatioY, psiY, UpperHalfPlane.ofComplex_apply_of_im_pos hw,
+    UpperHalfPlane.im, UpperHalfPlane.coe_mk] using
     ratioY_eq_bu_on_openStrip Y hY (⟨w, hw⟩ : ℍ) hwx hwy
 
 /-- The actual real differential at every closed-domain point, not just almost everywhere. -/

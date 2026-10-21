@@ -64,7 +64,7 @@ theorem exists_actual_fd_pointwise_energy_constant (Y : ℝ) (hY : 4 ≤ Y) :
       _ = 2 * z.im ^ 2 * Complex.normSq (ratioGradientY Y z) * (∑ x, (f x) ^ 2) +
           z.im ^ 2 * (C * rawEnergy (reducedList (n + 1)) f) := by ring
       _ ≤ 2 * z.im ^ 2 * Complex.normSq (ratioGradientY Y z) * (∑ x, (f x) ^ 2) +
-          (3 * Y) ^ 2 * (C * rawEnergy (reducedList (n + 1)) f) := add_le_add_left hbound _
+          (3 * Y) ^ 2 * (C * rawEnergy (reducedList (n + 1)) f) := add_le_add (le_refl _) hbound
       _ = _ := by ring
   · have hnot : z ∉ tsupport (ratioY Y) := fun h => hz ⟨hfd, h⟩
     have hg (x : OriginalGroup n) : actualGradientY n Y (fun u => f (u * x)) z = 0 :=

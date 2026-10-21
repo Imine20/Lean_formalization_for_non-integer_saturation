@@ -135,9 +135,19 @@ theorem wide_orthogonal_opNorm (R : OuterRotation X D) (t : J → Fin s → D) (
   classical
   apply ContinuousLinearMap.opNorm_le_bound _ h.1
   intro v
-  exact orthogonal_step_bound _ _ _ _ l cloudProjection_idempotent cloudComplement_norm
-    (fiberOperator_norm F hF) (permutationOperator_norm _) h.1
-    (auxiliaryOperator_error _ l h hl) v
+  have hb := orthogonal_step_bound
+    (auxiliaryOperator (X := X × K) (fun j => (t j)⁻¹) l h hl)
+    (cloudProjection (X := X × K) (Y := Fin s → D))
+    (fiberOperator (Y := Fin s → D) F hF)
+    (permutationOperator (liftedRotation (K := K) R
+      ⟨n % s, Nat.mod_lt _ (NeZero.pos s)⟩)) l
+    cloudProjection_idempotent cloudComplement_norm
+    (fiberOperator_norm F hF)
+    (permutationOperator_norm (liftedRotation (K := K) R
+      ⟨n % s, Nat.mod_lt _ (NeZero.pos s)⟩)) h.1
+    (auxiliaryOperator_error (X := X × K) (fun j => (t j)⁻¹) l h hl) v
+  simpa only [wideOperator, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply] using hb
 
 /-- The backward contraction has Q on the LEFT of the actual adjoint.
 It follows by adjointing L Q, without commuting rotation with projection. -/

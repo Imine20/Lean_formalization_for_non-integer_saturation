@@ -43,7 +43,6 @@ theorem baseOperator_eq (R : OuterRotation X D)
   rcases p with ⟨x,k⟩
   simp only [ContinuousLinearMap.mul_apply, baseAdjacency, baseOperator_apply,
     ContinuousLinearMap.id_apply, baseFiber_apply]
-  rfl
 
 def neighborEquiv (R : OuterRotation X D) (d : D) : (X × K) ≃ (X × K) where
   toFun p := (R.neighbor p.1 d,p.2)

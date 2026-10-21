@@ -114,7 +114,9 @@ theorem unit_oldZ_oldQ_iff (C : TannerSquares X Q Z F) (z : Z) (q : Q) :
 open scoped Classical
 
 theorem f2_indicator_eq (a : F2) : (if a = 1 then (1 : F2) else 0) = a := by
-  fin_cases a <;> decide
+  fin_cases a
+  · exact if_neg (zero_ne_one : (0 : F2) ≠ 1)
+  · exact if_pos rfl
 
 /-- Exact equality of the original and physical X-matrix entries at L = 1. -/
 theorem unit_HXsub_entry (C : TannerSquares X Q Z F) (x : X) (q : Q) :

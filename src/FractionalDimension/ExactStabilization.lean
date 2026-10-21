@@ -1,5 +1,7 @@
 import FractionalDimension.ActualNormalForm
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace FractionalDimension.CarrierGeometry
 
 /-- Adding internal assigned walls changes neither endpoint hold indicator. -/
@@ -78,17 +80,17 @@ theorem coarseDistance_exact_at_cutoff {H : Type*} {b : ℕ} (S : SubdivisionDat
     · have hik' : k ≤ i.val := by omega
       by_cases hxy : P.Y.length ≤ P.X.length
       · left
-        apply P.X.fine_gate_of_large_length S encode k r hcut
-        · simpa only [PairPlan.length, max_eq_left hxy] using hlarge
-        · exact hik'
+        have hX : r ≤ 2*P.X.length := by
+          simpa only [PairPlan.length, max_eq_left hxy] using hlarge
+        exact AxisPlan.fine_gate_of_large_length S encode P.X k r hcut hX i hik'
       · right
-        apply P.Y.fine_gate_of_large_length S encode k r hcut
-        · simpa only [PairPlan.length, max_eq_right (by omega : P.X.length ≤ P.Y.length)] using hlarge
-        · exact hik'
+        have hY : r ≤ 2*P.Y.length := by
+          simpa only [PairPlan.length, max_eq_right (by omega : P.X.length ≤ P.Y.length)] using hlarge
+        exact AxisPlan.fine_gate_of_large_length S encode P.Y k r hcut hY i hik'
   obtain ⟨p, hp⟩ := P.fillInternal.realize_sheet d.sheet hd
   have he : (⟨d.sheet, d.x, d.y⟩ : Cell H S.length) = d := by cases d; rfl
-  have hdist := SimpleGraph.dist_le (p.copy rfl he)
-  simp only [SimpleGraph.Walk.length_copy] at hdist
+  have hdist := (SimpleGraph.dist_le (p.copy rfl he)).trans_eq
+    (SimpleGraph.Walk.length_copy p rfl he)
   rw [PairPlan.fillInternal_length, hP] at hp
   have hlo := (coarseDistance_correction S encode c d k).1
   omega

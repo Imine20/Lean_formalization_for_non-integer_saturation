@@ -10,7 +10,10 @@ noncomputable def sign (b : ZMod 2) : ℝ := if b = 0 then 1 else -1
 noncomputable def chi {n : ℕ} (u x : Bits n) : ℝ := sign (∑ j, u j * x j)
 
 lemma sign_add (a b : ZMod 2) : sign (a+b) = sign a * sign b := by
-  have h (z : ZMod 2) : z = 0 ∨ z = 1 := by fin_cases z <;> simp
+  have h (z : ZMod 2) : z = 0 ∨ z = 1 := by
+    fin_cases z
+    · exact Or.inl rfl
+    · exact Or.inr rfl
   rcases h a with rfl | rfl <;> rcases h b with rfl | rfl <;>
     simp [sign, show (1 : ZMod 2) + 1 = 0 from rfl]
 

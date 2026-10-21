@@ -151,13 +151,8 @@ theorem double_count (d : I → V → ℕ) (R : ℕ) :
     (∑ ω : I → Fin R, (junction d ω).card) =
       ∑ v : V, (univ.filter (fun ω : I → Fin R => v ∈ junction d ω)).card := by
   classical
-  simp only [junction, card_filter]
+  simp only [junction, card_filter, mem_filter, mem_univ, true_and]
   rw [sum_comm]
-  apply sum_congr rfl
-  intro v _
-  apply sum_congr rfl
-  intro ω _
-  simp
 
 /-- Exact cross-multiplied double average over all independent assignments. -/
 theorem double_average_nat (d : I → V → ℕ) (R M : ℕ)

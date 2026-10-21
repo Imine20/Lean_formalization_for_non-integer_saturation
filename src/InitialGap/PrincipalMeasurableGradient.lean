@@ -58,6 +58,8 @@ def selectedLift (N : ℕ) (hN : 3 ≤ N) (q : PrincipalSurface N) : ℍ :=
 
 theorem selectedLift_measurable (N : ℕ) (hN : 3 ≤ N) : Measurable (selectedLift N hN) := by
   letI : BorelSpace (PrincipalSurface N) := principalSurface_borelSpace N
+  letI : (n : ℕ) → DecidablePred (principalChart N hN (chartCenters N hN n)).source :=
+    fun _ => Classical.decPred _
   exact Measurable.find (chartLift_measurable N hN)
     (fun n => (principalChart N hN (chartCenters N hN n)).open_source.measurableSet)
     (chartCenters_cover N hN)

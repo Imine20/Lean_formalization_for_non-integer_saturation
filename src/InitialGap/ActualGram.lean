@@ -28,12 +28,14 @@ theorem actual_Gram_identity (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 ≤ R) (z w 
       rw [hz,hw,mul_comm]
     _ = _ := by
       simp only [realRow, ← ENNReal.toReal_mul]
-      rw [integral_toReal
+      have hreal := integral_toReal (μ := principalBundleMeasure N)
         ((automorphicKernel_section_measurable N _ _ (cutoffSeed_measurable R) _).mul
           (automorphicKernel_section_measurable N _ _ (cutoffSeed_measurable R) _)).aemeasurable
         (Filter.Eventually.of_forall (fun q => lt_top_iff_ne_top.mpr
           (ENNReal.mul_ne_top (automorphicCutoff_ne_top N hR z q)
-            (automorphicCutoff_ne_top N hR w q)))), cutoff_overlap_unfold]
+            (automorphicCutoff_ne_top N hR w q))))
+      simp only [Pi.mul_apply] at hreal
+      rw [hreal, cutoff_overlap_unfold]
 
 /-- Diagonal mass and the L2 norm are literally the same for these rows. -/
 theorem actual_diagonal (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 ≤ R) (z : ℍ) :

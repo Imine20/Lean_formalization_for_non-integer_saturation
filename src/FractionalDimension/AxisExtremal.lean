@@ -1,5 +1,7 @@
 import FractionalDimension.SphereNormalForm
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace FractionalDimension.CarrierGeometry
 
 /-- A concrete finite axis path. Each step retains its licensed wall. -/
@@ -494,20 +496,25 @@ theorem CoordinateWord.exists_axisPath {n : ℕ} (W : CoordinateWord n) :
       simpa only [V, Fin.succ_last] using W.licensed (Fin.last n)
     let q := AxisPath.snoc p (W.cells (Fin.last (n+1))) (W.walls (Fin.last n)) hl
     refine ⟨q, ?_, ?_, ?_⟩
-    · simp [q, AxisPath.length, hp]
+    · change p.length + 1 = n + 1
+      exact congrArg (fun k : ℕ => k + 1) hp
     · intro z
-      simp only [q, AxisPath.Visits, hv, exists_fin_last (fun k => W.cells k = z), V]
+      dsimp only [q]
+      rw [AxisPath.Visits.eq_2]
+      rw [exists_fin_last (fun k => W.cells k = z)]
       constructor <;> rintro (h | h)
-      · exact Or.inl h
+      · exact Or.inl ((hv z).mp h)
       · exact Or.inr h.symm
-      · exact Or.inl h
+      · exact Or.inl ((hv z).mpr h)
       · exact Or.inr h.symm
     · intro t
-      simp only [q, AxisPath.Licenses, hw, exists_fin_last (fun k => W.walls k = t), V]
+      dsimp only [q]
+      rw [AxisPath.Licenses.eq_2]
+      rw [exists_fin_last (fun k => W.walls k = t)]
       constructor <;> rintro (h | h)
-      · exact Or.inl h
+      · exact Or.inl ((hw t).mp h)
       · exact Or.inr h.symm
-      · exact Or.inl h
+      · exact Or.inl ((hw t).mpr h)
       · exact Or.inr h.symm
 
 /-- The exact minimum in the original coordinate-word representation.

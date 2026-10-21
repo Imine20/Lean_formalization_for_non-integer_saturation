@@ -18,7 +18,9 @@ noncomputable def tupleEquiv (b : ℕ) : (m : ℕ) → Words b m ≃ (Fin m → 
 
 @[simp] theorem tupleEquiv_succ_castSucc (b m : ℕ) (w : Words b (m+1)) (i : Fin m) :
     tupleEquiv b (m+1) w i.castSucc = tupleEquiv b m w.1 i := by
-  simp [tupleEquiv,Fin.snocEquiv,Equiv.prodCongr]
+  change Fin.snoc (α := fun _ : Fin (m+1) => Fin b)
+    (tupleEquiv b m w.1) w.2 i.castSucc = tupleEquiv b m w.1 i
+  simp only [Fin.snoc_castSucc]
 
 /-- This set equivalence changes only labels, preserving the original group type. -/
 noncomputable def carrierEncoding (ell m : ℕ) :

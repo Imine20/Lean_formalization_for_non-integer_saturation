@@ -1,0 +1,99 @@
+{
+  "schema": "NATIVE435_STRONG_AUDIT_PORT_INTERFACE_V1",
+  "controller": "strong_audit435.py",
+  "target_Lean_version": "4.35.0",
+  "execution_by_author": false,
+  "requires_new_genuine_build_schema": "FRESH_PUBLIC772_LAKE_PROJECT_BUILD_RESULT_V2_LEAN435",
+  "requires_complete_dependency_build_schema": "NATIVE435_REQUIRED_DEPENDENCY_CLOSURE_BUILD_RESULT_V1",
+  "stages": {
+    "discover": {
+      "output": "DISCOVERY_RESULT.json",
+      "schema": "NATIVE435_CLOSED_SCOPE_DISCOVERY_RESULT_V1",
+      "acceptance_claimed": false,
+      "gates": [
+        "All772 Source identities and complete current fresh-migration Lake result",
+        "All35 new audit-tool compile/link genuine zero waits",
+        "All772 complete RAW occurrences/headers/zero-RAW modules",
+        "Actual PUBLIC owner inventory and every owner complete RAW inventory",
+        "All actual imported module complete-part routes and content",
+        "Whole content/namespace before-after"
+      ]
+    },
+    "freeze": {
+      "output": "FROZEN_SCOPE_CONTRACT.json",
+      "schema": "NATIVE435_FROZEN_STRONG_SCOPE_CONTRACT_V1",
+      "acceptance_claimed": false,
+      "scope_derivation": [
+        "Exact actual typed RAW union and catalog",
+        "Actual full-context semantic-owned versus borrowed partition",
+        "Every actual borrowed owner explicitly selected and independently discoverable",
+        "Duplicate modules merged, quotient dependency SCCs merged, zero-RAW modules retained",
+        "Actual imported-module and complete-part counts, never old435/424 numeric targets"
+      ]
+    },
+    "accept": {
+      "output": "STRONG_AUDIT_RESULT.json",
+      "schema": "NATIVE435_WHOLE772_STRONG_AUDIT_RESULT_V1",
+      "required_components": "one reference+independent official-kernel pair per derived PUBLIC owner and PROJECT batch; one complete imported-body context per derived owner plus full772 primary",
+      "explicit_child_environment_key": "AUDIT435_FROZEN_SCOPE_CONTRACT",
+      "numeric_totals": "All rederived from independently selected actual native435 discovery; exact contract equality before acceptance",
+      "statement_correspondence_claimed": false
+    }
+  },
+  "fail_closed_limits": [
+    "Current PortableOwnerKernel requires each discovered owner complete RAW context to be fully owned with no duplicate or masked RAW. A newly observed recursive owner boundary requires an explicit reviewed port, never omission.",
+    "An indivisible duplicate/dependency component may exceed requested module batch size; no scope splitting or requirement dropping is performed.",
+    "Only one actual kernel implementation is used; no independent implementation claim.",
+    "No Windows/compiler/source-migration PASS is inferred merely from discovery or a freeze flag.",
+    "Selected borrowed display names must round-trip structurally through the unchanged Lean string-only CFG API; Name.num/quoted-dot mismatches require explicit reviewed support.",
+    "A zero-owner scope has no actual official collectAxioms control in this tool profile and is not accepted without a reviewed PROJECT control."
+  ],
+  "runtime_policy": {
+    "Linux_Python_optimization0": true,
+    "one_native_child_at_a_time": true,
+    "child_only_stack_bytes": 268435456,
+    "Linux_available_memory_stop_floor_bytes": 1073741824,
+    "Root_Windows_commit_floor_additional": true,
+    "automatic_retries": false,
+    "GPU_selected": false,
+    "GPU_reason": "Official symbolic Lean kernel and literal proof-object validation are CPU reference operations; replacing them with a GPU path would change the reviewed validator and provides no supported benefit.",
+    "outer_one_session_runner_compatible": false,
+    "direct_native_plus_separate_host_memory_monitor_required": true,
+    "optional_host_stop_marker": "Explicit absolute E-backed native path; external Root monitor only creates its own marker",
+    "host_marker_polled_seconds": 0.25,
+    "pre_child_marker_prevents_dispatch": true,
+    "TERM_identity_fields": [
+      "pid",
+      "start_ticks",
+      "ppid",
+      "pgid",
+      "session"
+    ],
+    "maximum_TERM_attempts_per_child": 1,
+    "stopped_child_accepted_even_if_zero": false,
+    "Root_host_controller_supplied_by_this_packet": false
+  },
+  "dependency_reuse": "Historical manifest ref/config/earlier pin retained; exact current external boundary and unchanged current lock/runtime/nine PUBLIC Source/config/all built output routes required",
+  "Source005_implementation_amendment": {
+    "output_schemas_unchanged": true,
+    "Lean15_sources_unchanged": true,
+    "all_original_admission_predicates_unchanged": true,
+    "only_python_lifetimes_and_repeat_parse_cache": true,
+    "cache_hit_rechecks_reference_SHA256": true,
+    "fresh_tool_build_policy_unchanged": true,
+    "two_complete_guard_JSON_trees_still_parsed_together": true,
+    "peak_memory_or_actual_execution_pass_claimed": false
+  },
+  "Source006_optional_cache_policy": {
+    "CLI": "--task-clean-input-cache",
+    "default": false,
+    "output_schemas_and_Lean15_unchanged": true,
+    "scope": "resolved ROOT/runtime all sizes; other selected BUILD.parent.parent files >=8MiB",
+    "same_readonly_fd_after_full_successful_read": true,
+    "strict_UTF8_text_JSON_newline_BOM_and_512MiB_cap_unchanged": true,
+    "all_original_full_SHA_reads_unchanged": true,
+    "advice_errors_fail_closed": true,
+    "global_VM_floor_or_cache_validity_changes": false,
+    "host_reclamation_or_bounded_peak_guarantee": false
+  }
+}

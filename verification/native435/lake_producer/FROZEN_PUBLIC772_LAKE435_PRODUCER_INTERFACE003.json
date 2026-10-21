@@ -1,0 +1,95 @@
+{
+  "schema": "FROZEN_PUBLIC772_LAKE435_PRODUCER_INTERFACE_V3",
+  "producer_basename": "build_public_lake435_v3.py",
+  "result_schema": "FRESH_PUBLIC772_LAKE_PROJECT_BUILD_RESULT_V2_LEAN435",
+  "Source_only": true,
+  "executed_by_author": false,
+  "phases": {
+    "prepare": "Validate selected current Source/dependency/bootstrap metadata, actual Lake environment probe, complete one BEFORE guard; emit direct V4 Lake SPEC. No compiler build launched.",
+    "close": "Read actual V4 Lake wait; one AFTER guard; bind all existing PROJECT ordinary/parts/trace identities. An ordinary failed attempt remains failed but may retain qualified partial outputs."
+  },
+  "CONFIG_file": "CONFIG.json",
+  "SPEC_file": "LAKE_BUILD_SPEC.json",
+  "RESULT_file": "BUILD_RESULT.json",
+  "BEFORE_file": "BEFORE_INPUT_GUARDS.json",
+  "AFTER_file": "AFTER_INPUT_GUARDS.json",
+  "target_absence_file": "TARGET_ABSENCE_OR_PRIOR_ATTEMPTS.json",
+  "result_fields": {
+    "repository_root": "absolute selected current repository",
+    "runtime_root": "absolute official Linux435 runtime",
+    "project_object_root": "repo/.lake/build/lib/lean",
+    "Source_manifest": "ref {path,sha256,bytes} to actual current Source manifest; no fixed old manifest",
+    "dependency_lock": "ref to current official435 nine package lock, patches=[]",
+    "producer_Source": "ref to selected build_public_lake435.py",
+    "producer_Source_packet": "ref selected by explicit CLI SHA",
+    "configuration": "ref to exact current CONFIG",
+    "dependency_build": "ref to genuine required dependency-closure RESULT",
+    "qualified_dependency_identities": "nine exact setup/lock name,url,rev,root,source_inventory rows",
+    "package_roots": "nine current package source roots, ordered per actual setup",
+    "public_roots": "nine package lib/lean roots; legitimately absent unused roots permitted",
+    "lookup_root_order": "actual Lake LEAN_PATH order, repo-relative resolution explicit, official runtime appended if absent; exact set project+9PUBLIC+runtime",
+    "actual_Lake_environment": "genuine probe output including LEAN_PATH and selected compiler environment",
+    "lookup_environment_probe": "ref ENVIRONMENT_ACTUAL_WAIT.json; genuine Popen/wait0 plus stdout/stderr refs",
+    "actual_Lake_wait": "{wait,identity,stdout,stderr,actual}; wait and identity are genuine Root V4 native records with PID/start/argv/resource ownership evidence; one actual Lake parent only",
+    "actual_driver_process": "metadata process PID/start/argv, separate from actual compiler parent",
+    "before": "ref complete BEFORE",
+    "after": "ref complete AFTER",
+    "module_outputs": "one row for each actual current object: module,relative_source,Source ref,Source_sha256,ordinary ref,parts refs ordinary/server/private as present,Lake_trace ref,object_path,object_sha256",
+    "target_absence": "ref exact772 x actual11 roots rows, each records all-three-tiers absent OR explicit same435 closed attempt; no old424/public/runtime PROJECT contamination admitted",
+    "initial_source_only_migration": "ref genuine FRESH_NATIVE435_SOURCE_MIGRATION_BOOTSTRAP_V1",
+    "qualified_prior_attempts": "explicit earlier BUILD_RESULT refs",
+    "qualified_new435_objects": "module map with earlier_attempt ref and exact qualified output row",
+    "historical_PROJECT_objects_copied_or_reused": "false refers to pre-migration historical424 objects; explicit same435 partial reuse separately disclosed",
+    "new435_prior_object_count": "number explicitly qualified same435 local objects",
+    "all772_fresh_Lake_build_pass": "true only for final coherent current Source complete772 whole-library actual Lake0, unchanged inputs and exact outputs. Freshness is new migration, not a claim all772 recompiled in this particular final parent.",
+    "all772_current_Source_coherent_Lake_build_pass": "same actual complete-current-Source criterion",
+    "per_module_native_child_waits_claimed": "false",
+    "frozen_lakefile_moreLeanArgs_trust0_verified": "true after exact source string moreLeanArgs trust0 plus772 exact globs validation",
+    "input_guards_unchanged": "immutable Source/runtime/authority exact and all pre-existing qualified dependency inputs unchanged; new dependency-generated outputs may be added and recorded",
+    "validation_error": "null unless guard/output validation error; actual nonzero compiler wait remains in actual_Lake_wait even if this field null",
+    "strict_whole_article_acceptance": "false; full independent replay/body/semantics gates separate",
+    "historical_PROJECT_object_policy": "Explicitly old424/outside-migration false; current same435 partial provenance is separate.",
+    "collect_independent_errors": "Boolean selected at prepare, preserved in CONFIG and final BUILD_RESULT. Default false keeps --fail-fast. True omits only --fail-fast from the one whole772 Lake command, collects independent branch failures, and does not waive any error or success condition."
+  },
+  "guard_schema": {
+    "schema": "PUBLIC772_NATIVE435_BUILD_COMPLETE_INPUT_GUARDS_V2",
+    "immutable": "repository Source/config excluding .git/.lake/generated verification; runtime full bin/lib; nine package Source trees",
+    "existing_dependency_outputs": "nine complete before/after public lib/lean trees with bytes/routes/namespace",
+    "files": "flat union of all immutable + PUBLIC object files + selected metadata authority path -> SHA256",
+    "routes": "flat union path -> resolved path",
+    "authority": "selected Source/manifest/bootstrap/dependency/earlier results path -> SHA256",
+    "execution": "same metadata-driver PID/start/Source; no separate guard child claimed"
+  },
+  "ordinary_failed_attempt_reuse": {
+    "permitted_actual_exits": [
+      0,
+      1
+    ],
+    "necessary": "Same producer Source and runtime/repository/bootstrap; no stop/error/surviving group; exact genuine earlier actual argv/wait/streams, unchanged guards; current module Source equal, exact allparts+trace hashes remain. Changed-Source or unqualified local artifacts must be quarantined by Root before prepare.",
+    "no_generic_cache_trust": true,
+    "V4_natural_completion": "V4 natural_completion is exactly (actual_exit == 0), even for a naturally waited ordinary compiler exit1; require equality, not unconditional true. Final successful whole build still requires true and0."
+  },
+  "official_argv_tail": [
+    "lake",
+    "--no-cache",
+    "--rehash",
+    "--fail-fast",
+    "build",
+    "FractalSaturation"
+  ],
+  "runner_env_allowlist": [
+    "PATH",
+    "LEAN_NUM_THREADS",
+    "LEAN_ABORT_ON_PANIC"
+  ],
+  "task_env_transport": "remaining nonsecret task-local HOME/TMP/XDG/cache env via /usr/bin/env argv, preserving reviewed V4 allowlist",
+  "no_772_child_PID_or_exit_claim": true,
+  "optional_collect_independent_errors_argv_tail": [
+    "lake",
+    "--no-cache",
+    "--rehash",
+    "build",
+    "FractalSaturation"
+  ],
+  "collect_mode_final_acceptance_unchanged": true
+}

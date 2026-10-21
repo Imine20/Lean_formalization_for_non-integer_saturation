@@ -1,6 +1,8 @@
 import FractionalDimension.CarrierFiniteModel
 import FractionalDimension.BalancedSuffixPowers
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The uniform cover theorem for the actual balanced fractional carrier
 
@@ -43,11 +45,13 @@ theorem balanced_carrier_uniformCover {H : ℕ → Type*}
   have hscaleLower (m k : ℕ) (hk : k ≤ (S m).ratios.length) :
       l*(suffixScale (S m).ratios k:ℝ)^alpha ≤ (b:ℝ)^((S m).ratios.length-k) := by
     have hkm : k ≤ m := by simpa only [hlen] using hk
-    simpa only [hlen] using (hcompare m k hkm).1
+    rw [hlen]
+    simpa only [S, balancedSubdivision] using (hcompare m k hkm).1
   have hscaleUpper (m k : ℕ) (hk : k ≤ (S m).ratios.length) :
       (b:ℝ)^((S m).ratios.length-k) ≤ U*(suffixScale (S m).ratios k:ℝ)^alpha := by
     have hkm : k ≤ m := by simpa only [hlen] using hk
-    simpa only [hlen] using (hcompare m k hkm).2
+    rw [hlen]
+    simpa only [S, balancedSubdivision] using (hcompare m k hkm).2
   let c0 := min (1/(6:ℝ)^(alpha+2)) (l/(16*(6*(hi:ℝ))^alpha))
   have hc0 : 0 < c0 := by
     apply lt_min

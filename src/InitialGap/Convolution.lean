@@ -19,7 +19,7 @@ theorem overlap_bound (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 ≤ R) (z w : ℍ) 
   calc
     _ ≤ ∫⁻ q, automorphicKernel N (cutoffSeed R) (cutoffSeed_invariant R)
         (principalProjection N z) q * (rowBound N R w : ℝ≥0∞) ∂principalBundleMeasure N :=
-      lintegral_mono (fun q => mul_le_mul_left' (automorphicCutoff_le N hR w q) _)
+      lintegral_mono (fun q => mul_le_mul_right (automorphicCutoff_le N hR w q) _)
     _ = _ := by
       rw [lintegral_mul_const _
         (automorphicKernel_section_measurable N _ _ (cutoffSeed_measurable R) _),
@@ -35,7 +35,7 @@ lemma seed_product_ne_top {R : ℝ} (hR : 0 ≤ R) (z w : ℍ) :
   apply ne_top_of_le_ne_top (cutoff_seed_integral_ne_top hR z)
   apply lintegral_mono
   intro x
-  simpa using mul_le_mul_left' (cutoffSeed_le_one R w x) (cutoffSeed R z x)
+  simpa using mul_le_mul_right (cutoffSeed_le_one R w x) (cutoffSeed R z x)
 
 /-- Actual nonnegative unfolding gives the exact L1 mass of the real row. -/
 theorem realRow_L1_unfold (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 ≤ R) (z : ℍ) :
@@ -89,7 +89,7 @@ theorem realRow_product_integrable (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 ≤ R)
       (principalProjection N z) q * automorphicKernel N (cutoffSeed R) (cutoffSeed_invariant R)
       (principalProjection N w) q ∂principalBundleMeasure N) ≠ ⊤ by
       rw [cutoff_overlap_unfold]; exact overlap_ne_top N hR z w)
-  simpa only [ENNReal.toReal_mul, realRow] using hi
+  simpa only [Pi.mul_apply, ENNReal.toReal_mul, realRow] using hi
 
 end
 end InitialGap.RadialRows20261016

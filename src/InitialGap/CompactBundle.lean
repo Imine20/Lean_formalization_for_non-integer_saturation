@@ -85,7 +85,7 @@ theorem actual_compact_bundle_diagonal (D : ℝ) (hD : 0 ≤ D) (ε : ℝ) (hε 
   refine ⟨C,hC,?_⟩
   intro N _ hN R hR
   rw [compactBundleDiagonal_eq, mul_assoc _ (halfPlaneArea _) _]
-  apply mul_le_mul_left'
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
   calc
     _ ≤ ∫⁻ z in compactBase D,
         ENNReal.ofReal (C*((R+1)+(R+1)^(2+ε)/(N:ℝ)^3+(R+1)^(1+ε)/(N:ℝ)))

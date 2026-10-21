@@ -101,9 +101,10 @@ theorem starCompletion_graph_adj_iff (P : GeneratingPresentation C)
 def intersectionGraph {W : Type*} (Inc : W→V→Prop) : SimpleGraph W where
   Adj c d := c≠d ∧ ∃ v, Inc c v ∧ Inc d v
   symm := by
+    constructor
     rintro c d ⟨hne,v,hc,hd⟩
     exact ⟨hne.symm,v,hd,hc⟩
-  loopless := fun _ h => h.1 rfl
+  loopless := by constructor; exact fun _ h => h.1 rfl
 
 /-- Exact star completion follows from local support placement and actual
 incident-check coverage at each corner. Neither graph equality nor clique

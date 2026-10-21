@@ -35,6 +35,8 @@ theorem normalized_iff (a : I → G) [Nonempty I] (r : ℝ) :
     simpa only [he] using spectral_scale h _ (le_of_lt hd)
   · intro h
     have ht := spectral_scale h (Fintype.card I : ℝ)⁻¹ (inv_nonneg.mpr (le_of_lt hd))
+    change SpectralBound (normalizedAdj a)
+      ((Fintype.card I : ℝ)⁻¹ * ((Fintype.card I : ℝ) * r)) at ht
     simpa only [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hd), one_mul] using ht
 
 /-- Copying all labels r times multiplies the unnormalized adjacency by r. -/

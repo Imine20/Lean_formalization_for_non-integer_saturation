@@ -78,15 +78,14 @@ def toPhysical (Q : OperatorPresentationFamily M) : PhysicalPresentationFamily.{
 
 theorem toPhysical_operator_range (Q : OperatorPresentationFamily M) (m : ℕ) :
     Set.range (Q.toPhysical.operators m) = Set.range (Q.row m) := by
-  rw [Q.toPhysical_operators_eq m]
+  exact congrArg Set.range (Q.toPhysical_operators_eq m)
 
 /-- Graphs are defined from ACTUAL operators and then proved equal. They are
 never defined from an arbitrary choice of binary coordinates. -/
 @[simp] theorem toPhysical_graphs_eq (Q : OperatorPresentationFamily M) :
     Q.toPhysical.graphs = Q.graphs := by
   funext m
-  change physicalOperatorGraph (Q.toPhysical.operators m) = physicalOperatorGraph (Q.row m)
-  rw [Q.toPhysical_operators_eq m]
+  exact congrArg physicalOperatorGraph (Q.toPhysical_operators_eq m)
 
 def ofPhysical (P : PhysicalPresentationFamily.{u} M) : OperatorPresentationFamily.{u} M where
   index := P.index
@@ -112,11 +111,13 @@ theorem minimumOperatorIntrinsicDimension_eq_physical (M : CSSMatrixFamily) :
     intro P
     have h := iInf_le (fun Q : OperatorPresentationFamily.{u} M => AssouadDim M.n Q.graphs)
       (OperatorPresentationFamily.ofPhysical P)
-    simpa only [OperatorPresentationFamily.ofPhysical_graphs_eq] using h
+    simpa only [minimumOperatorIntrinsicDimension,
+      OperatorPresentationFamily.ofPhysical_graphs_eq] using h
   · apply le_iInf
     intro Q
     have h := iInf_le (fun P : PhysicalPresentationFamily.{u} M => AssouadDim M.n P.graphs) Q.toPhysical
-    simpa only [OperatorPresentationFamily.toPhysical_graphs_eq] using h
+    simpa only [minimumPhysicalIntrinsicDimension,
+      OperatorPresentationFamily.toPhysical_graphs_eq] using h
 
 theorem minimumOperatorIntrinsicDimension_eq_finite (M : CSSMatrixFamily) :
     minimumOperatorIntrinsicDimension.{u} M = minimumIntrinsicDimension M.toStabilizerFamily := by

@@ -11,19 +11,25 @@ theorem transpose_sum_iff (CA : Submodule F2 (I → F2))
     Matrix.transpose M ∈ colSpace CB ⊔ rowSpace CA ↔ M ∈ colSpace CA ⊔ rowSpace CB := by
   constructor
   · intro h
+    change (fun j i => M i j) ∈ colSpace CB ⊔ rowSpace CA at h
     obtain ⟨c, hc, r, hr, he⟩ := Submodule.mem_sup.mp h
     apply Submodule.mem_sup.mpr
-    refine ⟨Matrix.transpose r, hr, Matrix.transpose c, hc, ?_⟩
-    ext i j
+    refine ⟨(fun i j => r j i), hr, (fun i j => c j i), hc, ?_⟩
+    funext i j
+    change r j i + c j i = M i j
     have hh := congrFun (congrFun he j) i
-    simpa [Matrix.transpose_apply, add_comm] using hh
+    change c j i + r j i = M i j at hh
+    exact (add_comm _ _).trans hh
   · intro h
     obtain ⟨c, hc, r, hr, he⟩ := Submodule.mem_sup.mp h
+    change (fun j i => M i j) ∈ colSpace CB ⊔ rowSpace CA
     apply Submodule.mem_sup.mpr
-    refine ⟨Matrix.transpose r, hr, Matrix.transpose c, hc, ?_⟩
-    ext j i
+    refine ⟨(fun j i => r i j), hr, (fun j i => c i j), hc, ?_⟩
+    funext j i
+    change r i j + c i j = M i j
     have hh := congrFun (congrFun he i) j
-    simpa [Matrix.transpose_apply, add_comm] using hh
+    change c i j + r i j = M i j at hh
+    exact (add_comm _ _).trans hh
 
 theorem transpose_gridWeight (M : I → J → F2) : gridWeight (Matrix.transpose M) = gridWeight M := by
   classical
@@ -60,7 +66,8 @@ theorem dual_failure_card_le (d : ℕ) :
     refine ⟨?_, Matrix.transpose M, ?_, ?_, ?_⟩
     · simp [pairEnsemble, subspacesWithin, dualSwap, binaryDual_finrank, hh.1, hh.2]
       <;> omega
-    · rwa [Matrix.rank_transpose]
+    · have hrank := Matrix.rank_transpose (Matrix.of M)
+      exact hr.trans_eq hrank.symm
     · rwa [transpose_gridWeight]
     · exact (transpose_sum_iff _ _ M).mpr hm
   · intro p _ q _ he

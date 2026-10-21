@@ -7,8 +7,8 @@ open AnalyticDensity20261016
 
 local instance : Measure.IsAddHaarMeasure (volume : Measure (ℝ × ℝ)) :=
   Measure.prod.instIsAddHaarMeasure _ _
-local instance : NoAtoms (volume : Measure (ℝ × ℝ)) := by
-  change NoAtoms ((volume : Measure ℝ).prod volume)
+local instance : NullSingletonClass (volume : Measure (ℝ × ℝ)) := by
+  change NullSingletonClass ((volume : Measure ℝ).prod volume)
   infer_instance
 
 theorem polarArea_integral (F : ℝ × ℝ → ℝ) :

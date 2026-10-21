@@ -40,7 +40,7 @@ lemma exists_upper_cutoff (K : Set ℂ) (hK : IsCompact K)
   have hU : IsOpen {w : ℂ | 0 < w.im} := isOpen_lt continuous_const Complex.continuous_im
   obtain ⟨L,hLc,hLclosed,hKL,hLU⟩ := exists_compact_closed_between hK hU hKU
   obtain ⟨χ,hχone,hχzero,hχrange⟩ :=
-    exists_smooth_one_nhds_of_subset_interior (𝓘(ℝ,ℂ)) hK.isClosed hKL
+    exists_contMDiffMap_one_nhds_of_subset_interior (𝓘(ℝ,ℂ)) hK.isClosed hKL
   have hs : tsupport (χ : ℂ → ℝ) ⊆ L :=
     closure_minimal (by
       intro w hw
@@ -105,7 +105,8 @@ lemma ambient_directional_green (N : ℕ) (f : PrincipalSurface N → ℝ)
       simp [hz]
   rw [he1,he2]
   exact integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable hi1 hi2 hi3
-    (hφ.differentiable (by simp)) (hu.differentiable (by simp))
+    (fun x _ => (hφ.differentiable (by simp)) x)
+    (fun x _ => (hu.differentiable (by simp)) x)
 
 #print axioms ambient_directional_green
 end InitialGap.PrincipalAmbientCompactGreen20261016
@@ -240,6 +241,7 @@ theorem actual_row_derivative (N : ℕ) {R : ℝ} (hR : 0 < R) (z w : ℍ)
       exact ⟨w,Set.mem_univ _,rfl⟩)
   have hUnear : ∀ᶠ u : ℂ in 𝓝 (w : ℂ), UpperHalfPlane.ofComplex u ∈ U := by
     apply hc.eventually
+    change U ∈ 𝓝 (UpperHalfPlane.ofComplex (w : ℂ))
     simpa only [UpperHalfPlane.ofComplex_apply] using hU
   have hopen : IsOpen {u : ℂ | 0 < u.im} := isOpen_lt continuous_const Complex.continuous_im
   have hval (h : CongruenceSubgroup.Gamma N) (u : ℂ) (hu : 0 < u.im) :
@@ -266,7 +268,8 @@ theorem actual_row_derivative (N : ℕ) {R : ℝ} (hR : 0 < R) (z w : ℍ)
         ((fderiv ℝ ψ ((h • w : ℍ) : ℂ)).comp (mobiusDifferential h.val w)) (w : ℂ) := by
     have ht := (hψ.differentiable (by simp) (complexMobius h.val (w : ℂ))).hasFDerivAt.comp
       (w : ℂ) (mobius_hasFDerivAt_real h.val (w : ℂ) w.im_pos)
-    simpa only [mobius_actual] using ht
+    set_option backward.isDefEq.respectTransparency false in
+      simpa only [mobius_actual, Function.comp_def, Subgroup.smul_def] using ht
   refine ⟨s,((HasFDerivAt.fun_sum (fun h (_ : h ∈ s) => hd h)).congr_of_eventuallyEq he).fderiv,?_⟩
   intro h hh
   have hezero : (fun u : ℂ => ψ (complexMobius h.val u)) =ᶠ[𝓝 (w : ℂ)] (fun _ => 0) := by

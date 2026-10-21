@@ -29,7 +29,9 @@ theorem horizontal_area_preserving (a : ℝ) :
     MeasurePreserving (fun z : ℝ × ℝ => (z.1+a,z.2)) hyperbolicArea hyperbolicArea := by
   have h := (measurePreserving_add_left (volume : Measure ℝ) a).prod
     (MeasurePreserving.id (volume.withDensity (fun y => ENNReal.ofReal (verticalWeight y))))
-  simpa only [Prod.map, id_eq, add_comm a, hyperbolicArea] using h
+  convert h using 1 <;> first
+    | rfl
+    | (funext z; exact Prod.ext (add_comm _ _) rfl)
 end
 end InitialGap
 

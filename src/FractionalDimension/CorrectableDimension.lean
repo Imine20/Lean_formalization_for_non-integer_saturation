@@ -59,7 +59,7 @@ theorem finrank_add_symplecticOrthogonal (W : Submodule F2 (Pauli n)) :
     Module.finrank F2 W + Module.finrank F2 (symplecticOrthogonal W) = 2 * n := by
   have hdim := LinearMap.BilinForm.finrank_orthogonal
     (B := symplecticBilin n) (symplecticBilin_nondegenerate n)
-    (symplecticBilin_isRefl n) W
+    W
   have hle : Module.finrank F2 W ≤ 2 * n := by
     simpa only [SeedRank.pauli_finrank] using (Submodule.finrank_le W)
   change Module.finrank F2 (symplecticOrthogonal W) =

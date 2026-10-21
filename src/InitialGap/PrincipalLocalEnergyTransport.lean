@@ -79,7 +79,7 @@ theorem gradient_difference_lintegral (N : ℕ) [NeZero N] (hN : 3 ≤ N)
   have hm := (frameGradient_memLp N hN f f.property.1 f.property.2).sub
     (frameGradient_memLp N hN g g.property.1 g.property.2)
   have hi : Integrable (fun x => ‖frameGradient N hN f x - frameGradient N hN g x‖ ^ 2)
-      (principalBundleMeasure N) := (memLp_two_iff_integrable_sq_norm hm.1).mp hm
+      (principalBundleMeasure N) := (memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable).mp hm
   have he : ‖gradientOperator N hN f - gradientOperator N hN g‖ ^ 2 =
       ∫ x, ‖frameGradient N hN f x - frameGradient N hN g x‖ ^ 2
         ∂principalBundleMeasure N := by

@@ -74,8 +74,10 @@ theorem closure_rows {ι κ : Type*} (hx : ι → Bits n) (hz : κ → Bits n)
         simpa only [pauliUnit_mul a 0 c 0 (by simp [dot]), add_zero] using G.mul_mem ha hc
       | smul c a _ ha =>
         fin_cases c
-        · simpa using G.one_mem
-        · simpa using ha
+        · change pauliUnit ((0 : ZMod 2) • a) 0 ∈ G
+          simpa only [zero_smul, pauliUnit_zero] using G.one_mem
+        · change pauliUnit ((1 : ZMod 2) • a) 0 ∈ G
+          simpa only [one_smul] using ha
     have hzmem : pauliUnit 0 b ∈ G := by
       induction hb using Submodule.span_induction with
       | mem b hb =>
@@ -86,8 +88,10 @@ theorem closure_rows {ι κ : Type*} (hx : ι → Bits n) (hz : κ → Bits n)
         simpa only [pauliUnit_mul 0 b 0 d (by simp), add_zero] using G.mul_mem hb hd
       | smul c b _ hb =>
         fin_cases c
-        · simpa using G.one_mem
-        · simpa using hb
+        · change pauliUnit 0 ((0 : ZMod 2) • b) ∈ G
+          simpa only [zero_smul, pauliUnit_zero] using G.one_mem
+        · change pauliUnit 0 ((1 : ZMod 2) • b) ∈ G
+          simpa only [one_smul] using hb
     simpa only [pauliUnit_mul a 0 0 b (by simp), add_zero, zero_add] using G.mul_mem hxmem hzmem
 end
 end CSSHilbert

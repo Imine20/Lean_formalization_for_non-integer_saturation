@@ -28,7 +28,7 @@ theorem contradiction_exceptional00
   have hs := (contradiction_small_sets _ _ rho Delta alpha _ hg H.rho_pos hD hα hA hsmall).1
   apply global_exceptional_density00 a b p q CA CB rho Delta alpha la lb H.primal H.rho_pos hD halpha
     C.spectralA C.spectralB d.cross (d.c00) (d.r00) hm
-  simpa only [H.cardA, H.cardB] using hs
+  simpa only [H.cardA, H.cardB, globalActive11] using hs
 
 /-- The actual 11 exceptional term is controlled by the correct diagonal active part. -/
 theorem contradiction_exceptional11

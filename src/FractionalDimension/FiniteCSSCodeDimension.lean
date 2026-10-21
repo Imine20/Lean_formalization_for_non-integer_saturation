@@ -74,6 +74,7 @@ noncomputable def xQuotientReindex (HX : Matrix X Q F2) (HZ : Matrix Z Q F2) :
     refine ⟨(cyclesReindex HZ).symm y, ?_, (cyclesReindex HZ).apply_symm_apply y⟩
     apply (mem_range_reindex HX.transpose _).mp
     change vectorReindex Q ((vectorReindex Q).symm y.val) ∈ _
+    change y.val ∈ LinearMap.range (FiniteCSS.onFin HX.transpose).mulVecLin at hy
     simpa only [LinearEquiv.apply_symm_apply] using hy
 
 /-- Dual matrix-preserving quotient transport. -/

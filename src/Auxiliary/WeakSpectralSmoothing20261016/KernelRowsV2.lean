@@ -28,8 +28,8 @@ lemma normalizedQuotientKernel_row_bound (N : ℕ) {R : ℝ} (hR : 0 < R)
           ENNReal.ofReal_mul (smoothSeed_nonneg R z _), ENNReal.tsum_mul_right]
       _ ≤ (periodKernel N (cutoffSeed R) z w) *
           ENNReal.ofReal ((∫ v, smoothSeed R z v ∂halfPlaneArea)⁻¹) := by
-        exact mul_le_mul_right' (ENNReal.tsum_le_tsum (fun h => ofReal_smoothSeed_le_cutoff hR z (h • w))) _
-      _ ≤ _ := mul_le_mul_right' (periodCutoff_le N hR.le z w) _
+        exact mul_le_mul_left (ENNReal.tsum_le_tsum (fun h => ofReal_smoothSeed_le_cutoff hR z (h • w))) _
+      _ ≤ _ := mul_le_mul_left (periodCutoff_le N hR.le z w) _
 
 lemma normalizedQuotientKernel_ne_top (N : ℕ) {R : ℝ} (hR : 0 < R)
     (q r : PrincipalSurface N) : normalizedQuotientKernel N R q r ≠ ⊤ := by
@@ -56,7 +56,7 @@ lemma kernelRow_bounds (N : ℕ) {R : ℝ} (hR : 0 < R) (z : ℍ)
   have hh := (ENNReal.toReal_le_toReal (normalizedQuotientKernel_ne_top N hR _ _)
     (ENNReal.mul_ne_top (by simp) ENNReal.ofReal_ne_top)).mpr
       (normalizedQuotientKernel_row_bound N hR z q)
-  simpa only [ENNReal.toReal_mul, ENNReal.toReal_natCast,
+  simpa only [kernelRow, ENNReal.toReal_mul, ENNReal.toReal_natCast,
     ENNReal.toReal_ofReal (inv_nonneg.mpr (seed_mass_pos hR z).le)] using hh
 
 /-- Every evaluation row is a genuine element of the original canonical L2. -/

@@ -62,8 +62,9 @@ theorem actualCandidate_smoothScalar (n : ℕ) (Y : ℝ) (hY : 4 ≤ Y)
   have hl := actual_ratio_cutoffGraphLift_contMDiff n Y hY f
   have hc := (hl (UpperHalfPlane.ofComplex (z : ℂ))).comp (z : ℂ)
     (ofComplex_real_contMDiffAt z)
-  simpa only [scalarLift, actualCandidate, cutoffGraphCandidate_projection,
-    Function.comp_def] using hc.contDiffAt
+  change ContDiffAt ℝ ∞ (fun w : ℂ =>
+    cutoffGraphLift n (rhoY (2 * Y)) (ratioY Y) f (UpperHalfPlane.ofComplex w)) (z : ℂ)
+  exact hc.contDiffAt
 
 /-- Each actual full-coset bundle map is continuous; the inverse action is retained. -/
 theorem bundleMap_continuous (N : ℕ) (g : IntegralGroup) : Continuous (bundleMap N g) :=

@@ -84,8 +84,28 @@ theorem exact_x_faces_card_le (x : Bool×G×U×V) :
   have h := x_faces_card_le_degree_product C
     (exactSquares_unique_path a b invI invJ u v r z hA hB) x
     (Fintype.card I*Fintype.card J) (2*Fintype.card R*Fintype.card ZLoc)
-    (by simpa only [← Nat.card_eq_fintype_card] using x_row_support_card_le a b invI invJ u v x)
-    (by intro q; simpa only [Fintype.card_subtype, incidenceDegree] using zEntry_degree_upper a b invI invJ r z q)
+    (by
+      have hs := x_row_support_card_le a b invI invJ u v x
+      dsimp only [TannerSubdivision.exactSquares, Subdivision.edgewiseSquares]
+      have hcard (i j : Fintype {q : Face G I J // xEntry a b invI invJ u v x q = 1}) :
+          @Fintype.card {q : Face G I J // xEntry a b invI invJ u v x q = 1} i =
+          @Fintype.card {q : Face G I J // xEntry a b invI invJ u v x q = 1} j := by
+        exact @Fintype.card_congr _ _ i j (Equiv.refl _)
+      calc
+        _ = _ := hcard _ _
+        _ ≤ _ := hs)
+    (by
+      intro q
+      have hs : Fintype.card {w : Bool × G × R × ZLoc // zEntry a b invI invJ r z w q = 1} ≤ 2*Fintype.card R*Fintype.card ZLoc := by
+        simpa only [Fintype.card_subtype, incidenceDegree] using zEntry_degree_upper a b invI invJ r z q
+      dsimp only [TannerSubdivision.exactSquares, Subdivision.edgewiseSquares]
+      have hcard (i j : Fintype {w : Bool × G × R × ZLoc // zEntry a b invI invJ r z w q = 1}) :
+          @Fintype.card {w : Bool × G × R × ZLoc // zEntry a b invI invJ r z w q = 1} i =
+          @Fintype.card {w : Bool × G × R × ZLoc // zEntry a b invI invJ r z w q = 1} j := by
+        exact @Fintype.card_congr _ _ i j (Equiv.refl _)
+      calc
+        _ = _ := hcard _ _
+        _ ≤ _ := hs)
   simpa only [← Nat.card_eq_fintype_card] using h
 
 /-- The dual actual face count uses the original primal local row labels. -/
@@ -96,8 +116,28 @@ theorem exact_z_faces_card_le (y : Bool×G×R×ZLoc) :
   have h := z_faces_card_le_degree_product C
     (exactSquares_unique_path a b invI invJ u v r z hA hB) y
     (Fintype.card I*Fintype.card J) (2*Fintype.card U*Fintype.card V)
-    (by simpa only [← Nat.card_eq_fintype_card] using z_row_support_card_le a b invI invJ r z y)
-    (by intro q; simpa only [Fintype.card_subtype, incidenceDegree] using xEntry_degree_upper a b invI invJ u v q)
+    (by
+      have hs := z_row_support_card_le a b invI invJ r z y
+      dsimp only [TannerSubdivision.exactSquares, Subdivision.edgewiseSquares]
+      have hcard (i j : Fintype {q : Face G I J // zEntry a b invI invJ r z y q = 1}) :
+          @Fintype.card {q : Face G I J // zEntry a b invI invJ r z y q = 1} i =
+          @Fintype.card {q : Face G I J // zEntry a b invI invJ r z y q = 1} j := by
+        exact @Fintype.card_congr _ _ i j (Equiv.refl _)
+      calc
+        _ = _ := hcard _ _
+        _ ≤ _ := hs)
+    (by
+      intro q
+      have hs : Fintype.card {w : Bool × G × U × V // xEntry a b invI invJ u v w q = 1} ≤ 2*Fintype.card U*Fintype.card V := by
+        simpa only [Fintype.card_subtype, incidenceDegree] using xEntry_degree_upper a b invI invJ u v q
+      dsimp only [TannerSubdivision.exactSquares, Subdivision.edgewiseSquares]
+      have hcard (i j : Fintype {w : Bool × G × U × V // xEntry a b invI invJ u v w q = 1}) :
+          @Fintype.card {w : Bool × G × U × V // xEntry a b invI invJ u v w q = 1} i =
+          @Fintype.card {w : Bool × G × U × V // xEntry a b invI invJ u v w q = 1} j := by
+        exact @Fintype.card_congr _ _ i j (Equiv.refl _)
+      calc
+        _ = _ := hcard _ _
+        _ ≤ _ := hs)
   simpa only [← Nat.card_eq_fintype_card] using h
 end Actual
 
@@ -125,7 +165,14 @@ theorem LocalRows.xCone_faces_card_le
   have hh : n*n*(2*Module.finrank F2 (GKDistance.binaryDual CA)*Module.finrank F2 (GKDistance.binaryDual CB)) ≤ 2*n^4 := calc
     _ ≤ n*n*(2*n*n) := Nat.mul_le_mul_left (n*n) hcol
     _ = 2*n^4 := by ring
-  simpa only [← Nat.card_eq_fintype_card] using h.trans hh
+  dsimp only [LocalRows.squares]
+  have hcard (i j : Fintype {f : TannerSubdivision.SquareID a b invI invJ W.u W.v W.r W.z // (TannerSubdivision.exactSquares a b invI invJ W.u W.v W.r W.z W.orthogonal_A W.orthogonal_B).x f = x}) :
+      @Fintype.card {f : TannerSubdivision.SquareID a b invI invJ W.u W.v W.r W.z // (TannerSubdivision.exactSquares a b invI invJ W.u W.v W.r W.z W.orthogonal_A W.orthogonal_B).x f = x} i =
+      @Fintype.card {f : TannerSubdivision.SquareID a b invI invJ W.u W.v W.r W.z // (TannerSubdivision.exactSquares a b invI invJ W.u W.v W.r W.z W.orthogonal_A W.orthogonal_B).x f = x} j := by
+    exact @Fintype.card_congr _ _ i j (Equiv.refl _)
+  calc
+    _ = _ := hcard _ _
+    _ ≤ _ := h.trans hh
 
 /-- The same fixed face bound holds for every actual basis-row Z cone. -/
 theorem LocalRows.zCone_faces_card_le
@@ -138,6 +185,13 @@ theorem LocalRows.zCone_faces_card_le
   have hh : n*n*(2*Module.finrank F2 CA*Module.finrank F2 CB) ≤ 2*n^4 := calc
     _ ≤ n*n*(2*n*n) := Nat.mul_le_mul_left (n*n) hcol
     _ = 2*n^4 := by ring
-  simpa only [← Nat.card_eq_fintype_card] using h.trans hh
+  dsimp only [LocalRows.squares]
+  have hcard (i j : Fintype {f : TannerSubdivision.SquareID a b invI invJ W.u W.v W.r W.z // (TannerSubdivision.exactSquares a b invI invJ W.u W.v W.r W.z W.orthogonal_A W.orthogonal_B).z f = y}) :
+      @Fintype.card {f : TannerSubdivision.SquareID a b invI invJ W.u W.v W.r W.z // (TannerSubdivision.exactSquares a b invI invJ W.u W.v W.r W.z W.orthogonal_A W.orthogonal_B).z f = y} i =
+      @Fintype.card {f : TannerSubdivision.SquareID a b invI invJ W.u W.v W.r W.z // (TannerSubdivision.exactSquares a b invI invJ W.u W.v W.r W.z W.orthogonal_A W.orthogonal_B).z f = y} j := by
+    exact @Fintype.card_congr _ _ i j (Equiv.refl _)
+  calc
+    _ = _ := hcard _ _
+    _ ≤ _ := h.trans hh
 end
 end FractionalDimension.KPLocalRows

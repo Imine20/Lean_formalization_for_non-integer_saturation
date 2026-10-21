@@ -113,7 +113,7 @@ theorem coefficients_bound (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : ℍ)
     calc
       _ = |w.re*q-w.im*t-(g 0 0 : ℝ)*z.re| := congrArg abs hbeq
       _ ≤ |w.re*q-w.im*t| +|(g 0 0 : ℝ)*z.re| := abs_sub _ _
-      _ ≤ (|w.re*q| +|w.im*t|)+|(g 0 0 : ℝ)*z.re| := add_le_add_right (abs_sub _ _) _
+      _ ≤ (|w.re*q| +|w.im*t|)+|(g 0 0 : ℝ)*z.re| := add_le_add_left (abs_sub _ _) _
       _ = (|w.re| *|q| +w.im*|t|)+|(g 0 0 : ℝ)| *|z.re| := by
         simp only [abs_mul,abs_of_pos w.im_pos]
       _ ≤ (M*M+M*M)+(2*M^3)*M := add_le_add

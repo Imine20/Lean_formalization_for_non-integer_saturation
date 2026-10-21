@@ -34,7 +34,7 @@ theorem separator_child_budget {B c u v : ℝ} (hB : 0 < B) (hc : 0 < c)
   calc
     B * u ^ c + geometricCoefficient B c * v ^ c ≤
         B * u ^ c + geometricCoefficient B c * ((2 / 3 : ℝ) ^ c * u ^ c) :=
-      add_le_add_left (mul_le_mul_of_nonneg_left hpow hK.le) _
+      add_le_add_right (mul_le_mul_of_nonneg_left hpow hK.le) _
     _ = (B + geometricCoefficient B c * (2 / 3 : ℝ) ^ c) * u ^ c := by ring
     _ = geometricCoefficient B c * u ^ c := by
       have hcoeff : B + geometricCoefficient B c * (2 / 3 : ℝ) ^ c = geometricCoefficient B c := by

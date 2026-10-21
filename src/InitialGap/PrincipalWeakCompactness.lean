@@ -37,7 +37,7 @@ theorem weakRiesz_image_closedBall (x : H) (r : ℝ) :
 theorem isCompact_weakRiesz_closedBall (x : H) (r : ℝ) :
     IsCompact (weakRiesz H '' Metric.closedBall x r) := by
   rw [weakRiesz_image_closedBall]
-  exact WeakDual.isCompact_closedBall ℝ (InnerProductSpace.toDual ℝ H x) r
+  exact WeakDual.isCompact_closedBall (InnerProductSpace.toDual ℝ H x) r
 
 end Auxiliary.HilbertWeakCompactness20261016
 

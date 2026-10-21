@@ -110,7 +110,7 @@ theorem cutoffTransform_lower {R s : ℝ} (hR : 1 ≤ R) (hs : 0 ≤ s) :
         ENNReal.ofReal (R ^ s) * ENNReal.ofReal (1/2 : ℝ) := by
       rw [ENNReal.ofReal_mul (by norm_num), mul_comm]
     _ ≤ ENNReal.ofReal (R ^ s) * halfPlaneArea (heightBox R) :=
-      mul_le_mul_left' (heightBox_area_lower hR) _
+      mul_le_mul_right (heightBox_area_lower hR) _
     _ = ∫⁻ x : ℍ in heightBox R, ENNReal.ofReal (R ^ s) ∂halfPlaneArea := by simp
     _ ≤ ∫⁻ x : ℍ in heightBox R,
         ENNReal.ofReal ((cutoffSeed R I x).toReal * x.im ^ s) ∂halfPlaneArea := by

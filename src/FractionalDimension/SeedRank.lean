@@ -24,7 +24,7 @@ theorem hasLogical_of_finrank_lt {n : ℕ} (C : BinaryStabilizer n)
     rw [C.centralizer_eq_orthogonal]
     exact (LinearMap.BilinForm.finrank_orthogonal
       (B := symplecticBilin n) (symplecticBilin_nondegenerate n)
-      (symplecticBilin_isRefl n) C.stabilizer).trans (by rw [pauli_finrank])
+      C.stabilizer).trans (by rw [pauli_finrank])
   by_contra hnone
   have heq : C.centralizer = C.stabilizer := by
     apply le_antisymm

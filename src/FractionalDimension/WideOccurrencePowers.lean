@@ -1,4 +1,7 @@
 import FractionalDimension.WideGenuineGapAmplification
+
+set_option backward.isDefEq.respectTransparency false
+
 namespace FractionalDimension.WideWordOccurrences
 open scoped BigOperators
 open CongruenceExpanders

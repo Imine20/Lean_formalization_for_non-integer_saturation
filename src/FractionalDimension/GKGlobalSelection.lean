@@ -8,8 +8,10 @@ centralizer, with no correctability assumption. -/
 theorem global_logical_translate {n : ℕ} (S : BinaryStabilizer n) (p q : Pauli n)
     (hp : S.Logical p) (ht : q - p ∈ S.stabilizer) : S.Logical q := by
   constructor
-  · have hh := S.centralizer.add_mem (S.stabilizer_le_centralizer ht) hp.1
-    simpa only [sub_add_cancel] using hh
+  · change q ∈ S.centralizer
+    have hh := S.centralizer.add_mem (S.stabilizer_le_centralizer ht) hp.1
+    rw [sub_add_cancel] at hh
+    exact hh
   · intro hq
     have hh := S.stabilizer.sub_mem hq ht
     apply hp.2
@@ -66,6 +68,10 @@ theorem global_select_simultaneous_minimum
       (faceVector (d.word a b invI invJ),0) := by
     apply global_logical_translate _ _ _ hw
     convert hd.2 using 1
+    apply Prod.ext
+    · funext k
+      rfl
+    · exact sub_self _
   refine ⟨d,hd,hlogical,hmin,
     global_coset_minimal00 a b invI invJ u v r z hA hB CA CB hu hv w d hd hmin,
     global_coset_minimal11 a b invI invJ u v r z hA hB CA CB hu hv w d hd hmin,

@@ -135,7 +135,8 @@ theorem smooth_hasWeakCoordinateDeriv (e : CoordinatePlane) (u : CoordinatePlane
       rw [hx]
     _ = - ∫ x, fderiv ℝ φ x e * u x :=
       integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable h1 h2 h3
-        (hφ.differentiable (by simp)) (hu.differentiable (by simp))
+        (fun x _ => (hφ.differentiable (by simp)) x)
+        (fun x _ => (hu.differentiable (by simp)) x)
     _ = - ∫ x, fderiv ℝ φ x e * smoothTestL2 u hu hcu x := by
       congr 1
       apply integral_congr_ae

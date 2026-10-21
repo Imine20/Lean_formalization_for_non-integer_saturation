@@ -66,7 +66,8 @@ theorem scalarLift_local_integration_by_parts (N : ℕ) (f : PrincipalSurface N 
       simp
   rw [he1,he2]
   exact integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable h1 h2 h3
-    (hφ.differentiable (by simp)) (hu.differentiable (by simp))
+    (fun w _ => (hφ.differentiable (by simp)) w)
+    (fun w _ => (hu.differentiable (by simp)) w)
 
 end InitialGap.PrincipalLocalWeakTesting20261016
 

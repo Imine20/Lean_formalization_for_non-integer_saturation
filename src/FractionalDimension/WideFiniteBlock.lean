@@ -170,7 +170,7 @@ theorem finite_block_bound (L : ℕ → E →L[ℝ] E) (P : E →L[ℝ] E)
         ‖∑ i ∈ Finset.range s, ∑ j ∈ Finset.range (s-i),
           orthogonalEvolution L P (i+j+1) (s-i-1-j)
             (L (i+j) (P (evolve L i j (P (residual L P v i)))))‖ :=
-      (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
+      (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
     _ ≤ (l^s * ‖v‖) + (s : ℝ) * (l^(s-1) * ‖v‖) +
         (s : ℝ)^2 * (l^(s-3) * ‖v‖) := by
       apply add_le_add

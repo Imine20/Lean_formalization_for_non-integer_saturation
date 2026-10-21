@@ -64,7 +64,7 @@ lemma realRow_bounds (N : ℕ) {R : ℝ} (hR : 0 ≤ R) (z : ℍ) (q : Principal
   refine ⟨ENNReal.toReal_nonneg, ?_⟩
   have hh := (ENNReal.toReal_le_toReal (automorphicCutoff_ne_top N hR z q)
     (by simp : (rowBound N R z : ℝ≥0∞) ≠ ⊤)).mpr (automorphicCutoff_le N hR z q)
-  simpa only [ENNReal.toReal_natCast] using hh
+  simpa only [realRow, ENNReal.toReal_natCast] using hh
 
 /-- The actual cutoff row belongs to every finite Lp, in particular L2. -/
 theorem realRow_memLp (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 ≤ R) (z : ℍ)

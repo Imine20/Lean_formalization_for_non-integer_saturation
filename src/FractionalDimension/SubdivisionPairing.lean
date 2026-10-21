@@ -13,7 +13,9 @@ namespace FractionalDimension.Subdivision
 variable {X Q Z : Type*} [Fintype Q]
 
 theorem f2_eq_zero_or_one (a : F2) : a = 0 ∨ a = 1 := by
-  fin_cases a <;> simp
+  fin_cases a
+  · exact Or.inl rfl
+  · exact Or.inr rfl
 
 abbrev Common (HX : Matrix X Q F2) (HZ : Matrix Z Q F2) (x : X) (z : Z) :=
   {q : Q // HX x q = 1 ∧ HZ z q = 1}

@@ -35,7 +35,7 @@ theorem integralCoordinateRouter_top_boundary (S : SubdivisionData) (ell : ℕ)
         ((integralPrefixEncoding ell S.ratios.length).symm
           (integralPrefixEncoding ell S.ratios.length g)*c)) = g*c
     simp only [Equiv.symm_apply_apply]
-  simpa only [htranslate] using ht
+  simpa only [integralCoordinateRouter, htranslate] using ht
 
 theorem integralCoordinateRouter_right_boundary (S : SubdivisionData) (ell : ℕ)
     (a c g : IntegralSheet ell S) (Y : ℕ) :
@@ -53,7 +53,7 @@ theorem integralCoordinateRouter_right_boundary (S : SubdivisionData) (ell : ℕ
         (a*(integralPrefixEncoding ell S.ratios.length).symm
           (integralPrefixEncoding ell S.ratios.length g))) = a*g
     simp only [Equiv.symm_apply_apply]
-  simpa only [htranslate] using ht
+  simpa only [integralCoordinateRouter, htranslate] using ht
 
 noncomputable def integralRoutedCell (S : SubdivisionData) (ell : ℕ)
     (a c : IntegralSheet ell S) (v : Cell (IntegralSheet ell S) S.length) :

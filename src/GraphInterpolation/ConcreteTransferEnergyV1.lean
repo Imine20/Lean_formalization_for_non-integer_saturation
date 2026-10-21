@@ -113,7 +113,9 @@ theorem exists_actual_dirichlet_transfer_constants :
         rw [ENNReal.ofReal_add (mul_nonneg h2Q (hR0 z)) hCE,
           ENNReal.ofReal_mul h2Q]
       _ = _ := by
-        rw [lintegral_add_left (measurable_const.mul hRm),
+        rw [lintegral_add_left
+          (f := fun z : ℍ => ENNReal.ofReal (2 * Q) * ENNReal.ofReal (R z))
+          (measurable_const.mul hRm) (fun _ : ℍ => ENNReal.ofReal (C * E)),
           lintegral_const_mul _ hRm, setLIntegral_const]
   have hfull :
       (∫⁻ z in ModularGroup.fd, ENNReal.ofReal (z.im ^ 2 *
@@ -124,7 +126,9 @@ theorem exists_actual_dirichlet_transfer_constants :
       _ ≤ _ := hbound
       _ ≤ ENNReal.ofReal (2 * Q) * ENNReal.ofReal (D / Y) +
           ENNReal.ofReal (C * E) * 2 :=
-        add_le_add (mul_le_mul_left' hRI _) (mul_le_mul_left' modular_area_le_two _)
+        add_le_add
+          (mul_le_mul_of_nonneg_left hRI (zero_le : (0 : ℝ≥0∞) ≤ ENNReal.ofReal (2 * Q)))
+          (mul_le_mul_of_nonneg_left modular_area_le_two (zero_le : (0 : ℝ≥0∞) ≤ ENNReal.ofReal (C * E)))
       _ = _ := by
         rw [← ENNReal.ofReal_mul h2Q,
           show (2 : ℝ≥0∞) = ENNReal.ofReal (2 : ℝ) by norm_num,
@@ -138,7 +142,7 @@ theorem exists_actual_dirichlet_transfer_constants :
           Complex.normSq (actualGradientY n Y (fun u => f (u * x)) z)) ∂halfPlaneArea :=
       actualCandidate_dirichlet_integral_sum n Y hY f
     _ ≤ (1 / 2 : ℝ≥0∞) * ENNReal.ofReal (2 * (C * E + (D / Y) * Q)) :=
-      mul_le_mul_left' hfull _
+      mul_le_mul_of_nonneg_left hfull (zero_le : (0 : ℝ≥0∞) ≤ (1 / 2 : ℝ≥0∞))
     _ = _ := by
       dsimp only [E, Q]
       rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2), ← mul_assoc]

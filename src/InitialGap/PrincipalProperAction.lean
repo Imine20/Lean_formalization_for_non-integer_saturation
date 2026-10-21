@@ -70,7 +70,9 @@ theorem integral_finite_transporters (K L : Set ℍ) (hK : IsCompact K) (hL : Is
   exact ⟨abs_le.mp haZ,abs_le.mp hbZ,abs_le.mp hcZ,abs_le.mp hdZ⟩
 
 instance integralProperlyDiscontinuous : ProperlyDiscontinuousSMul IntegralGroup ℍ where
-  finite_disjoint_inter_image hK hL := integral_finite_transporters _ _ hK hL
+  finite_disjoint_inter_image hK hL := by
+    simpa only [Set.nonempty_iff_ne_empty] using
+      (integral_finite_transporters _ _ hK hL)
 
 /-- The same property restricts to the actual principal congruence subgroup. -/
 instance principalProperlyDiscontinuous (N : ℕ) :
@@ -79,7 +81,7 @@ instance principalProperlyDiscontinuous (N : ℕ) :
     apply Set.Finite.of_injOn (f := Subtype.val) ?_ Subtype.val_injective.injOn
       (integral_finite_transporters _ _ hK hL)
     intro g hg
-    exact hg
+    exact Set.nonempty_iff_ne_empty.mp hg
 
 theorem integral_action_continuous (g : IntegralGroup) :
     Continuous (fun z : ℍ => g • z) := by

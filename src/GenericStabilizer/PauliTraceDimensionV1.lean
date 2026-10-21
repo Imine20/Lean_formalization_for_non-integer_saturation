@@ -22,7 +22,7 @@ theorem trace_P (a b : Bits n) :
     intro x _
     simp only [Matrix.diag, LinearMap.toMatrix_apply, OrthonormalBasis.coe_toBasis_repr_apply,
       OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_repr,
-      EuclideanSpace.basisFun_apply, P_apply, EuclideanSpace.single_apply]
+      EuclideanSpace.basisFun_apply, P_apply, EuclideanSpace.single, PiLp.single_apply]
   rw [ht]
   by_cases ha : a = 0
   · subst a

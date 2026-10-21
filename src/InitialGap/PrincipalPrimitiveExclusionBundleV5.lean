@@ -193,7 +193,7 @@ theorem uniform_density_tail (C : ℝ) (hC : 0 ≤ C) :
       C * ((N : ℝ)^(5-6*s) + (N : ℝ)^(5+1/8-6*s) +
         (N : ℝ)^(4+1/8-6*s)) < (1/324 : ℝ) := by
   have hp : Tendsto (fun N : ℕ => (N : ℝ)^(-1/8 : ℝ)) atTop (𝓝 0) := by
-    simpa only [neg_div] using
+    simpa only [Function.comp_def, neg_div] using
       (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1/8)).comp
         tendsto_natCast_atTop_atTop
   have ht : Tendsto (fun N : ℕ => (3*C) * (N : ℝ)^(-1/8 : ℝ)) atTop (𝓝 0) := by
@@ -409,7 +409,7 @@ theorem exists_uniform_high_conductor_low_eigenvalue_exclusion :
       (Fintype.card (IntegralGroup ⧸ CongruenceSubgroup.Gamma (3^n)) : ℝ≥0∞) *
         ENNReal.ofReal (C*arithmeticExpression x) := by
     have ha := compactBase_area_le_two D
-    have hu := mul_le_mul_right' (mul_le_mul_left' ha
+    have hu := mul_le_mul_left (mul_le_mul_right ha
       ((1/2:ℝ≥0∞)*Fintype.card (IntegralGroup ⧸ CongruenceSubgroup.Gamma (3^n))))
       (ENNReal.ofReal (C*arithmeticExpression x))
     have hh : (1/2:ℝ≥0∞)*

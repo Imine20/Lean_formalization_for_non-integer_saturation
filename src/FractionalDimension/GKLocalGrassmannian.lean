@@ -81,7 +81,7 @@ theorem binary_bases_lower (k : ℕ) :
     omega
   have hp := Finset.prod_le_prod (s := (Finset.univ : Finset (Fin k)))
     (f := fun _ => 2 ^ (k - 1)) (g := fun i => 2 ^ k - 2 ^ i.val)
-    (fun _ _ => Nat.zero_le _) (fun i _ => hi i)
+    (fun i _ => hi i)
   simpa [← pow_mul] using hp
 
 /-- Exact integer quotient formula for the binary Grassmannian. -/
@@ -107,7 +107,7 @@ theorem grassmannian_card_le (k : ℕ) (hk : k ≤ Fintype.card K) :
     have h := Finset.prod_le_prod (s := (Finset.univ : Finset (Fin k)))
       (f := fun i => 2 ^ Fintype.card K - 2 ^ i.val)
       (g := fun _ => 2 ^ Fintype.card K)
-      (fun _ _ => Nat.zero_le _) (fun _ _ => Nat.sub_le _ _)
+      (fun _ _ => Nat.sub_le _ _)
     simpa [← pow_mul] using h
   have h := (Nat.mul_le_mul_left
     (subspacesWithin (⊤ : Submodule F2 (K → F2)) k).card (binary_bases_lower k)).trans

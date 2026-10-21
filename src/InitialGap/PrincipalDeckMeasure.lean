@@ -14,6 +14,7 @@ def deckMap (N : ℕ) (g : IntegralGroup) : PrincipalSurface N → PrincipalSurf
   Quotient.lift (fun z : ℍ => principalProjection N (g • z)) (by
     intro a b hab
     obtain ⟨h,hh⟩ := hab
+    change (h.val : IntegralGroup) • b = a at hh
     apply Quotient.sound
     change ∃ k : CongruenceSubgroup.Gamma N, k • (g • b) = g • a
     refine ⟨⟨g * h.val * g⁻¹,(CongruenceSubgroup.Gamma_normal N).conj_mem h.val h.property g⟩,?_⟩

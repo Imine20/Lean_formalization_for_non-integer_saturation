@@ -42,12 +42,20 @@ variable (H : PhysicalPauliSubgroup n)
 /-- A scalar in the genuine subgroup must be identity: imaginary phases square to -I. -/
 theorem scalar_eq_one (u : H.group) (z : ℂ)
     (hu : (u : OperatorUnits n).val = z • (1 : Module.End ℂ (Hilbert n))) : u = 1 := by
+  have hPzero : P (0 : Bits n) 0 = (1 : Module.End ℂ (Hilbert n)) := by
+    change (X (0 : Bits n)).comp (Z 0) = 1
+    rw [X_zero, Z_zero]
+    rfl
   obtain ⟨p, k, hk⟩ := H.phased u u.property
   have hp : p = 0 := by
     apply (phased_pauli_label_unique p 0 (phase k) z (phase_ne_zero k) _).1
-    simpa [P] using hk.symm.trans hu
+    change phase k • P p.1 p.2 = z • P (0 : Bits n) 0
+    rw [hPzero]
+    exact hk.symm.trans hu
   have hv : (u : OperatorUnits n).val = phase k • (1 : Module.End ℂ (Hilbert n)) := by
-    simpa [hp, P] using hk
+    rw [hp] at hk
+    change (u : OperatorUnits n).val = phase k • P (0 : Bits n) 0 at hk
+    exact hk.trans (congrArg (fun T : Module.End ℂ (Hilbert n) => phase k • T) hPzero)
   rcases phase_cases k with hpos | hneg | himag
   · apply Subtype.ext
     apply Units.ext
@@ -97,9 +105,15 @@ theorem label_mul (u v : H.group) : H.label (u*v) = H.label u + H.label v := by
   exact (phased_pauli_label_unique _ _ _ _ (phase_ne_zero r) he).1
 
 theorem eq_one_of_label_zero (u : H.group) (hu : H.label u = 0) : u = 1 := by
+  have hPzero : P (0 : Bits n) 0 = (1 : Module.End ℂ (Hilbert n)) := by
+    change (X (0 : Bits n)).comp (Z 0) = 1
+    rw [X_zero, Z_zero]
+    rfl
   obtain ⟨k, hk⟩ := H.label_phased u
   apply H.scalar_eq_one u (phase k)
-  simpa [hu, P] using hk
+  rw [hu] at hk
+  change (u : OperatorUnits n).val = phase k • P (0 : Bits n) 0 at hk
+  exact hk.trans (congrArg (fun T : Module.End ℂ (Hilbert n) => phase k • T) hPzero)
 
 theorem label_inv (u : H.group) : H.label u⁻¹ = - H.label u := by
   have h := H.label_mul u u⁻¹
@@ -130,8 +144,12 @@ def labelSpace : Submodule F2 (Pauli n) where
   smul_mem' := by
     intro c p hp
     fin_cases c
-    · simpa using (show (0 : Pauli n) ∈ Set.range H.label from ⟨1, H.label_one⟩)
-    · simpa using hp
+    · change (0 : F2) • p ∈ Set.range H.label
+      rw [zero_smul]
+      exact ⟨1, H.label_one⟩
+    · change (1 : F2) • p ∈ Set.range H.label
+      rw [one_smul]
+      exact hp
 
 /-- Commutation of actual signed operators forces the real binary symplectic form to vanish. -/
 theorem labels_isotropic (u v : H.group) : symplectic (H.label u) (H.label v) = 0 := by

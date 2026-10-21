@@ -1,0 +1,33 @@
+{
+  "schema": "INCREMENTAL_ENGLISH_SOURCE_AUTHOR_LEDGER_V1",
+  "task": "Optional independent-error collection mode before first native435 whole proof attempt",
+  "mandatory_pre_task_reads": {
+    "rule_txt": {
+      "bytes": 716,
+      "sha256": "b10a7420e5231befdbc1fcb8fac091fc251597caa29c0ccd1514cf267366a018"
+    },
+    "no_go_log_txt": {
+      "bytes": 8369830,
+      "sha256": "242923a1610ecdd5a2d940279de50a5194acb94ab2eed1c98a3ba4f684092ca2"
+    },
+    "strict_UTF8_full_reads": true
+  },
+  "authorization": "Root requested an optional initial source-porting sweep to expose independent API failures in one coherent whole-library invocation, leaving default and final standards unchanged.",
+  "Source_delta": [
+    "Immutable v3 sibling only; v1/v2 and their packets retained unexecuted.",
+    "Add --collect-independent-errors store_true, default false.",
+    "Build command keeps --no-cache and --rehash; append --fail-fast only if flag false. Full FractalSaturation target unchanged.",
+    "Preserve selected Boolean in CONFIG and BUILD_RESULT."
+  ],
+  "validation": "AST parsing and exact raw-byte delta; ten non-main functions byte-identical to v2; no assert acceptance. No candidate import/execution, WSL, compiler, guard, Git/network or proofobject reads.",
+  "mistakes_or_path_encoding_permission_issues": "No new error encountered in this increment. Previously documented v1 prior-exit1 flag mismatch remains in its separate immutable increment and is not duplicated here.",
+  "standards_preserved": [
+    "Any nonzero compiler attempt remains failed.",
+    "Same actual compiler/argv/PID/start/parent wait, guards, explicit current Source manifest,772 globs,project trust0,no-cache/rehash,qualified same435 provenance and full outputs.",
+    "Final coherent whole target0 and all independent replay/body gates required; collecting errors waives nothing."
+  ],
+  "storage": "Only new files in authorized E: visualization migrate_lean435_20261020/reviews/native_build001; all active native/repository/dependency inputs unchanged.",
+  "GPU_assessment": "Source/metadata change only; no useful GPU computation introduced.",
+  "execution_PASS_claimed": false,
+  "shared_no_go_append": "Root owns the final once-only shared append of this unique increment."
+}

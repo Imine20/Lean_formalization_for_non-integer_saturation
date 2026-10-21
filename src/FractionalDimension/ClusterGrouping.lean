@@ -52,7 +52,7 @@ theorem balanced_separator_of_small_blocks {ι : Type*} [DecidableEq ι] {N : �
     (G : SimpleGraph (Fin N)) (U cut : Finset (Fin N))
     (I : Finset ι) (blocks : ι → Finset (Fin N))
     (hcut : cut ⊆ U) (hcover : I.biUnion blocks = U \ cut)
-    (hdis : I.toSet.PairwiseDisjoint blocks)
+    (hdis : (I : Set ι).PairwiseDisjoint blocks)
     (hsep : ∀ i ∈ I, ∀ j ∈ I, i ≠ j →
       ∀ v ∈ blocks i, ∀ w ∈ blocks j, ¬ G.Adj v w)
     (hsmall : ∀ i ∈ I, 3 * (blocks i).card ≤ U.card) :
@@ -87,8 +87,8 @@ theorem balanced_separator_of_small_blocks {ι : Type*} [DecidableEq ι] {N : �
       by_cases hij : i ∈ J
       · exact Or.inl ⟨i, hij, hv⟩
       · exact Or.inr ⟨i, ⟨hi, hij⟩, hv⟩
-  have hdisL : J.toSet.PairwiseDisjoint blocks := fun i hi j hj hne => hdis (hJ hi) (hJ hj) hne
-  have hdisR : (I \ J).toSet.PairwiseDisjoint blocks := fun i hi j hj hne =>
+  have hdisL : (J : Set ι).PairwiseDisjoint blocks := fun i hi j hj hne => hdis (hJ hi) (hJ hj) hne
+  have hdisR : ((I \ J : Finset ι) : Set ι).PairwiseDisjoint blocks := fun i hi j hj hne =>
     hdis (Finset.mem_sdiff.mp hi).1 (Finset.mem_sdiff.mp hj).1 hne
   refine ⟨{
     left := left

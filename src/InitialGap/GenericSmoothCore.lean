@@ -20,7 +20,7 @@ inside convex pointwise balls and a proved smooth partition of unity. -/
 theorem exists_smooth_uniform_approx (f : M → ℝ) (hf : Continuous f)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ g : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ g ∧ ∀ x, ‖g x - f x‖ < δ := by
-  obtain ⟨g,hg⟩ := exists_smooth_forall_mem_convex_of_local_const I
+  obtain ⟨g,hg⟩ := exists_contMDiffMap_forall_mem_convex_of_local_const I
     (t := fun x => Metric.ball (f x) δ) (fun x => convex_ball (f x) δ) (by
       intro x
       refine ⟨f x,?_⟩
@@ -42,7 +42,7 @@ theorem exists_smooth_compact_uniform_approx [LocallyCompactSpace M] [NormalSpac
   obtain ⟨v,hv,hvf⟩ := exists_smooth_uniform_approx I f hf hδ
   obtain ⟨K,hK,hfK⟩ := exists_compact_superset hc.isCompact
   obtain ⟨χ,hχone,hχzero,hχrange⟩ :=
-    exists_smooth_one_nhds_of_subset_interior I (isClosed_tsupport f) hfK
+    exists_contMDiffMap_one_nhds_of_subset_interior I (isClosed_tsupport f) hfK
   have hχcompact : HasCompactSupport (χ : M → ℝ) :=
     HasCompactSupport.intro hK hχzero
   have hχone' (x : M) (hx : x ∈ tsupport f) : χ x = 1 :=
@@ -87,7 +87,8 @@ theorem exists_smooth_compact_L2_approx_of_continuous
       filter_upwards [] with x
       simpa only [Pi.sub_apply,norm_sub_rev] using (hgf x).le
     simpa only [ENNReal.ofReal_coe_nnreal,mul_comm] using
-      (eLpNorm_le_of_ae_bound (p := (2 : ℝ≥0∞)) hb)
+      (eLpNorm_le_of_ae_bound (p := (2 : ℝ≥0∞))
+        (hf.aestronglyMeasurable.sub hgm.aestronglyMeasurable) hb)
   exact hbound.trans hδerr.le
 
 end

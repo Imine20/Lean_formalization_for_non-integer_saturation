@@ -78,7 +78,7 @@ theorem compactBundle_test_le_principal (N : ℕ) [NeZero N] (D : ℝ)
     (F : PrincipalSurface N → ℝ≥0∞) (hF : Measurable F) :
     (∫⁻ q, F q ∂compactBundleMeasure N D) ≤ ∫⁻ q, F q ∂principalBundleMeasure N := by
   rw [compactBundle_lintegral N D F hF, principalBundle_lintegral N F hF]
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply Finset.sum_le_sum
   intro c _
   exact lintegral_mono_set Set.inter_subset_left

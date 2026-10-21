@@ -45,7 +45,7 @@ theorem directions_column_incidence
     have hh := congrFun hz i
     dsimp [f, m, countingOrdinaryColumns]
     split_ifs
-    · simpa only [he] using hh
+    · simpa only [he, Pi.zero_apply] using hh
     · rfl
   have hzero (h : G) (ht : h ∉ T) : nonzeroCols (f h) = 0 := by
     by_contra hn
@@ -127,7 +127,7 @@ theorem directions_row_incidence
     have hh := congrFun hz j
     dsimp [f, m, directionsOrdinaryRows]
     split_ifs
-    · simpa only [he] using hh
+    · simpa only [he, Pi.zero_apply] using hh
     · rfl
   have hzero (h : G) (ht : h ∉ T) : nonzeroRows (f h) = 0 := by
     by_contra hn

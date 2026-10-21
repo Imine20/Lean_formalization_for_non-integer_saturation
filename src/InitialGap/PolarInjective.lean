@@ -44,7 +44,6 @@ theorem polarPoint_injOn : Set.InjOn (fun p : ℝ × ℝ => polarPoint p.1 p.2)
   have ht : p.1 = q.1 := by
     rw [← polarPoint_dist hp.1.le p.2, ← polarPoint_dist hq.1.le q.2, he]
   have ha := congrArg (fun x => Complex.arg (polarInverseVector x)) he
-  dsimp only at ha
   rw [polarPoint_arg hp.1 hp.2, polarPoint_arg hq.1 hq.2] at ha
   exact Prod.ext ht ha
 

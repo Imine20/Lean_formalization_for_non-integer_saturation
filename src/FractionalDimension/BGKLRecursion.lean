@@ -51,7 +51,7 @@ theorem right_boundary {T : Finset (Fin N)} (S : BalancedSeparator G U)
   · have hrpart : r ∈ S.left ∪ S.cut ∪ S.right := by rwa [S.partition]
     rcases Finset.mem_union.mp hrpart with hlc | hright
     · rcases Finset.mem_union.mp hlc with hleft | hcut
-      · exact (S.separated r hleft q hq (G.symm hqr)).elim
+      · exact (S.separated r hleft q hq (G.adj_symm hqr)).elim
       · exact Finset.mem_union_right _ hcut
     · exact (hr hright).elim
   · exact Finset.mem_union_left _ (hboundary q (S.right_subset hq) r hrU hqr)
@@ -128,12 +128,13 @@ theorem correctable_of_boundary_budget
   have hTcard : (T'.card : ℝ) ≤ (T.card : ℝ) + (S.cut.card : ℝ) := by
     exact_mod_cast Finset.card_union_le T S.cut
   have hTbound : (T'.card : ℝ) ≤ (T.card : ℝ) + B * (U.card : ℝ) ^ c :=
-    hTcard.trans (add_le_add_left hcut _)
+    hTcard.trans (by linarith only [hcut])
   have hTsmallR : (T'.card : ℝ) < d := by
     calc
       (T'.card : ℝ) ≤ (T.card : ℝ) + B * (U.card : ℝ) ^ c := hTbound
-      _ ≤ (T.card : ℝ) + K * (U.card : ℝ) ^ c :=
-        add_le_add_left (mul_le_mul_of_nonneg_right hBK hpow) _
+      _ ≤ (T.card : ℝ) + K * (U.card : ℝ) ^ c := by
+        have hscaled := mul_le_mul_of_nonneg_right hBK hpow
+        linarith only [hscaled]
       _ < d := hbudget
   have hTsmall : T'.card < d := by exact_mod_cast hTsmallR
   have hleftBalanceR : 3 * (S.left.card : ℝ) ≤ 2 * (U.card : ℝ) := by

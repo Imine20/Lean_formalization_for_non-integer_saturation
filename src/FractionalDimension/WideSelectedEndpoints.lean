@@ -101,7 +101,8 @@ theorem endpointExtract_norm :
   apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
   intro v
   change ‖extract (endpointReindex.symm v)‖ ≤ 1 * ‖v‖
-  simpa using (extractLinear_norm_le (endpointReindex.symm v))
+  simpa only [extract, LinearMap.mkContinuous_apply, LinearIsometryEquiv.norm_map, one_mul] using
+    (extractLinear_norm_le (endpointReindex.symm v))
 /-- N transitions and the additional final fiber: exactly N+1 fibers. -/
 def selectedAverage (R : OuterRotation X D) (t : J → Fin s → D)
     (F : X → EuclideanSpace ℝ K →L[ℝ] EuclideanSpace ℝ K) (r N : ℕ) :

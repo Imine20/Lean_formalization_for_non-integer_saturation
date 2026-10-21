@@ -71,6 +71,7 @@ theorem operatorLift_graphs {M : CSSMatrixFamily}
     (operatorLift.{u} P).graphs = presentationGraphs P := by
   simp only [operatorLift, OperatorPresentationFamily.ofPhysical_graphs_eq,
     PhysicalPresentationFamily.ofIndexed_graphs_eq, IndexedPresentationFamily.lifted_graphs_eq]
+  rfl
 
 /-- The physical-scale proposition depends on the presentation only through its
 actual graph. This transports the SAME native application to its operator lift,
@@ -182,8 +183,9 @@ theorem native_ball_diameter_constants :
   intro m
   have hh := hall m (a m) (b m)
   have hexp : (beta-2)+2 = beta := by ring
-  simpa only [ActualLocalizedPhysicalScale.nativePresentation,ConcreteFamily.specifiedPresentation,
-    ConcreteFamily.actualStarPresentation,Recipe.S,hexp] using hh
+  set_option backward.isDefEq.respectTransparency false in
+    simpa only [ActualLocalizedPhysicalScale.nativePresentation,ConcreteFamily.specifiedPresentation,
+      ConcreteFamily.actualStarPresentation,ConcreteFamily.actualFamily_n,Recipe.S,hexp] using hh
 
 /-- Assembly from the actual coding record and actual ordinary-distance
 consequences for the same family. The final theorem below derives both inputs. -/
@@ -213,7 +215,9 @@ theorem fixed_joint_conclusions
     operator_lift_graph := hlift
     operator_lift_attains := ?_
     operator_lift_localized := (localizedApplication_congr_graphs hcompressed).mpr hlocal }
-  simpa only [hlift] using hdim
+  change AssouadDim (SameCode).n (operatorLift.{u} (M:=SameMatrices) SameNative).graphs = (beta : EReal)
+  set_option backward.isDefEq.respectTransparency false in
+    simpa only [hlift] using hdim
 end FixedRecipe
 
 /-- Select ONE original-Gamma physical CSS family with every simultaneous

@@ -20,7 +20,7 @@ abbrev HilbertDomain := hilbertGraph N
 
 theorem hilbertGraph_isClosed : IsClosed (hilbertGraph N : Set (HilbertProduct N)) := by
   exact (closedGraph_isClosed N).preimage
-    (show Continuous (WithLp.ofLp : HilbertProduct N → ScalarL2 N × VectorL2 N) from continuous_id)
+    (show Continuous (WithLp.ofLp : HilbertProduct N → ScalarL2 N × VectorL2 N) from WithLp.prod_continuous_ofLp 2 (ScalarL2 N) (VectorL2 N))
 
 instance hilbertDomain_complete : CompleteSpace (HilbertDomain N) :=
   (hilbertGraph_isClosed N).completeSpace_coe
@@ -116,7 +116,7 @@ theorem coreHilbertLift_denseRange : DenseRange (coreHilbertLift N) := by
     refine ⟨coreHilbertLift N u,⟨u,rfl⟩,?_⟩
     exact congrArg (WithLp.toLp 2) hu
   · exact (show Continuous (WithLp.toLp 2 : ScalarL2 N × VectorL2 N → HilbertProduct N)
-      from continuous_id).tendsto (WithLp.ofLp x) |>.comp hlim
+      from WithLp.prod_continuous_toLp 2 (ScalarL2 N) (VectorL2 N)).tendsto (WithLp.ofLp x) |>.comp hlim
 
 def energyBilinear : LinearMap.BilinForm ℝ (HilbertDomain N) :=
   (innerₗ (VectorL2 N)).compl₁₂ (gradientProjection N).toLinearMap (gradientProjection N).toLinearMap

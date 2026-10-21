@@ -1,5 +1,7 @@
 import FractionalDimension.AxisRealization
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace FractionalDimension.CarrierGeometry
 
 /-- Concrete extrema and the finite walls assigned to one actual axis. -/
@@ -114,10 +116,24 @@ theorem realize_sheet {H : Type*} {b : ℕ} {js : List ℕ}
       exact ⟨j, Or.inr (by rw [hj']; exact hg)⟩
   obtain ⟨p, hp⟩ := coordinateWords_realize encode U V c.sheet target hUL hVL hlicenses
   have he0 : (⟨c.sheet, ⟨U.cells 0, hUL 0⟩, ⟨V.cells 0, hVL 0⟩⟩ : Cell H js.prod) = c := by
-    apply Cell.ext <;> simp [U, V, hx0, hy0]
+    apply Cell.ext
+    · rfl
+    · apply Fin.ext
+      change U.cells 0 = c.x.val
+      exact (X.pad_start P.length (Nat.le_max_left _ _)).trans hx0
+    · apply Fin.ext
+      change V.cells 0 = c.y.val
+      exact (Y.pad_start P.length (Nat.le_max_right _ _)).trans hy0
   have he1 : (⟨target, ⟨U.cells (Fin.last P.length), hUL _⟩,
       ⟨V.cells (Fin.last P.length), hVL _⟩⟩ : Cell H js.prod) = ⟨target, d.x, d.y⟩ := by
-    apply Cell.ext <;> simp [U, V, hx1, hy1]
+    apply Cell.ext
+    · rfl
+    · apply Fin.ext
+      change U.cells (Fin.last P.length) = d.x.val
+      exact (X.pad_finish P.length (Nat.le_max_left _ _)).trans hx1
+    · apply Fin.ext
+      change V.cells (Fin.last P.length) = d.y.val
+      exact (Y.pad_finish P.length (Nat.le_max_right _ _)).trans hy1
   exact ⟨p.copy he0 he1, by simpa using hp⟩
 
 /-- Coarse plans are actual walks to a same-prefix endpoint. Fine digits are

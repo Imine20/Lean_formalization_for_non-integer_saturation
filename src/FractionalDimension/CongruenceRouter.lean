@@ -31,7 +31,6 @@ theorem integral_prefix_eq_iff (ell m k : ℕ) (hk : k ≤ m)
     let j : Fin k := ⟨i.val,hi⟩
     have hcast : Fin.castLE hk j = i := by apply Fin.ext; rfl
     have heq := congrArg (fun A => integralPrefixEncoding ell k A j) hred
-    dsimp only at heq
     rw [← integralPrefixEncoding_prefix ell m k hk g j,
       ← integralPrefixEncoding_prefix ell m k hk h j] at heq
     simpa only [hcast] using heq

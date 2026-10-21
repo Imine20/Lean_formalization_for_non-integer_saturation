@@ -32,8 +32,9 @@ theorem bundle_function_eventually_sheet (N : ℕ) (F : PrincipalSurface N → �
     (A : IntegralGroup) (z : ℍ) :
     (fun w : ℂ => F (bundleMap N A (UpperHalfPlane.ofComplex w))) =ᶠ[𝓝 (z : ℂ)]
       integralSheetLift N F A := by
-  simpa only [scalarLift, deckScalar, deckMap_projection, bundleMap] using
-    (scalarLift_deck_eventually N A F z)
+  filter_upwards [scalarLift_deck_eventually N A F z] with w hw
+  change F (deckMap N A⁻¹ (principalProjection N (UpperHalfPlane.ofComplex w))) = _ at hw
+  simpa only [deckMap_projection, bundleMap] using hw
 
 /-- The original geometric density equals the actual real-coordinate inverse-sheet density. -/
 theorem bundleMap_energyDensity (N : ℕ) (F : PrincipalSurface N → ℝ)

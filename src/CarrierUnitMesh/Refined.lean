@@ -2,6 +2,8 @@ import FractionalDimension.CarrierVertices
 import FractionalDimension.CarrierDigitRouting
 import FractionalDimension.MetricTransport
 
+set_option backward.isDefEq.respectTransparency false
+
 /-! Literal refined carrier vertices and unit edges. Refined gates occur only
 at twice an actual coarse gate. All walks below are constructed in this graph. -/
 namespace FractionalDimension.CarrierUnitMesh
@@ -92,9 +94,11 @@ def refinedUnitGraph (js : List ℕ) (e : H ≃ DigitWord b js.length) :
   Adj v w := ∃ g : H, ∃ X Y X' Y' : Fin (2*js.prod+1),
     refinedMk e g X Y=v ∧ refinedMk e g X' Y'=w ∧ UnitStep X.val Y.val X'.val Y'.val
   symm := by
+    constructor
     rintro v w ⟨g,X,Y,X',Y',hv,hw,hs⟩
     exact ⟨g,X',Y',X,Y,hw,hv,unitStep_symm hs⟩
   loopless := by
+    constructor
     rintro v ⟨g,X,Y,X',Y',hv,hw,hs⟩
     have he := (refinedMk_eq_iff e g g X Y X' Y').mp (hv.trans hw.symm)
     rcases he with ⟨rfl,rfl,_⟩

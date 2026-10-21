@@ -1,0 +1,65 @@
+{
+  "schema": "FROZEN_NATIVE435_STRONG_AUDIT_DRIVER_SOURCE_PACKET_V6",
+  "target_Lean_version": "4.35.0",
+  "Source_only": true,
+  "author_imported_or_executed": false,
+  "actual_native435_acceptance_pass": false,
+  "controller": "strong_audit435.py",
+  "required_Lean_source_packet_is_explicit_CLI_selection": true,
+  "required_actual_producer_source_packet_is_explicit_CLI_selection": true,
+  "required_actual_build_result_is_explicit_CLI_selection": true,
+  "expected_Lean_modules": [
+    "Native435ScopeContract",
+    "RawOLeanReconciliation",
+    "RawOLeanClosure",
+    "OfficialReplayModuleBatches",
+    "ReplayControlsAndAxioms753",
+    "ProjectionReferenceV2",
+    "ImportedRawReachableV2",
+    "Std3Containment",
+    "SingleEnvironmentRaw",
+    "CanonicalCompleteWitness",
+    "SingleEnvironmentContext",
+    "PortableOwnerKernel",
+    "Operator30PartsProbe",
+    "FullImportedBody",
+    "Native435Discover"
+  ],
+  "preserved_unselected_Source001_packet_sha256": "1f230ffeebf459391f9a6e58242ad89eaa698d9e8629c252f4a89a81bf3ca793",
+  "preserved_unselected_Source002_packet_sha256": "19848735ecd9ce082125bee4b17586329764aea7e3f5f7ed35ab13e43ba835e5",
+  "reviewed_base_Source003_packet_sha256": "d7bafed6852a3463f1c19548baa1cb5cf0cad5e954bb4b2f24bafa4fcc575205",
+  "reviewed_base_Source003_peer_sha256": "438f2657bba5ed4511c45b46e288e930a7ca4294851a4d7a7e9c52ca3ffdb98a",
+  "reviewed_base_Source004_packet_sha256": "d52d9ec6c5ff77c7dd5876da08ac704231040000efabbfa9151b3fe7056d11ce",
+  "reviewed_base_Source004_sha256": "caea3427ec6605d85a729d4d019161949e485f125baf32640b4671a0df9150cb",
+  "selected_payload_file_count_unchanged_from004": 6,
+  "Source005_delta": "Only Python producer-admission metadata lifetime and cache-hit parse avoidance; every existing gate and output schema unchanged.",
+  "reviewed_base_Source005_packet_sha256": "903898ed5a3eac2c7ba7786e1a85cfe53b30c765828262f7a618411c62d5d8c0",
+  "reviewed_base_Source005_sha256": "7bd82716a276a2cbd293187074ba7ccd819124bef270072c7b084a64ea1f3739",
+  "Source006_delta": "Optional readonly task-scoped POSIX_FADV_DONTNEED after original full successful SHA/text-JSON read; defaults off; no proof/output/floor/Lean15 changes.",
+  "file_pins": {
+    "strong_audit435.py": {
+      "bytes": 97110,
+      "sha256": "fd7cf542807d5aaa348af1ca0080112db32a8eb899c6f54a6bd5072a545c7586"
+    },
+    "HANDOFF.md": {
+      "bytes": 15264,
+      "sha256": "a9d6c898dd290b34dc86afa688da1a2af61a0afbd89a80418253a46d9e001cf4"
+    },
+    "NATIVE435_STRONG_DRIVER_INTERFACE001.json": {
+      "bytes": 5484,
+      "sha256": "134ae842ff6dce173f5d5115cedc73d723506306f160f4bfc951ba7f0d02e002"
+    },
+    "INERT_STATIC_QA001.json": {
+      "bytes": 2022,
+      "sha256": "d0d62d5750d4666a2abce0b9f2259fb7829abe8eb73d160e0b2e26ddb8d7ce68"
+    },
+    "SOURCE005_TO_SOURCE006_TASK_SCOPED_READONLY_CACHE_ADVICE.diff": {
+      "bytes": 5137,
+      "sha256": "4e7e5cb180d18208e983f84fdc684b450521af81caa32d4603d5f678178fa178"
+    },
+    "ENGLISH_NATIVE435_STRONG_DRIVER_AUTHOR_INCREMENT008.md": {
+      "bytes": 4041,
+      "sha256": "b735d1a99a35da3df1323eab4873e7eefa39820b1b833e3807c0c2bfde330fb9"
+    }
+  }
+}

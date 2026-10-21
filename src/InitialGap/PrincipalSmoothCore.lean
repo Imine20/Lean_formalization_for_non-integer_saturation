@@ -42,7 +42,7 @@ theorem exists_principal_smooth_compact_L2_approx (N : ℕ) [NeZero N] [Fact (3 
     eLpNorm ((f-v)+(v-g)) 2 (principalBundleMeasure N) ≤
         eLpNorm (f-v) 2 (principalBundleMeasure N) +
           eLpNorm (v-g) 2 (principalBundleMeasure N) :=
-      eLpNorm_add_le (hf.sub hvm).1 (hvm.sub hgm).1 (by norm_num)
+      eLpNorm_add_le (by norm_num)
     _ ≤ ENNReal.ofReal (ε/2) + ENNReal.ofReal (ε/2) := add_le_add hfv hvg
     _ = ENNReal.ofReal ε := by
       rw [← ENNReal.ofReal_add (by positivity) (by positivity)]

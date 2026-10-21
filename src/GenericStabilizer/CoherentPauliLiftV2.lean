@@ -95,7 +95,7 @@ theorem op_ne_neg_identity (s : C.stabilizer) : L.op s ≠ -1 := by
   intro h
   obtain ⟨k, hk⟩ := L.phased s
   have he : phase k • P s.val.1 s.val.2 = (-1 : ℂ) • P (0 : Bits n) 0 := by
-    simpa [P] using hk.symm.trans h
+    simpa [P, Module.End.one_eq_id] using hk.symm.trans h
   have hs : s = 0 := Subtype.ext
     (phased_pauli_label_unique s.val (0 : Pauli n) (phase k) (-1) (phase_ne_zero k) he).1
   rw [hs, L.map_zero] at h

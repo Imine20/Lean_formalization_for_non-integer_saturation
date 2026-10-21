@@ -1,0 +1,32 @@
+--- build_public_lake435_v2.py
++++ build_public_lake435_v3.py
+@@ -215,6 +215,7 @@
+     p.add_argument('--actual-job', type=Path)
+     p.add_argument('--name', default='full_native435_library001')
+     p.add_argument('--lean-num-threads', type=int, choices=[1, 2], default=1)
++    p.add_argument('--collect-independent-errors', action='store_true')
+     p.add_argument('--root-confirmed-safe-boundary', action='store_true', required=True)
+     a = p.parse_args()
+     need(sys.platform == 'linux' and sys.flags.optimize == 0, 'Native Linux optimization0 required')
+@@ -289,7 +290,10 @@
+         runner_env = {k: selected[k] for k in ('PATH', 'LEAN_NUM_THREADS')}
+         runner_env['LEAN_ABORT_ON_PANIC'] = '1'
+         command = ['/usr/bin/env'] + [k + '=' + v for k, v in sorted(selected.items()) if k not in runner_env]
+-        command += [str(lake), '--no-cache', '--rehash', '--fail-fast', 'build', 'FractalSaturation']
++        command += [str(lake), '--no-cache', '--rehash']
++        if not a.collect_independent_errors:
++            command.append('--fail-fast')
++        command += ['build', 'FractalSaturation']
+         spec = {'name': a.name, 'phase_kind': 'build', 'cwd': str(repo), 'argv': command, 'env': runner_env}
+         authority = [source, HELPER, a.producer_packet, repo / 'SOURCE_MANIFEST.json', repo / 'dependency-lock.json',
+                      a.dependency_build, a.initial_source_only_migration] + [Path(path) for path, _ in a.prior_attempt]
+@@ -306,7 +310,8 @@
+                   'initial_source_only_migration': bootstrap_ref, 'qualified_prior_attempts': prior,
+                   'qualified_new435_objects': allowed, 'target_absence': ref(output / 'TARGET_ABSENCE_OR_PRIOR_ATTEMPTS.json'),
+                   'input_authority_paths': [str(p) for p in authority], 'spec': spec,
+-                  'frozen_lakefile_moreLeanArgs_trust0_verified': True, 'LEAN_NUM_THREADS_requested': a.lean_num_threads}
++                  'frozen_lakefile_moreLeanArgs_trust0_verified': True, 'LEAN_NUM_THREADS_requested': a.lean_num_threads,
++                  'collect_independent_errors': a.collect_independent_errors}
+         save(output / 'CONFIG.json', config)
+         save(output / 'LAKE_BUILD_SPEC.json', spec)
+         print(json.dumps({'prepared': True, 'spec': str(output / 'LAKE_BUILD_SPEC.json'),

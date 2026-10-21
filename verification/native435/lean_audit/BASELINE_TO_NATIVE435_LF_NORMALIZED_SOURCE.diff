@@ -1,0 +1,398 @@
+--- baseline-LF/CanonicalCompleteWitness.lean
++++ native435/CanonicalCompleteWitness.lean
+@@ -1,3 +1,4 @@
++import Native435ScopeContract
+ import Lean
+ import RawOLeanReconciliation
+ import RawOLeanClosure
+@@ -149,7 +150,8 @@
+   let modules ← IO.ofExcept (manifest.getObjVal? "modules" >>= Json.getArr?)
+   let expectedModules ← IO.ofExcept (manifest.getObjValAs? Nat "module_count")
+   let expectedParts ← IO.ofExcept (manifest.getObjValAs? Nat "part_count")
+-  unless modules.size == expectedModules && expectedModules == 5761 && expectedParts >= expectedModules do
++  Native435ScopeContract.requireImportedManifest manifest
++  unless modules.size == expectedModules && expectedParts >= expectedModules do
+     throw <| IO.userError "GLOBAL witness manifest scope differs"
+   let mut witnesses : NameSet := {}
+   let mut visitedModules : NameSet := {}
+--- baseline-LF/FullImportedBody.lean
++++ native435/FullImportedBody.lean
+@@ -1,3 +1,4 @@
++import Native435ScopeContract
+ import ImportedRawReachableV2
+ open Lean
+ namespace FullImportedBody
+@@ -60,8 +61,13 @@
+     let text ← IO.ofExcept row.getStr?
+     if text.isEmpty || expectedRaw.contains text then throw <| IO.userError "Invalid or duplicate frozen RAW name text"
+     expectedRaw := expectedRaw.insert text
+-  unless modules.size == 772 && imports.size == 5761 && expectedRaw.size == 13345 do
+-    throw <| IO.userError "Frozen full772 primary scope size differs"
++  let frozen435 ← Native435ScopeContract.load
++  let wantedProject ← Native435ScopeContract.moduleNames frozen435 "project_modules"
++  let wantedImports ← Native435ScopeContract.moduleNames frozen435 "imported_modules"
++  unless modules.size == wantedProject.size && modules.all wantedProject.contains &&
++      imports.size == wantedImports.size && imports.all wantedImports.contains &&
++      expectedRaw.size == (← Native435ScopeContract.expected frozen435 "raw_unique") do
++    throw <| IO.userError "Frozen435 full primary scope differs"
+   unless rows.size == modules.size do throw <| IO.userError "Header/scope module count differs"
+   for i in [:rows.size] do
+     let (name, _, _) ← expectedImports rows[i]!
+--- baseline-LF/OfficialReplayModuleBatches.lean
++++ native435/OfficialReplayModuleBatches.lean
+@@ -52,7 +52,8 @@
+     for (name,_) in batch.toList do
+       if (checked.toKernelEnv.find? name).isSome then
+         throw <| IO.userError s!"Batch declaration already present before official replay: {name}"
+-    checked ← Environment.replay batch checked
++    let nextKernel ← checked.toKernelEnv.replay batch
++    checked := Environment.ofKernelEnv nextKernel
+     for (name,ci) in batch.toList do
+       let some finalCI := checked.toKernelEnv.find? name | throw <| IO.userError "Batch declaration missing after replay"
+       unless IndependentRawOLean.sameConstantInfo ci finalCI do
+--- baseline-LF/PortableOwnerKernel.lean
++++ native435/PortableOwnerKernel.lean
+@@ -1,3 +1,4 @@
++import Native435ScopeContract
+ import OfficialReplayModuleBatches
+ import ReplayControlsAndAxioms753
+ import ProjectionReferenceV2
+@@ -71,10 +72,7 @@
+ unsafe def run (phase ownerText expectedText publicRoot runtimeRoot probeFile indexFile priorFile manifestFile outputRoot : String) : IO Unit := do
+   let owner := nameOf ownerText
+   let some expected := expectedText.toNat? | throw <| IO.userError "Expected RAW count is not a natural"
+-  unless (owner == `Mathlib.Analysis.InnerProductSpace.Adjoint && expected == 223) ||
+-      (owner == `Mathlib.FieldTheory.Finite.Basic && expected == 138) ||
+-      (owner == `Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction && expected == 103) do
+-    throw <| IO.userError "Not one of the three fixed canonical owner scopes"
++  Native435ScopeContract.requireOwner owner expected
+   let original ← importModules #[{module := owner}] {} 0 (loadExts := false)
+   unless original.header.trustLevel == 0 do throw <| IO.userError "Owner trust differs from zero"
+   qualify original owner publicRoot runtimeRoot probeFile indexFile
+--- baseline-LF/RawOLeanClosure.lean
++++ native435/RawOLeanClosure.lean
+@@ -42,7 +42,7 @@
+   for (name, ci) in raw.toList do
+     unless name == ci.name do
+       throw <| IO.userError s!"Raw closure root key/name disagreement: {name}"
+-    let some loaded := env.find? name |
++    let some loaded := env.toKernelEnv.find? name |
+       throw <| IO.userError s!"Raw closure root absent from environment: {name}"
+     unless IndependentRawOLean.sameConstantInfo ci loaded do
+       throw <| IO.userError s!"Raw closure root differs from loaded full ConstantInfo: {name}"
+@@ -57,7 +57,7 @@
+     todo := todo.pop
+     if seen.contains name then continue
+     seen := seen.insert name
+-    let some ci := raw[name]? <|> env.find? name |
++    let some ci := env.toKernelEnv.find? name |
+       throw <| IO.userError s!"Missing full-stored closure constant: {name}"
+     if ci.isUnsafe || ci.isPartial then
+       throw <| IO.userError s!"Unsafe/partial full-stored closure constant: {name}"
+--- baseline-LF/RawOLeanReconciliation.lean
++++ native435/RawOLeanReconciliation.lean
+@@ -1,6 +1,6 @@
+ import Lean
+-/-! Strict complete raw legacy .olean reconciliation. No compacted region is freed.
+-Module-system or multipart objects are rejected rather than silently omitted. -/
++/-! Strict complete native435 raw reconciliation. Every complete official prefix
++is retained; lower headers/copies are checked and no compacted region is freed. -/
+ open Lean
+ namespace IndependentRawOLean
+ 
+@@ -60,6 +60,55 @@
+   objectPath : System.FilePath
+   data : ModuleData
+   region : CompactedRegion
++  parts : Array (ModuleData × CompactedRegion) := #[]
++  paths : Array System.FilePath := #[]
++
++/-- Validate every lower/complete occurrence without letting a raw map escape. -/
++def validateCompleteParts (paths : Array System.FilePath)
++    (parts : Array (ModuleData × CompactedRegion)) : IO (ModuleData × CompactedRegion) := do
++  let some (base, _) := parts[0]? | throw <| IO.userError "435 missing base part"
++  unless parts.size == paths.size && (if base.isModule then parts.size == 3 else parts.size == 1) do
++    throw <| IO.userError "435 incomplete/incorrect serialized prefix"
++  let some (complete, region) := parts.back? | throw <| IO.userError "435 missing complete table"
++  unless complete.constNames.size == complete.constants.size do
++    throw <| IO.userError "435 complete name/table length differs"
++  let mut full : Std.HashMap Name ConstantInfo := {}
++  for (name, ci) in complete.constNames.zip complete.constants do
++    unless name == ci.name && !full.contains name do
++      throw <| IO.userError "435 complete key/name/uniqueness differs"
++    full := full.insert name ci
++  for partIndex in [:parts.size-1] do
++    let some (data, _) := parts[partIndex]? | throw <| IO.userError "435 lower part absent"
++    unless data.constNames.size == data.constants.size do
++      throw <| IO.userError "435 lower name/table length differs"
++    let mut seen : NameSet := {}
++    for (name, ci) in data.constNames.zip data.constants do
++      unless name == ci.name && !seen.contains name do
++        throw <| IO.userError "435 repeated/mismatching lower key"
++      seen := seen.insert name
++      let some actual := full[name]? | throw <| IO.userError "435 lower CI lacks complete record"
++      if ci.isAxiom && !actual.isAxiom then
++        unless base.isModule && sameBase ci.toConstantVal actual.toConstantVal &&
++            ci.isUnsafe == actual.isUnsafe do
++          throw <| IO.userError "435 exported header differs from complete proof"
++      else
++        unless sameConstantInfo ci actual do
++          throw <| IO.userError "435 lower occurrence differs from complete literal CI"
++  return (complete, region)
++
++/-- Complete official prefix; no raw region is freed before process exit. -/
++def readFrozenModule (moduleName : Name) (file : System.FilePath) : IO FrozenModule := do
++  let server := OLeanLevel.server.adjustFileName file
++  let privatePart := OLeanLevel.private.adjustFileName file
++  let hasServer ← server.pathExists
++  let hasPrivate ← privatePart.pathExists
++  if hasPrivate && !hasServer then throw <| IO.userError "435 private part lacks server prefix"
++  let mut paths := #[file]
++  if hasServer then paths := paths.push (← IO.FS.realPath server)
++  if hasPrivate then paths := paths.push (← IO.FS.realPath privatePart)
++  let parts ← readModuleDataParts paths
++  let (complete, region) ← validateCompleteParts paths parts
++  return { moduleName, objectPath := file, data := complete, region, parts, paths }
+ 
+ structure Result where
+   modules : Array FrozenModule
+@@ -75,6 +124,7 @@
+   p.toString.replace "\\" "/" |>.toLower
+ 
+ def ownerName? (env : Environment) (name : Name) : Option Name := do
++  let env := env.setExporting false
+   let idx ← env.getModuleIdxFor? name
+   return (← env.header.modules[idx]?).module
+ 
+@@ -108,12 +158,8 @@
+     let file ← IO.FS.realPath (← findOLean mod)
+     unless (normalizedPath file).startsWith pathPrefix do
+       throw <| IO.userError s!"Raw object outside independent root: {mod}: {file}"
+-    for tier in [OLeanLevel.server, OLeanLevel.private] do
+-      if ← (tier.adjustFileName file).pathExists then
+-        throw <| IO.userError s!"Unsupported multipart object; no raw omission allowed: {file}"
+-    let (data, region) ← readModuleData file
+-    if data.isModule then
+-      throw <| IO.userError s!"Unsupported module-system serialization: {mod}"
++    let frozenModule ← readFrozenModule mod file
++    let data := frozenModule.data
+     unless data.constNames.size == data.constants.size do
+       throw <| IO.userError s!"Raw name/constant length mismatch: {mod}"
+     let mut localNames : NameSet := {}
+@@ -130,7 +176,7 @@
+       | .axiomInfo _ => throw <| IO.userError s!"Raw axiom rejected: {mod}: {ci.name}"
+       | .quotInfo _ => throw <| IO.userError s!"Unexpected raw quotient: {mod}: {ci.name}"
+       | _ => pure ()
+-      let some loaded := env.find? ci.name |
++      let some loaded := env.toKernelEnv.find? ci.name |
+         throw <| IO.userError s!"Raw declaration absent from loaded environment: {mod}: {ci.name}"
+       unless sameConstantInfo ci loaded do
+         throw <| IO.userError s!"Raw/loaded full structural mismatch: {mod}: {ci.name}: {kind ci}"
+@@ -145,9 +191,9 @@
+       occurrences := occurrences + 1
+     extraNames := extraNames + data.extraConstNames.size
+     IO.println s!"RAW_MODULE {mod} CONSTANTS {data.constants.size} EXTRA_METADATA_NAMES {data.extraConstNames.size}"
+-    frozen := frozen.push { moduleName := mod, objectPath := file, data, region }
++    frozen := frozen.push frozenModule
+   let mut owned : Std.HashMap Name ConstantInfo := {}
+-  for (name, ci) in env.constants.toList do
++  for (name, ci) in env.toKernelEnv.constants.toList do
+     if (ownerName? env name).any (isOwned projectModules) then
+       let some serialized := raw[name]? |
+         throw <| IO.userError s!"Loaded project owner absent from raw union: {name}"
+@@ -165,12 +211,8 @@
+       -- Ownership is first-wins, while theorem records may be last-wins.
+       -- Compare the ACTUAL serialized first-owner proof, not only the loaded CI.
+       let externalFile ← IO.FS.realPath (← findOLean owner)
+-      for tier in [OLeanLevel.server, OLeanLevel.private] do
+-        if ← (tier.adjustFileName externalFile).pathExists then
+-          throw <| IO.userError s!"Unsupported masked-owner multipart object: {owner}"
+-      let (externalData, externalRegion) ← readModuleData externalFile
+-      if externalData.isModule then
+-        throw <| IO.userError s!"Unsupported masked-owner module-system object: {owner}"
++      let externalFrozen ← readFrozenModule owner externalFile
++      let externalData := externalFrozen.data
+       unless externalData.constNames.size == externalData.constants.size do
+         throw <| IO.userError s!"Masked owner name/constant length mismatch: {owner}"
+       let mut externalProof : Option ConstantInfo := none
+@@ -186,18 +228,13 @@
+         throw <| IO.userError s!"Masked name absent from actual owner serialized constants: {owner}: {name}"
+       unless sameConstantInfo raw[name]! externalCI do
+         throw <| IO.userError s!"Project raw/external owner serialized full structural mismatch: {name}: {owner}"
+-      external := external.push {
+-        moduleName := owner
+-        objectPath := externalFile
+-        data := externalData
+-        region := externalRegion
+-      }
++      external := external.push externalFrozen
+       masked := masked.push name
+       IO.println s!"RAW_EXTERNALLY_OWNED_EXACT {name} RAW_MODULE {origins[name]!} LOADED_OWNER {owner}"
+       IO.println s!"RAW_EXTERNAL_OWNER_SERIALIZED_EXACT {name} {externalFile}"
+   for m in frozen do
+     for name in m.data.extraConstNames do
+-      if let some ci := env.find? name then
++      if let some ci := env.toKernelEnv.find? name then
+         unless raw.contains name do
+           throw <| IO.userError s!"Extra metadata has kernel CI outside raw union: {m.moduleName}: {name}"
+         if ci.isUnsafe || ci.isPartial then
+@@ -244,8 +281,8 @@
+   for m in result.modules do
+     unless m.data.constants.size ≤ result.rawOccurrences do
+       throw <| IO.userError "Raw module lifetime/data consistency failed"
+-    bytes := bytes + m.region.size.toNat
++    bytes := bytes + m.parts.foldl (fun n p => n + p.2.size.toNat) 0
+   for m in result.externalModules do
+-    bytes := bytes + m.region.size.toNat
++    bytes := bytes + m.parts.foldl (fun n p => n + p.2.size.toNat) 0
+   IO.println s!"RAW_REGIONS_RETAINED {result.modules.size + result.externalModules.size} BYTES {bytes}"
+ end IndependentRawOLean
+--- baseline-LF/ReplayControlsAndAxioms753.lean
++++ native435/ReplayControlsAndAxioms753.lean
+@@ -28,14 +28,14 @@
+   if (base.find? trueName).isSome || (base.find? falseName).isSome then
+     throw <| IO.userError "Nonfresh control names"
+   let valid : TheoremVal := { name := trueName, levelParams := [], type := mkConst ``True, value := mkConst ``True.intro, all := [trueName] }
+-  let control ← Environment.replay (({} : Std.HashMap Name ConstantInfo).insert trueName (.thmInfo valid)) base
++  let control ← base.toKernelEnv.replay (({} : Std.HashMap Name ConstantInfo).insert trueName (.thmInfo valid))
+   unless (control.find? trueName).any (IndependentRawOLean.sameConstantInfo (.thmInfo valid)) do
+     throw <| IO.userError "Positive control full CI mismatch"
+   IO.println "POSITIVE_TRUE_KERNEL_CONTROL_PASS"
+   let invalid : TheoremVal := {valid with name:=falseName,type:=mkConst ``False,all:=[falseName]}
+   let mut rejected := false
+   try
+-    let _ ← Environment.replay (({} : Std.HashMap Name ConstantInfo).insert falseName (.thmInfo invalid)) base
++    let _ ← base.toKernelEnv.replay (({} : Std.HashMap Name ConstantInfo).insert falseName (.thmInfo invalid))
+   catch _ => rejected := true
+   unless rejected do throw <| IO.userError "Invalid False was accepted"
+   IO.println "NEGATIVE_FALSE_KERNEL_REJECTION_PASS"
+--- baseline-LF/SingleEnvironmentContext.lean
++++ native435/SingleEnvironmentContext.lean
+@@ -69,23 +69,24 @@
+     unless fm.data.isModule == isModule && fm.data.imports == imports do
+       throw <| IO.userError s!"Serialized/source header or flags differ: {fm.moduleName}"
+ 
+-/-- The current frozen RAW uses the SAME ordinary and complete single legacy
+-part selected by the global W manifest. No name/hash-only occurrence bridge. -/
++/-- The current frozen RAW uses the SAME ordinary and COMPLETE official prefix
++selected by the global W manifest. No name/hash-only occurrence bridge. -/
+ def currentRawCanonicalRoutes (raw : IndependentRawOLean.Result) (manifest : Json)
+     (scope : Array Name) : IO Nat := do
+   let entries ← rows manifest "modules"
+   let mut matched := 0
+   for fm in raw.modules do
+-    unless scope.contains fm.moduleName && !fm.data.isModule do
+-      throw <| IO.userError "Current RAW scope/legacy module format mismatch"
++    unless scope.contains fm.moduleName do
++      throw <| IO.userError "Current435 RAW module is outside exact selected scope"
+     let candidates := entries.filter (fun row =>
+       (row.getObjValAs? String "module").toOption == some fm.moduleName.toString)
+     unless candidates.size == 1 do throw <| IO.userError "Ambiguous current RAW global W row"
+     let some row := candidates[0]? | throw <| IO.userError "Current RAW global W row absent"
+     let ordinary ← text row "ordinary"
+     let expectedParts ← strings row "parts"
+-    unless expectedParts == #[ordinary] do
+-      throw <| IO.userError "Current RAW does not match one complete ordinary legacy tier"
++    unless expectedParts == fm.paths.map (fun part => part.toString) &&
++        fm.parts.size == fm.paths.size do
++      throw <| IO.userError "Current435 retained RAW prefix differs from frozen W parts"
+     let actual ← findOLean fm.moduleName
+     let physical ← IO.FS.realPath actual
+     unless actual.toString == ordinary && physical == (← IO.FS.realPath ordinary) &&
+@@ -94,9 +95,11 @@
+     let parts ← IndependentImportedRawReachableV2.objectParts fm.moduleName
+     unless parts.map (fun part => part.toString) == expectedParts do
+       throw <| IO.userError "Current RAW/global W complete parts/order differs"
+-    for part in parts do
+-      unless (← IO.FS.realPath part) == physical do
+-        throw <| IO.userError "Current RAW/global W complete part physical identity differs"
++    unless parts == fm.paths do
++      throw <| IO.userError "Current435 RAW/global W retained part physical identity differs"
++    for h : i in [:parts.size] do
++      unless parts[i] == (← IO.FS.realPath expectedParts[i]!) do
++        throw <| IO.userError "Current435 RAW/global W part resolved route differs"
+     matched := matched + 1
+   unless matched == scope.size do throw <| IO.userError "Current RAW global W module count differs"
+   return matched
+@@ -146,7 +149,8 @@
+         retentionChecks := retentionChecks + 1
+     for (name, _) in batch.toList do
+       if (checked.toKernelEnv.find? name).isSome then throw <| IO.userError "Unreplayed local CI already in base"
+-    checked ← Environment.replay batch checked
++    let nextKernel ← checked.toKernelEnv.replay batch
++    checked := Environment.ofKernelEnv nextKernel
+     for (name, ci) in batch.toList do
+       let some finalCI := checked.toKernelEnv.find? name | throw <| IO.userError "Official replay omitted a local CI"
+       unless IndependentRawOLean.sameConstantInfo ci finalCI do throw <| IO.userError "Official replay changed literal CI"
+@@ -220,11 +224,8 @@
+   let owners ← readOwners witness
+   let file ← IO.FS.realPath (← findOLean mod)
+   let paths ← IndependentImportedRawReachableV2.objectParts mod
+-  unless paths == #[file] do throw <| IO.userError "Earlier PROJECT object has unqualified multipart layout"
+   withProjectParts paths (fun parts => do
+-    let some (data, region) := parts[0]? | throw <| IO.userError "Earlier PROJECT serialized table missing"
+-    unless !data.isModule && data.constNames.size == data.constants.size do
+-      throw <| IO.userError "Earlier PROJECT serialized table unsupported"
++    let (data, region) ← IndependentRawOLean.validateCompleteParts paths parts
+     checkOneHeader mod data region file headers projectUniverse
+     let mut names : NameSet := {}
+     let mut result : CIMap := {}
+--- baseline-LF/SingleEnvironmentRaw.lean
++++ native435/SingleEnvironmentRaw.lean
+@@ -100,11 +100,8 @@
+     let file ← IO.FS.realPath (← findOLean mod)
+     unless (IndependentRawOLean.normalizedPath file).startsWith pathPrefix do
+       throw <| IO.userError "Independent RAW route outside exact selected root"
+-    for tier in [OLeanLevel.server, OLeanLevel.private] do
+-      if ← (tier.adjustFileName file).pathExists then
+-        throw <| IO.userError "Unexpected multipart PROJECT RAW"
+-    let (data, region) ← readModuleData file
+-    if data.isModule then throw <| IO.userError "Unexpected module-format PROJECT RAW"
++    let frozenModule ← IndependentRawOLean.readFrozenModule mod file
++    let data := frozenModule.data
+     unless data.constNames.size == data.constants.size do
+       throw <| IO.userError "Independent RAW names/table lengths differ"
+     let mut localNames : NameSet := {}
+@@ -128,7 +125,7 @@
+         if modules.contains owner then owned := owned.insert ci.name ci
+       occurrences := occurrences + 1
+     extraNames := extraNames + data.extraConstNames.size
+-    frozen := frozen.push { moduleName := mod, objectPath := file, data := data, region := region }
++    frozen := frozen.push frozenModule
+   unless namesEqual (rootNames raw) expectedRaw && namesEqual (rootNames owned) expectedOwned &&
+       owners.size == raw.size do
+     throw <| IO.userError "Independent RAW typed roots/actual-owned partition differs from genuine reference"
+@@ -139,11 +136,8 @@
+     let some owner := owners[name]? | throw <| IO.userError "Masked owner absent"
+     if modules.contains owner then throw <| IO.userError "Masked/owned partition contradiction"
+     let file ← IO.FS.realPath (← findOLean owner)
+-    for tier in [OLeanLevel.server, OLeanLevel.private] do
+-      if ← (tier.adjustFileName file).pathExists then throw <| IO.userError "Masked owner has unsupported extra tier"
+-    let (data, region) ← readModuleData file
+-    unless !data.isModule && data.constNames.size == data.constants.size do
+-      throw <| IO.userError "Masked owner unsupported serialized table"
++    let externalFrozen ← IndependentRawOLean.readFrozenModule owner file
++    let data := externalFrozen.data
+     let mut found : Option ConstantInfo := none
+     for i in [:data.constants.size] do
+       let ci := data.constants[i]!
+@@ -154,7 +148,7 @@
+     let some actual := found | throw <| IO.userError "Masked name absent from actual owner serialization"
+     unless IndependentRawOLean.sameConstantInfo expected actual do
+       throw <| IO.userError "Masked RAW/actual-owner complete literal CI differs"
+-    external := external.push { moduleName := owner, objectPath := file, data := data, region := region }
++    external := external.push externalFrozen
+     masked := masked.push name
+   let result : IndependentRawOLean.Result := {
+     modules := frozen
+--- baseline-LF/Std3Containment.lean
++++ native435/Std3Containment.lean
+@@ -4,7 +4,7 @@
+ open Lean
+ namespace Std3Containment
+ 
+-/-- Exact declaration edges used by Lean 4.24.0 CollectAxioms.collect. Sets
++/-- Exact uncached declaration edges in Lean 4.35.0 CollectAxioms.collect. Sets
+ discard traversal multiplicity only; the accepted predicate is subset-of-Std3,
+ not the order or exact per-root array returned by that collector. -/
+ def officialEdges (ci : ConstantInfo) : NameSet := Id.run do

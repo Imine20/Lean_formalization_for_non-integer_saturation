@@ -113,9 +113,11 @@ theorem tangent_mul (q : R) (hq : q*q = 0) (a b c x y z : R) :
       tangent q hq (a+x) (b+y) (c+z) := by
   apply SpecialLinearGroup.ext
   intro i j
+  change (((1 : M₂ R) + q • traceless a b c) *
+      ((1 : M₂ R) + q • traceless x y z)) i j =
+    ((1 : M₂ R) + q • traceless (a+x) (b+y) (c+z)) i j
   fin_cases i <;> fin_cases j <;>
-    simp [tangent, traceless, SpecialLinearGroup.coe_mul, Matrix.mul_apply,
-      Fin.sum_univ_two] <;>
+    simp [traceless, Matrix.mul_apply, Fin.sum_univ_two] <;>
     first | (linear_combination (a*x+b*z)*hq) |
       (linear_combination (a*y-b*x)*hq) |
       (linear_combination (c*x-a*z)*hq) |

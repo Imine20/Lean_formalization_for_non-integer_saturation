@@ -17,13 +17,13 @@ theorem erase_eval {I G : Type*} [Group G] (a : I → G) (pad : ℕ)
   | nil => rfl
   | cons j w ih =>
     simp only [erase, ParameterPadding.labels] at ih
-    cases j <;> simp [erase, ParameterPadding.labels, wordEval_cons, ih]
+    cases j <;> simp [erase, List.filterMap_cons, ParameterPadding.labels, wordEval_cons, ih]
 
 theorem erase_length {I : Type*} {pad : ℕ} (w : List (I ⊕ Fin pad)) :
     (erase w).length = w.countP Sum.isLeft := by
   induction w with
   | nil => rfl
-  | cons j w ih => cases j <;> simp [erase, List.countP_cons, ← ih]
+  | cons j w ih => cases j <;> simp [erase, List.filterMap_cons, List.countP_cons, ← ih]
 
 variable {I : Type*} [Fintype I] [Nonempty I]
   {h pad s q v : ℕ} [NeZero s]

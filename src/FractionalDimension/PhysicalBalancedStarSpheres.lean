@@ -59,7 +59,9 @@ theorem balanced_actual_star_sphere_bounds
       (SubdivisionStarGraph.qubitLabelPlacement
         (balancedSubdivision lo hi theta m hlo (hlo.trans horder) hlodd hhodd)
         ell a b invI invJ u v r z hA hB q) rad hrad
-    simpa only [sphere, Fintype.card_subtype] using hh
+    set_option backward.isDefEq.respectTransparency false in
+      simpa only [sphere, balancedSubdivision, SubdivisionData.length,
+        ← Fintype.card_subtype, ← Nat.card_eq_fintype_card] using hh
   have hupper := hcell.1
   constructor
   · exact (exact_star_sphere_power_bounds _ ell a b invI invJ u v r z hA hB

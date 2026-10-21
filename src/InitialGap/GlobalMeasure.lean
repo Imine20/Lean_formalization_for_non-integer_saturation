@@ -37,10 +37,12 @@ lemma mobius_hasDeriv (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : ℍ) :
   have hh := (((hasDerivAt_id (z:ℂ)).const_mul (g 0 0:ℂ)).add_const (g 0 1:ℂ)).div
     (((hasDerivAt_id (z:ℂ)).const_mul (g 1 0:ℂ)).add_const (g 1 1:ℂ)) hden
   convert hh using 1
-  dsimp
+  dsimp [id_eq]
   congr 1
+  simp only [id_eq]
   have hdet : (g 0 0:ℂ)*(g 1 1:ℂ)-(g 0 1:ℂ)*(g 1 0:ℂ)=1 := by
     exact_mod_cast InitialGap.integral_det g
+  field_simp [hden]
   linear_combination -hdet
 
 lemma mobius_hasFDeriv (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : ℍ) :

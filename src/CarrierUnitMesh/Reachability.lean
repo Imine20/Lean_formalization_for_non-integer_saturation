@@ -1,5 +1,7 @@
 import CarrierUnitMesh.Incidence
 
+set_option backward.isDefEq.respectTransparency false
+
 /-! Every fine vertex has an actual walk of length at most two to the center
 of each incident coarse cell. Connectedness is derived from actual walks. -/
 namespace FractionalDimension.CarrierUnitMesh

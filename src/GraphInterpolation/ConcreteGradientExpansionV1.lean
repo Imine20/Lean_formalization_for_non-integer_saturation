@@ -124,7 +124,9 @@ theorem exists_actual_gradient_expansions (Y : ℝ) (hY : 4 ≤ Y) :
     have h := gradient_of_open_expansion Y hY S U hU z (hKU hz)
       (cutoffGraphLift n (rhoY (2 * Y)) (ratioY Y) f) (fun g => f (originalReduction n g))
       (hexp n f)
-    simpa only [actualGradientY, scalarLift, actualCandidate, cutoffGraphCandidate_projection] using h
+    change gradientCoordinates (fderiv ℝ (fun w : ℂ =>
+      cutoffGraphLift n (rhoY (2 * Y)) (ratioY Y) f (UpperHalfPlane.ofComplex w)) (z : ℂ)) = _
+    exact h
   have hpg (z : ℍ) (hz : z ∈ actualCoreSet Y) :
       ratioGradientY Y z = ∑ g ∈ S, coefficientGradientY Y g z := by
     have h := gradient_of_open_expansion Y hY S U hU z (hKU hz) (ratioY Y) (fun _ => 1) (by

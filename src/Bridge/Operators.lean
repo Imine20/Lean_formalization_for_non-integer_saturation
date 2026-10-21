@@ -22,15 +22,24 @@ def sign (t : ZMod 2) : ℂ := if t = 0 then 1 else -1
 @[simp] theorem sign_zero : sign 0 = 1 := by simp [sign]
 @[simp] theorem sign_one : sign 1 = -1 := by simp [sign]
 theorem sign_add (s t : ZMod 2) : sign (s+t) = sign s * sign t := by
-  fin_cases s <;> fin_cases t <;> norm_num [sign, show (1 : ZMod 2) + 1 = 0 from rfl]
+  have hs : s = 0 ∨ s = 1 := by
+    fin_cases s
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+  have ht : t = 0 ∨ t = 1 := by
+    fin_cases t
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+  rcases hs with rfl | rfl <;> rcases ht with rfl | rfl <;>
+    simp [show (1 : ZMod 2) + 1 = 0 from rfl]
 @[simp] theorem sign_sq (t : ZMod 2) : sign t * sign t = 1 := by
-  fin_cases t <;> norm_num [sign]
+  by_cases h : t = 0 <;> simp [sign, h]
 @[simp] theorem sign_ne_zero (t : ZMod 2) : sign t ≠ 0 := by
-  fin_cases t <;> norm_num [sign]
+  by_cases h : t = 0 <;> simp [sign, h]
 @[simp] theorem sign_eq_one (t : ZMod 2) : sign t = 1 ↔ t = 0 := by
   fin_cases t <;> norm_num [sign]
 @[simp] theorem conj_sign (t : ZMod 2) : star (sign t) = sign t := by
-  fin_cases t <;> simp [sign]
+  by_cases h : t = 0 <;> simp [sign, h]
 @[simp] theorem bits_add_self {n} (a : Bits n) : a+a=0 := by
   ext i
   exact CharTwo.add_self_eq_zero _

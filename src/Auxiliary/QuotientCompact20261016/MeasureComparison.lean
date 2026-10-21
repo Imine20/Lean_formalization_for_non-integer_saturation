@@ -111,9 +111,9 @@ theorem patch_energy_le (N : ℕ) [NeZero N] (hN : 3 ≤ N)
       change e.target.indicator (fun z => χ z * u (e.symm z)) w = u (e.symm w)
       rw [Set.indicator_of_mem hw,hc,one_mul]
     rw [show F (e.symm w) = ENNReal.ofReal (‖u (e.symm w)‖^2) from Set.indicator_of_mem hp _, ht]
-    exact mul_le_mul_right' hd _
+    exact mul_le_mul_left hd _
   · rw [show F (e.symm w) = 0 from Set.indicator_of_notMem hp _, mul_zero]
-    exact zero_le _
+    exact zero_le
 
 end Auxiliary.QuotientCompact20261016
 

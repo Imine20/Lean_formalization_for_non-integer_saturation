@@ -142,7 +142,7 @@ theorem compact_diagonal_le_weighted_box {D : ℝ} (hD : 0 ≤ D) (z : ℍ)
     have hle : seedOverlap R z z ≤ ∫⁻ x, cutoffSeed R z x ∂halfPlaneArea := by
       apply lintegral_mono
       intro x
-      simpa using mul_le_mul_left' (cutoffSeed_le_one R z x) (cutoffSeed R z x)
+      simpa using mul_le_mul_left (cutoffSeed_le_one R z x) (cutoffSeed R z x)
     have hh := ENNReal.toReal_mono ENNReal.ofReal_ne_top (hle.trans (cutoff_seed_area_linear hR z))
     rw [ENNReal.toReal_ofReal (show 0 ≤ 64*(R+1) by positivity)] at hh
     simpa only [f, one_smul] using hh

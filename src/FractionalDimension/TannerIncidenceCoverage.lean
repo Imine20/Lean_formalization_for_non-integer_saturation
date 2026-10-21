@@ -36,8 +36,9 @@ theorem every_orientation_square_occurs
   refine ⟨sq,(congrArg Prod.fst hmatch.1).trans hxb,
     (congrArg Prod.fst hmatch.2.1).trans hzb,?_⟩
   have hq := hmatch.2.2
-  fin_cases s
-  · exact Or.inl (by simpa only [qCorner,ite_true] using hq)
-  · exact Or.inr (by simpa [qCorner] using hq)
+  unfold qCorner at hq
+  split_ifs at hq
+  · exact Or.inl hq
+  · exact Or.inr hq
 
 end FractionalDimension.TannerSubdivision

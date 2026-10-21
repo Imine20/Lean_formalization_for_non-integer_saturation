@@ -1,4 +1,5 @@
 import Bridge
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 set_option linter.unusedSectionVars false
 
 namespace ErasureOperators20261016

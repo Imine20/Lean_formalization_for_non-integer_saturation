@@ -60,7 +60,9 @@ lemma good_row_constant {m : ℕ} (h : CheckGrid m → F2) (j : Fin (m+1))
   intro t
   by_contra hn
   apply hj
-  exact Finset.mem_image.mpr ⟨(t,j), by simpa [support, horizontal] using hn, rfl⟩
+  refine Finset.mem_image.mpr ⟨(t,j), ?_, rfl⟩
+  apply Finset.mem_filter.mpr
+  exact ⟨Finset.mem_univ _, hn⟩
 
 lemma good_col_constant {m : ℕ} (h : CheckGrid m → F2) (i : Fin (m+1))
     (hi : i ∉ badCols h) (j k : Fin (m+1)) : h (i,j) = h (i,k) := by
@@ -68,7 +70,9 @@ lemma good_col_constant {m : ℕ} (h : CheckGrid m → F2) (i : Fin (m+1))
   intro t
   by_contra hn
   apply hi
-  exact Finset.mem_image.mpr ⟨(i,t), by simpa [support, vertical] using hn, rfl⟩
+  refine Finset.mem_image.mpr ⟨(i,t), ?_, rfl⟩
+  apply Finset.mem_filter.mpr
+  exact ⟨Finset.mem_univ _, hn⟩
 
 lemma exists_good {m : ℕ} (s : Finset (Fin (m+1))) (hs : s.card < m+1) :
     ∃ i, i ∉ s := by

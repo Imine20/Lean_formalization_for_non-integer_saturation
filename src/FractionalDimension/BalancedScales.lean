@@ -15,7 +15,7 @@ noncomputable def scale (lo hi : ℕ) (theta : ℝ) (m : ℕ) : ℕ :=
 theorem count_le {theta : ℝ} (ht : theta ≤ 1) (m : ℕ) : count theta m ≤ m := by
   have hh : (m : ℝ) * theta ≤ (m : ℝ) := by nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ (m : ℝ))]
   have h := Nat.floor_mono hh
-  simpa only [Nat.floor_natCast] using h
+  simpa only [count, Nat.floor_natCast] using h
 
 theorem count_succ_cases {theta : ℝ} (hzero : 0 ≤ theta) (hone : theta ≤ 1) (m : ℕ) :
     count theta (m + 1) = count theta m ∨ count theta (m + 1) = count theta m + 1 := by

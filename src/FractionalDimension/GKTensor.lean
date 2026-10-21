@@ -50,10 +50,15 @@ def dotBilin {K : Type*} [Fintype K] : LinearMap.BilinForm F2 (K → F2) :=
 theorem dotBilin_nondegenerate {K : Type*} [Fintype K] :
     (dotBilin (K := K)).Nondegenerate := by
   classical
-  intro x hx
-  funext k
-  have h := hx (Pi.single k 1)
-  simpa [dotBilin, Pi.single_apply, mul_ite] using h
+  constructor
+  · intro x hx
+    funext k
+    have h := hx (Pi.single k 1)
+    simpa [dotBilin, Pi.single_apply, mul_ite] using h
+  · intro x hx
+    funext k
+    have h := hx (Pi.single k 1)
+    simpa [dotBilin, Pi.single_apply, ite_mul] using h
 
 theorem dotBilin_isRefl {K : Type*} [Fintype K] :
     (dotBilin (K := K)).IsRefl := by
@@ -78,14 +83,25 @@ noncomputable def gridDual (C : Submodule F2 (I → J → F2)) : Submodule F2 (I
 
 theorem gridBilin_nondegenerate : (gridBilin (I := I) (J := J)).Nondegenerate := by
   classical
-  intro x hx
-  funext i j
-  have h := hx (fun k l => if k = i then (if l = j then 1 else 0) else 0)
-  simpa [gridBilin, localDot, mul_ite] using h
+  constructor
+  · intro x hx
+    funext i j
+    change x i j = 0
+    have h := hx (fun k l => if k = i then (if l = j then 1 else 0) else 0)
+    change localDot x (fun k l => if k = i then (if l = j then 1 else 0) else 0) = 0 at h
+    simpa [localDot, mul_ite] using h
+  · intro x hx
+    funext i j
+    change x i j = 0
+    have h := hx (fun k l => if k = i then (if l = j then 1 else 0) else 0)
+    change localDot (fun k l => if k = i then (if l = j then 1 else 0) else 0) x = 0 at h
+    simpa [localDot, ite_mul] using h
 
 theorem gridBilin_isRefl : (gridBilin (I := I) (J := J)).IsRefl := by
   intro x y h
-  simpa [gridBilin, localDot, mul_comm] using h
+  change localDot x y = 0 at h
+  change localDot y x = 0
+  simpa [localDot, mul_comm] using h
 
 theorem gridDual_involutive (C : Submodule F2 (I → J → F2)) :
     gridDual (gridDual C) = C :=
@@ -174,9 +190,12 @@ theorem mem_gridDual_tensor_iff (CA : Submodule F2 (I → F2))
       exact h u hu v hv
     | zero => change localDot 0 z = 0; simp [localDot]
     | add x y _ _ hx hy =>
+      change localDot x z = 0 at hx
+      change localDot y z = 0 at hy
       change localDot (x+y) z = 0
       simpa [localDot, add_mul, Finset.sum_add_distrib] using congrArg₂ (· + ·) hx hy
     | smul a x _ hx =>
+      change localDot x z = 0 at hx
       change localDot (a • x) z = 0
       simpa [localDot, mul_assoc, ← Finset.mul_sum] using congrArg (a * ·) hx
 end

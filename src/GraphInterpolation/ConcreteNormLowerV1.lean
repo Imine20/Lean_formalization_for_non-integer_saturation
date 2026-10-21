@@ -80,7 +80,7 @@ theorem principalBundle_lower_patch (N : ℕ) [NeZero N]
         ∑ c, ENNReal.ofReal ((a c) ^ 2) * ENNReal.ofReal (1 / 24 : ℝ) := by
       rw [← Finset.sum_mul]
       ac_rfl
-    _ ≤ _ := mul_le_mul_left' (Finset.sum_le_sum (fun c _ => hpatch c)) _
+    _ ≤ _ := mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun c _ => hpatch c)) zero_le
 
 /-- The actual quotient equivalence agrees with entrywise reduction of its chosen representative. -/
 theorem originalQuotientEquiv_out (n : ℕ)

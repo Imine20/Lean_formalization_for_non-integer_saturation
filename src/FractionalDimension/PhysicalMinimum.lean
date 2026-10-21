@@ -1,6 +1,8 @@
 import FractionalDimension.CSSPhysicalPresentations
 import FractionalDimension.IndexedMinimum
 
+set_option backward.isDefEq.respectTransparency false
+
 /-! The intrinsic infimum over actual physical signed/mixed Pauli generating
 families agrees exactly with the binary infimum, in every index universe. -/
 namespace CSSHilbert
@@ -132,12 +134,14 @@ theorem minimumPhysicalIntrinsicDimension_eq_indexed (M : CSSMatrixFamily) :
     intro Q
     have h := iInf_le (fun P : PhysicalPresentationFamily.{u} M => AssouadDim M.n P.graphs)
       (PhysicalPresentationFamily.ofIndexed Q)
-    simpa only [PhysicalPresentationFamily.ofIndexed_graphs_eq] using h
+    simpa only [minimumPhysicalIntrinsicDimension, CSSMatrixFamily.toStabilizerFamily,
+      PhysicalPresentationFamily.ofIndexed_graphs_eq] using h
   · apply le_iInf
     intro P
     have h := iInf_le (fun Q : IndexedPresentationFamily.{u} M.toStabilizerFamily =>
       AssouadDim M.n Q.graphs) P.toIndexed
-    simpa only [PhysicalPresentationFamily.toIndexed_graphs_eq] using h
+    simpa only [minimumIndexedIntrinsicDimension, CSSMatrixFamily.toStabilizerFamily,
+      PhysicalPresentationFamily.toIndexed_graphs_eq] using h
 
 /-- Thus the genuine physical infimum equals the original complete finite-value
 model, which retains every high-weight/nonlocal support edge. -/
@@ -148,7 +152,8 @@ theorem minimumPhysicalIntrinsicDimension_eq_finite (M : CSSMatrixFamily) :
 theorem all_physical_presentations_dimension_lower {M : CSSMatrixFamily} {beta : ℝ}
     (construction : ConstructionInputs M.toStabilizerFamily beta)
     (P : PhysicalPresentationFamily.{u} M) : (beta : EReal) ≤ AssouadDim M.n P.graphs := by
-  simpa only [PhysicalPresentationFamily.toIndexed_graphs_eq] using
+  simpa only [CSSMatrixFamily.toStabilizerFamily,
+    PhysicalPresentationFamily.toIndexed_graphs_eq] using
     all_indexed_presentations_dimension_lower construction P.toIndexed
 
 /-- The requested beta0=beta equality for ALL actual physical connected

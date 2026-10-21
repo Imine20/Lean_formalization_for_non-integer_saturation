@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 noncomputable section
 open MeasureTheory Set

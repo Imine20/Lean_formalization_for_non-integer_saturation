@@ -18,7 +18,6 @@ theorem cosetBasis_apply (h : CX ≤ perp CZ) (q : Cosets CX CZ) (x : Bits n) :
       (if (Submodule.Quotient.mk ⟨x,hx⟩ : Cosets CX CZ) = q then 1 else 0) else 0 := by
   change (extend CX CZ h (Pi.basisFun ℂ (Cosets CX CZ) q)).val x = _
   simp only [extend, Pi.basisFun_apply, Pi.single_apply]
-  split_ifs <;> simp_all
 
 /-- Every quotient fiber has exactly |CX| computational states. -/
 def fiberEquiv (h : CX ≤ perp CZ) (x : perp CZ) :

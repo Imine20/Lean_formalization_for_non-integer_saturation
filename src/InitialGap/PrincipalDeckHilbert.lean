@@ -72,14 +72,15 @@ def coreDeckIsometry (g : IntegralGroup) : hilbertCore N →ₗᵢ[ℝ] HilbertD
 /-- Extend only the proved actual dense-core isometry into the proved COMPLETE form domain. -/
 def hilbertDeckLinear (g : IntegralGroup) : HilbertDomain N →L[ℝ] HilbertDomain N :=
   (coreDeckIsometry N g).toContinuousLinearMap.extend (hilbertCore N).subtypeL
-    (hilbertCore_subtype_dense N) isometry_subtype_coe.isUniformInducing
 
 @[simp] theorem hilbertDeckLinear_core (g : IntegralGroup) (f : compactSmoothSpace N) :
     hilbertDeckLinear N g (coreHilbertLift N (scalarCoreEquiv N f)) =
       coreHilbertLift N (scalarCoreEquiv N (deckCore N g f)) := by
   rw [← smoothCoreEquiv_coe,← smoothCoreEquiv_coe]
   change hilbertDeckLinear N g ((hilbertCore N).subtypeL (smoothCoreEquiv N f)) = _
-  rw [hilbertDeckLinear,ContinuousLinearMap.extend_eq]
+  rw [hilbertDeckLinear,
+    ContinuousLinearMap.extend_eq _ (hilbertCore_subtype_dense N)
+      isometry_subtype_coe.isUniformInducing]
   change (coreDeckLinear N g (smoothCoreEquiv N f) : HilbertDomain N) = _
   exact congrArg (fun u : hilbertCore N => (u : HilbertDomain N))
     ((coreDeckLinear_apply N g (smoothCoreEquiv N f)).trans
@@ -92,7 +93,9 @@ theorem hilbertDeckLinear_norm (g : IntegralGroup) (x : HilbertDomain N) :
     (p := fun x => ‖hilbertDeckLinear N g x‖ = ‖x‖) x ?_ ?_
   · exact isClosed_eq (hilbertDeckLinear N g).continuous.norm continuous_norm
   intro u
-  rw [hilbertDeckLinear,ContinuousLinearMap.extend_eq]
+  rw [hilbertDeckLinear,
+    ContinuousLinearMap.extend_eq _ (hilbertCore_subtype_dense N)
+      isometry_subtype_coe.isUniformInducing]
   exact (coreDeckIsometry N g).norm_map u
 
 def hilbertDeckIsometry (g : IntegralGroup) : HilbertDomain N →ₗᵢ[ℝ] HilbertDomain N where

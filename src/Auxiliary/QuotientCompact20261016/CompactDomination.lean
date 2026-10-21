@@ -27,9 +27,11 @@ theorem compact_of_norm_control {E F G : Type*}
   have hLip : LipschitzWith ⟨C,hC⟩ reconstruct := by
     apply LipschitzWith.of_dist_le_mul
     intro y z
+    change dist (reconstruct y) (reconstruct z) ≤ C * dist y z
     have ht := hAB (pre y - pre z)
     simp only [map_sub, hpre] at ht
-    simpa only [reconstruct, Subtype.dist_eq, dist_eq_norm, NNReal.coe_mk] using ht
+    simpa only [reconstruct, Subtype.dist_eq, dist_eq_norm,
+      ← Submodule.coe_sub, Submodule.norm_coe] using ht
   let S := B '' ball (0 : E) 1
   have hS : TotallyBounded S :=
     (hB.isCompact_closure_image_ball 1).totallyBounded.subset subset_closure

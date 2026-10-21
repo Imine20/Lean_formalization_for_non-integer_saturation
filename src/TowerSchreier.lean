@@ -47,5 +47,12 @@ theorem transfer [Fintype I] (u : ℕ) (gap : ℝ)
     Schreier.Poincare (fun p => fromGammaThree u (integralLabel t ht a p)) gap := by
   have h := Schreier.transfer (modThree u) (sectionAt t u) (sectionAt_spec t ht u)
     (fun i => integerReduction u (a i)) gap ambient
+  have hF : Schreier.kernelFintype (modThree u) = levelFintype u :=
+    Subsingleton.elim _ _
+  change @Schreier.Poincare (Level u) (Base × I) (Level u).toGroup
+    (Schreier.kernelFintype (modThree u)) _
+    (Schreier.label (modThree u) (sectionAt t u) (sectionAt_spec t ht u)
+      (fun i => integerReduction u (a i))) gap at h
+  rw [hF] at h
   simpa only [label_reduction t ht a] using h
 end TowerSchreier

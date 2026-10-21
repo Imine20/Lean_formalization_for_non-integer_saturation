@@ -33,7 +33,6 @@ theorem incidentSquares_card_le_occurrences {X Q Z F : Type*} [Fintype F] [Decid
   have hinj : Function.Injective lift := by
     intro r s heq
     have h := congrArg (fun p : FaceOccurrence C old => p.val.1) heq
-    dsimp only at h
     rw [hfirst r,hfirst s] at h
     exact Subtype.ext h
   simpa only [Fintype.card_coe] using Fintype.card_le_of_injective lift hinj

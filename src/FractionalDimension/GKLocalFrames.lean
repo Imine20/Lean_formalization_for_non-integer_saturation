@@ -21,8 +21,10 @@ theorem independentTuple_card {k : ℕ} (hk : k ≤ Module.finrank F V) :
   rw [Nat.card_eq_fintype_card]
   induction k with
   | zero =>
-      simp only [linearIndependent_iff_ker, Finsupp.linearCombination_fin_zero, ker_zero,
-        card_ofSubsingleton, Finset.univ_eq_empty, Finset.prod_empty]
+      have : Unique {s : Fin 0 → V // (⊤ : Submodule F (Fin 0 →₀ F)) = ⊥} :=
+        uniqueOfSubsingleton ⟨0, Subsingleton.elim ..⟩
+      simp_rw [linearIndependent_iff_ker, Finsupp.linearCombination_fin_zero, ker_zero,
+        Finset.univ_eq_empty, Finset.prod_empty, card_unique]
   | succ k ih =>
       have hc (s : {s : Fin k → V // LinearIndependent F s}) :
           card ((Submodule.span F (Set.range (s : Fin k → V)))ᶜ : Set V) =
@@ -32,7 +34,8 @@ theorem independentTuple_card {k : ℕ} (hk : k ≤ Module.finrank F V) :
         simp only [SetLike.coe_sort_coe, finrank_span_eq_card s.2, card_fin]
         rw [Module.card_eq_pow_finrank (K := F)]
       simp [card_congr (equiv_linearIndependent k), sum_congr _ _ hc,
-        ih (Nat.le_of_succ_le hk), mul_comm, Fin.prod_univ_succAbove _ (Fin.last k)]
+        ih (Nat.le_of_succ_le hk), mul_comm, Fin.prod_univ_succAbove _ (Fin.last k),
+        -Set.fintypeCard_eq_ncard]
 
 /-- A binary k-subspace has exactly this many ordered bases. -/
 theorem binary_basisTuple_card {K : Type*} [Fintype K]

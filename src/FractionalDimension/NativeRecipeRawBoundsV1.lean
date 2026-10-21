@@ -78,9 +78,10 @@ theorem native_recipe_raw_occurrence_card_le (m : ℕ) (q : Fin ((C0).n m)) :
   have h := nativeStar_occurrence_card_le (R.S m) R.ell (a m) (b m) invI invJ
     W.rows.u W.rows.v W.rows.r W.rows.z W.rows.orthogonal_A W.rows.orthogonal_B
     W.rows.u_full W.rows.v_full W.rows.r_full W.rows.z_full q
-  simpa only [ActualLocalizedPhysicalScale.nativePresentation,
-    ConcreteFamily.specifiedPresentation, ConcreteFamily.actualStarPresentation,
-    recipeRawOccurrenceBound, recipeCenterMultiplicity, nativeBaseOccurrenceBound] using h
+  set_option backward.isDefEq.respectTransparency false in
+    simpa only [ActualLocalizedPhysicalScale.nativePresentation,
+      ConcreteFamily.specifiedPresentation, ConcreteFamily.actualStarPresentation,
+      recipeRawOccurrenceBound, recipeCenterMultiplicity, nativeBaseOccurrenceBound] using h
 
 /-- The original raw completion adds at most n times one fixed constant. -/
 theorem native_recipe_added_rows_le (m : ℕ) :

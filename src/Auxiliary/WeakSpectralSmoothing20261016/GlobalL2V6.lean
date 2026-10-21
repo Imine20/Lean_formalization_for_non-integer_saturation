@@ -124,13 +124,15 @@ def regularizerLinear (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 < R) : ScalarL2 N �
 
 def regularizer (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 < R) : ScalarL2 N →L[ℝ] ScalarL2 N :=
   (regularizerLinear N hR).mkContinuous 1 (fun f => by
-    simpa only [one_mul] using regularizer_toLp_bound N hR f)
+    simpa only [regularizerLinear, LinearMap.coe_mk, AddHom.coe_mk, one_mul] using
+      regularizer_toLp_bound N hR f)
 
 lemma regularizer_norm_le_one (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 < R) :
     ‖regularizer N hR‖ ≤ 1 := by
   apply (regularizer N hR).opNorm_le_bound (by norm_num)
   intro f
-  simpa only [one_mul] using regularizer_toLp_bound N hR f
+  simpa only [regularizer, LinearMap.mkContinuous_apply, regularizerLinear,
+    LinearMap.coe_mk, AddHom.coe_mk, one_mul] using regularizer_toLp_bound N hR f
 
 lemma regularizer_ae_integral (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 < R) (f : ScalarL2 N) :
     ∀ᵐ q ∂principalBundleMeasure N, regularizer N hR f q =

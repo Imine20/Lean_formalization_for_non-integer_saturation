@@ -91,6 +91,10 @@ theorem sphere_one_card_eq_fiber_sum [Fintype V] [Fintype C]
         ((Finset.univ.filter (fun v => π v = π a)).card - 1) := by
   rw [actual_sphere_card_eq G π hπ hG, sphere_one_card_eq]
   simp only [fiberEquiv, Equiv.sigmaFiberEquiv, Equiv.coe_fn_symm_mk, actual_fiber_card]
+  exact congrArg
+    (fun n : ℕ => (∑ c ∈ sphere G (π a) 1,
+      (Finset.univ.filter (fun v => π v = c)).card) + (n - 1))
+    (actual_fiber_card π (π a))
 
 /-- All integer radii, with the microscopic correction included explicitly. -/
 theorem transfer_actual_sphere_power_bounds [Fintype V] [Fintype C]

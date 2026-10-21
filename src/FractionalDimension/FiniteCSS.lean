@@ -43,8 +43,10 @@ theorem presentation_graph_adj_iff (HX : Matrix X Q F2) (HZ : Matrix Z Q F2)
        (∃ z : Z, HZ z ((Fintype.equivFin Q).symm q)≠0 ∧
           HZ z ((Fintype.equivFin Q).symm r)≠0)) := by
   classical
-  unfold presentation CSSMatrices.presentation BinaryStabilizer.ofCommutingRowsPresentation
-  rw [GeneratingPresentation.ofFinite_graph_adj_iff]
+  have hgraph := GeneratingPresentation.ofFinite_graph_adj_iff
+    (C := code HX HZ h) (CSSMatrices.row (onFin HX) (onFin HZ)) rfl q r
+  change (presentation HX HZ h).graph.Adj q r ↔ _ at hgraph
+  rw [hgraph]
   constructor
   · rintro ⟨hne,i,hq,hr⟩
     refine ⟨hne,?_⟩

@@ -53,8 +53,8 @@ theorem newConductor_primitive_weight {V : Type*} [AddCommGroup V] [Module ℂ V
     apply Subtype.ext
     exact last_kernel_cube (l+(u+1)) (by omega) g hg
   have hY : (3 : ℕ) • Y = 0 := by
-    have ht := congrArg (fun t => Multiplicative.toAdd (e.symm t)) hcube
-    simpa only [map_pow, map_one] using ht
+    change e.symm gK ^ 3 = 1
+    simpa only [map_pow, map_one] using congrArg e.symm hcube
   apply exists_primitive_weight u (kernelRepresentation l (u+1) hkl ρ) Y hY
   change ρ (e (e.symm gK)).val ≠ 1
   simpa only [e.apply_symm_apply] using hne

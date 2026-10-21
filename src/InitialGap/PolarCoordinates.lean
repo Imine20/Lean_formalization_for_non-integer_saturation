@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Algebra.Ring.Periodic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -69,10 +71,12 @@ theorem polarX_hasDerivAt_radius (t θ : ℝ) :
   have hd := (polarDenom_pos t θ).ne'
   have h := ((hasDerivAt_sinh t).mul_const (sin θ)).div
     ((hasDerivAt_cosh t).sub ((hasDerivAt_sinh t).mul_const (cos θ))) hd
-  convert h using 1
-  dsimp [polarDenom]
-  field_simp [show cosh t - sinh t * cos θ ≠ 0 from hd]
-  nlinarith [congrArg (fun a : ℝ => sin θ * a) (cosh_sq_sub_sinh_sq t)]
+  convert h using 1 <;>
+    first
+    | rfl
+    | (simp only [polarDenom, Pi.sub_apply, Pi.mul_apply]
+       congr 1
+       nlinarith [congrArg (fun a : ℝ => sin θ * a) (cosh_sq_sub_sinh_sq t)])
 
 theorem polarY_hasDerivAt_radius (t θ : ℝ) :
     HasDerivAt (fun r => polarY r θ)
@@ -80,7 +84,11 @@ theorem polarY_hasDerivAt_radius (t θ : ℝ) :
   have hd := (polarDenom_pos t θ).ne'
   have h := (hasDerivAt_const t (1 : ℝ)).div
     ((hasDerivAt_cosh t).sub ((hasDerivAt_sinh t).mul_const (cos θ))) hd
-  convert h using 1 <;> dsimp [polarY, polarDenom] <;> ring
+  convert h using 1 <;>
+    first
+    | rfl
+    | (simp only [polarDenom, Pi.sub_apply, Pi.mul_apply]
+       ring)
 
 theorem polarX_hasDerivAt_angle (t θ : ℝ) :
     HasDerivAt (polarX t)
@@ -88,17 +96,23 @@ theorem polarX_hasDerivAt_angle (t θ : ℝ) :
   have hd := (polarDenom_pos t θ).ne'
   have h := ((hasDerivAt_sin θ).const_mul (sinh t)).div
     ((hasDerivAt_const θ (cosh t)).sub ((hasDerivAt_cos θ).const_mul (sinh t))) hd
-  convert h using 1
-  dsimp [polarDenom]
-  field_simp [show cosh t - sinh t * cos θ ≠ 0 from hd]
-  nlinarith [congrArg (fun a : ℝ => sinh t ^ 2 * a) (sin_sq_add_cos_sq θ)]
+  convert h using 1 <;>
+    first
+    | rfl
+    | (simp only [polarDenom, Pi.sub_apply, Pi.mul_apply]
+       congr 1
+       nlinarith [congrArg (fun a : ℝ => sinh t ^ 2 * a) (sin_sq_add_cos_sq θ)])
 
 theorem polarY_hasDerivAt_angle (t θ : ℝ) :
     HasDerivAt (polarY t) (-sinh t * sin θ / polarDenom t θ ^ 2) θ := by
   have hd := (polarDenom_pos t θ).ne'
   have h := (hasDerivAt_const θ (1 : ℝ)).div
     ((hasDerivAt_const θ (cosh t)).sub ((hasDerivAt_cos θ).const_mul (sinh t))) hd
-  convert h using 1 <;> dsimp [polarY, polarDenom] <;> ring
+  convert h using 1 <;>
+    first
+    | rfl
+    | (simp only [polarDenom, Pi.sub_apply, Pi.mul_apply]
+       ring)
 
 /-- Signed determinant in the order (radius, angle); orientation is negative. -/
 def polarJacobian (t θ : ℝ) : ℝ :=

@@ -18,11 +18,19 @@ theorem dotForm_refl (n : ℕ) : (dotForm n).IsRefl := by
   rwa [dotProduct_comm]
 
 theorem dotForm_nondegenerate (n : ℕ) : (dotForm n).Nondegenerate := by
-  intro u h
-  ext i
-  have hi := h (Pi.single i 1)
-  change dotProduct u (Pi.single i 1) = 0 at hi
-  simpa using hi
+  constructor
+  · intro u h
+    ext i
+    change u i = 0
+    have hi := h (Pi.single i 1)
+    change dotProduct u (Pi.single i 1) = 0 at hi
+    simpa using hi
+  · intro u h
+    ext i
+    change u i = 0
+    have hi := h (Pi.single i 1)
+    change dotProduct (Pi.single i 1) u = 0 at hi
+    simpa using hi
 
 theorem dual_dual {n : ℕ} (C : Submodule (ZMod 2) (Word n)) : dual (dual C) = C :=
   (dotForm n).orthogonal_orthogonal (dotForm_nondegenerate n) (dotForm_refl n) C
@@ -82,7 +90,7 @@ theorem closed_subset_eq_support {n : ℕ} {J : Type*}
     (hc : ∀ j (x : overlap u (rows j)), x.val ∈ t →
       (overlapMate u (rows j) (orth j) x).val ∈ t) : t = support u := by
   have hr : restrict u t ∈ dual (dual C) := by
-    change ∀ v ∈ dual C, (dotForm n).IsOrtho v (restrict u t)
+    change ∀ v ∈ dual C, (dotForm n) v (restrict u t) = 0
     rw [← hspan]
     intro v hv
     refine Submodule.span_induction (fun v hv => ?_) ?_ ?_ ?_ hv
@@ -90,7 +98,7 @@ theorem closed_subset_eq_support {n : ℕ} {J : Type*}
       change dotProduct (rows j) (restrict u t) = 0
       rw [dotProduct_comm]
       exact restrict_orthogonal u (rows j) (orth j) t (hc j)
-    · simp [LinearMap.BilinForm.IsOrtho]
+    · simp only [map_zero, LinearMap.zero_apply]
     · intro a b _ _ ha hb
       change (dotForm n) (a + b) (restrict u t) = 0
       rw [map_add, LinearMap.add_apply, ha, hb, add_zero]
@@ -117,11 +125,13 @@ noncomputable def matchingGraph {n : ℕ} {J : Type*} (u : Word n) (rows : J →
   Adj a b := ∃ j, ∃ x : overlap u (rows j), toSupport u (rows j) x = a ∧
     toSupport u (rows j) (overlapMate u (rows j) (orth j) x) = b
   symm := by
+    constructor
     intro a b hab
     obtain ⟨j, x, ha, hb⟩ := hab
     refine ⟨j, overlapMate u (rows j) (orth j) x, hb, ?_⟩
     simpa only [(overlapMate_spec u (rows j) (orth j)).1 x] using ha
   loopless := by
+    constructor
     intro a haa
     obtain ⟨j, x, ha, hb⟩ := haa
     apply (overlapMate_spec u (rows j) (orth j)).2.1 x
@@ -150,6 +160,7 @@ theorem linked_support_connected {n : ℕ} {J : Type*}
     by_contra h
     apply hu.2.1
     ext i
+    change u i = 0
     have hi : i ∉ support u := by simpa only [Finset.not_nonempty_iff_eq_empty.mp h] using
       (Finset.notMem_empty i)
     simpa only [mem_support, not_not] using hi

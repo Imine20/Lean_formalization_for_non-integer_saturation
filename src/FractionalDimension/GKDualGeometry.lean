@@ -67,6 +67,6 @@ theorem dualPauli_weight (a : I → G) (x : Pauli (Fintype.card (Face G I J))) :
   simp only [Finset.card_eq_sum_ones,Finset.sum_filter]
   simp only [nonidentityAt]
   convert (dualFin a).symm.sum_comp (fun k => if x.1 k ≠ 0 ∨ x.2 k ≠ 0 then (1 : ℕ) else 0) using 1 <;>
-    apply Finset.sum_congr rfl <;> intro k _ <;> simp [dualPauli, or_comm]
+    apply Finset.sum_congr rfl <;> intro k _ <;> simp [dualPauli, or_comm] <;> split_ifs <;> simp_all
 end
 end FractionalDimension.GKDistance

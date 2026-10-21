@@ -251,7 +251,11 @@ theorem formNorm_complete (u : ℕ → closedDomain N) (hu : FormCauchy N u) :
     have hc : Tendsto (fun _ : ℕ => closedGradient N v) atTop (𝓝 (closedGradient N v)) := tendsto_const_nhds
     simpa using (hgv.sub hc).norm.pow 2
   have h := (Real.continuous_sqrt.tendsto (0+0)).comp (h0.add h1)
-  simpa only [formNorm,closedEnergy,map_sub,Submodule.coe_sub,zero_add,Real.sqrt_zero] using h
+  simp only [formNorm, closedEnergy, map_sub, Submodule.coe_sub]
+  change Tendsto ((fun x : ℝ => Real.sqrt x) ∘
+    fun j => ‖(u j : ScalarL2 N) - (v : ScalarL2 N)‖ ^ 2 +
+      ‖closedGradient N (u j) - closedGradient N v‖ ^ 2) atTop (𝓝 0)
+  simpa only [zero_add, Real.sqrt_zero] using h
 
 
 /-- The graph of the constructed operator is closed in the ORIGINAL L2 product. -/

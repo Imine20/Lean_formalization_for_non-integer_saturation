@@ -25,8 +25,10 @@ theorem character_sum (x : Bits n) :
       by_contra h; apply hx; ext i; simpa using (not_exists.mp h i)
     have hx1 : x i = 1 := by
       have ht : ∀ t : ZMod 2, t ≠ 0 → t=1 := by
-        intro t
-        fin_cases t <;> simp
+        intro t ht
+        fin_cases t
+        · exact (ht rfl).elim
+        · rfl
       exact ht _ hi
     have hd : dot (Pi.single i 1) x = 1 := by simp [dot, Pi.single_apply, hx1]
     have he : (∑ b : Bits n, sign (dot (b + (Pi.single i 1 : Bits n)) x)) =

@@ -1,0 +1,93 @@
+{
+  "schema": "NATIVE435_ORIGIN_CAMPAIGN_SUMMARY_V1",
+  "scope": "Current Lean4.35 Source build and closed validation campaign, with disclosed reuse; not full migration, manuscript correspondence or Git/Actions acceptance.",
+  "source": {
+    "Lean_version": "4.35.0",
+    "modules": 772,
+    "project_import_edges": 1198,
+    "Source_manifest_sha256": "cb9403a0e0d062ac8e379b9dcba48c57e66b20ca0b44602986a96fa73f966f1e"
+  },
+  "coherent_library_build": {
+    "passed": true,
+    "modules": 772,
+    "actual_Lake_parent_exit": 0,
+    "input_guards_unchanged": true,
+    "same_migration_outputs_reused": 628,
+    "modules_newly_compiled_in_final_parent": 144,
+    "monotonic_seconds": 652.5629520299844,
+    "per_module_child_waits_claimed": false
+  },
+  "validation_campaign": {
+    "all_original_proof_and_final_guards_pass": true,
+    "selected_genuine_children": 38,
+    "previously_completed_passed_children_reused": 18,
+    "additional_children": 20,
+    "reference_kernel_pairs": 18,
+    "projection_pairs_byte_equal": 72,
+    "complete_imported_body_contexts": 2,
+    "all_reference_kernel_and_body_children_actual_zero": true,
+    "trust_level": 0,
+    "RAW_unique": 13531,
+    "RAW_occurrences": 13565,
+    "exact_duplicates": 34,
+    "semantic_PROJECT_roots": 13530,
+    "canonical_PUBLIC_borrowed_roots": 1,
+    "actual_PROJECT_context_replayed_unique": 13530,
+    "complete_global_import_modules": 6361,
+    "actual_complete_serialized_parts": 17539,
+    "full_AFTER_and_namespace_claims_bound": true,
+    "retained_and_final_input_bindings_closed": true,
+    "fresh_full_before_byte_hash_performed": false,
+    "all_selected_contexts_from_same_invocation": false,
+    "fresh_whole_source_strong_audit_pass": false,
+    "completed_certificate_reuse": true,
+    "PROJECT_objects_newly_admitted_by_resume": false
+  },
+  "resume_outer_wait": {
+    "actual_exit": 0,
+    "runner_exit": 0,
+    "natural_completion": true,
+    "host_stop_requested": false,
+    "signals_sent": false,
+    "monitor_error": null,
+    "marker_error": null,
+    "monotonic_seconds": 5670.063000000024,
+    "minimum_Windows_available_physical_bytes": 4157636608,
+    "minimum_Windows_available_commit_bytes": 2460205056,
+    "limits": "This is only the resume window; host headroom minima are not task peak RSS, and no cross-job UTC subtraction is used."
+  },
+  "environment": {
+    "official_Lean_version": "4.35.0",
+    "official_Lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "dependency_revisions": {
+      "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+      "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    "nine_actual_HEADs_and_tracked_Sources_checked": true,
+    "ordinary_Git_directories_without_alternates_checked": true,
+    "runtime_archive_digest_validation_claimed_by_this_summary": false
+  },
+  "evidence_sha256": {
+    "Source_manifest": "cb9403a0e0d062ac8e379b9dcba48c57e66b20ca0b44602986a96fa73f966f1e",
+    "coherent_library_build_result": "fa63da442fe575d7ca3a8b768a183bb88059641b7af2ed325f0cda4c35afcefe",
+    "native_campaign_result": "6aca47aa7741cdf752978098b5ccbab86bd70fb00f70cfa1767405b4d62c5110",
+    "closed_receipt_join": "19185ff04374bf01c55279cc47a83b79ab4f60d953c5cd73a9dc1e74a8d33c34",
+    "resume_Windows_outer_wait": "495bf97f93a2eee1ee9bf8dfd60ebcf81f07d2af8b77b4408c0ca4cac1e290e3",
+    "environment_operational_precheck": "6e5e1a2138ff19b09963563ca7bd83928431a1d36154b7062520b5cbc9d90284"
+  },
+  "not_claimed": {
+    "current_105_probe_or_58_group_acceptance": true,
+    "full_migration_or_manuscript_acceptance": true,
+    "Git_push_or_Actions_success": true,
+    "separately_implemented_independent_kernel": true,
+    "new_execution_or_proof_by_this_summary": true
+  },
+  "correspondence_scope_disposition": "The retained private105-probe/58-group materials were not repeated for this Source synchronization."
+}

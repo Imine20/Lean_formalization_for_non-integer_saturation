@@ -48,7 +48,7 @@ theorem cutoff_tail (Y B : ℝ) (hY : 0 < Y) (hB : 2*Y ≤ B)
   have hmt := (hm.mono hsubT).intervalIntegrable_of_Icc (μ := volume) hB
   have hhardy := hardy Y B hY hYB (fun y => psi Y y * f y) w
     (fun y hy => ((psi_smooth Y).differentiable (by simp) y).hasDerivAt.mul (hd y hy))
-    hw (by dsimp only; rw [psi_zero hY le_rfl, zero_mul]) (by dsimp only; rw [hzero, mul_zero])
+    hw (by rw [psi_zero hY le_rfl, zero_mul]) (by rw [hzero, mul_zero])
   have hmass : (∫ y in (2*Y)..B, f y ^ 2 / y ^ 2) ≤
       ∫ y in Y..B, (psi Y y * f y) ^ 2 / y ^ 2 := by
     have hcm : ContinuousOn (fun y => (psi Y y * f y)^2/y^2) (Icc Y B) :=
@@ -72,8 +72,11 @@ theorem cutoff_tail (Y B : ℝ) (hY : 0 < Y) (hB : 2*Y ≤ B)
       8 * cutoffC ^ 2 * (∫ y in Y..(2*Y), f y ^ 2 / y ^ 2) := by
     have hmcomp := intervalIntegral.integral_mono_on hYY hwa
       ((hea.const_mul 2).add (hma.const_mul (8*cutoffC^2))) ?_
-    · simpa only [intervalIntegral.integral_add (hea.const_mul 2) (hma.const_mul _),
-        intervalIntegral.integral_const_mul] using hmcomp
+    · have hea2 := hea.const_mul 2
+      simp only [Pi.pow_apply] at hea2 hmcomp
+      rw [intervalIntegral.integral_add hea2 (hma.const_mul (8*cutoffC^2)),
+        intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hmcomp
+      exact hmcomp
     intro y hy
     have hpabs : (psi Y y)^2 ≤ 1 := by
       nlinarith [psi_nonneg Y y, psi_le_one Y y]
@@ -86,14 +89,16 @@ theorem cutoff_tail (Y B : ℝ) (hY : 0 < Y) (hB : 2*Y ≤ B)
     nlinarith
   have hTail : (∫ y in (2*Y)..B, w y ^ 2) ≤ 2 * ∫ y in (2*Y)..B, v y ^ 2 := by
     have htcomp := intervalIntegral.integral_mono_on_of_le_Ioo hB hwt (het.const_mul 2) ?_
-    · simpa only [intervalIntegral.integral_const_mul] using htcomp
+    · simpa only [intervalIntegral.integral_const_mul, Pi.pow_apply] using htcomp
     intro y hy
     have hdz : deriv (psi Y) y = 0 := psi_deriv_supported hY (by simp only [mem_Icc, not_and_or]; exact Or.inr (not_le.mpr hy.1))
     dsimp [w]
     rw [hdz, psi_one hY hy.1.le]
     nlinarith [sq_nonneg (v y)]
-  rw [← intervalIntegral.integral_add_adjacent_intervals hwa hwt] at hhardy
+  have hwsplit := intervalIntegral.integral_add_adjacent_intervals hwa hwt
   have hesplit := intervalIntegral.integral_add_adjacent_intervals hea het
+  simp only [Pi.pow_apply] at hwsplit hesplit
+  rw [← hwsplit] at hhardy
   linarith
 end CuspHardy
 #print axioms CuspHardy.cutoff_tail

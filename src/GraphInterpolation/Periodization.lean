@@ -34,7 +34,7 @@ theorem periodize_nonneg (rho : ℍ → ℝ) (hr : ∀ z, 0 ≤ rho z) (z : ℍ)
 theorem periodize_pos (rho : ℍ → ℝ) (hs : HasCompactSupport rho)
     (hr : ∀ z, 0 ≤ rho z) (z : ℍ) (hz : ∃ g : IntegralGroup, 0 < rho (g • z)) :
     0 < periodize rho z :=
-  finsum_pos' (fun g => hr (g • z)) hz (finite_orbit_support rho hs z)
+  finsum_pos (fun g => hr (g • z)) hz (finite_orbit_support rho hs z)
 
 /-- Normalized summands, defined everywhere; division by zero uses the field convention. -/
 def weight (rho : ℍ → ℝ) (g : IntegralGroup) (z : ℍ) : ℝ :=

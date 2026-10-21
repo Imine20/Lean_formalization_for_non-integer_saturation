@@ -1,0 +1,85 @@
+{
+  "baseline": "E:\\Codex\\.codex\\visualizations\\2026\\10\\16\\01a14423-d307-7970-9314-019f2b4981dc\\public_release_local_20261019\\repository\\audit_tools",
+  "policy": "All new candidate Source files use LF. Original baseline bytes untouched. This diff compares baseline text after explicit CRLF-to-LF normalization; actual new-file hashes remain authoritative.",
+  "baseline_files": {
+    "CanonicalCompleteWitness.lean": {
+      "original_bytes": 11201,
+      "original_sha256": "642a8d70f7695a2374d5f77f5b9dc12448f79edf2b28b49d1db1832f7d8bafb2",
+      "LF_normalized_text_unchanged": false
+    },
+    "FullImportedBody.lean": {
+      "original_bytes": 8809,
+      "original_sha256": "b0073896ca55cccb6b9de156b9e7645de751e7ec83f8eafe5cf27f6fb8489341",
+      "LF_normalized_text_unchanged": false
+    },
+    "ImportedRawReachableV2.lean": {
+      "original_bytes": 10913,
+      "original_sha256": "9d6faadb7edd884e2176a445e39d85766532684831131168e0f6712ec3c7ba39",
+      "LF_normalized_text_unchanged": true
+    },
+    "OfficialReplayModuleBatches.lean": {
+      "original_bytes": 4529,
+      "original_sha256": "8708f9ef55d1142a139066f705644e4e23cb8b69efb423d9aa5ccc8a533ea0b3",
+      "LF_normalized_text_unchanged": false
+    },
+    "Operator30PartsProbe.lean": {
+      "original_bytes": 2507,
+      "original_sha256": "207cb347a76664e15c9d6f1c8876d3eb7e87ec40b7a1955bee90f73a14a0fd17",
+      "LF_normalized_text_unchanged": true
+    },
+    "PortableOwnerKernel.lean": {
+      "original_bytes": 12168,
+      "original_sha256": "e46469a276c42cd240bf00b8e8a6f797f0cd9055799bc2d78194d2ecf00dacd0",
+      "LF_normalized_text_unchanged": false
+    },
+    "ProjectionReferenceV2.lean": {
+      "original_bytes": 6274,
+      "original_sha256": "735da121ef553fd2c75cc62ce61b3989ec4ffb0d2609425374eca1fbdd692a97",
+      "LF_normalized_text_unchanged": true
+    },
+    "RawOLeanClosure.lean": {
+      "original_bytes": 3442,
+      "original_sha256": "190e717931f01df656a10b9c4229b31f4bda713096edc3d12b1c93d43f3ede35",
+      "LF_normalized_text_unchanged": false
+    },
+    "RawOLeanReconciliation.lean": {
+      "original_bytes": 12879,
+      "original_sha256": "31cccea644ecd4cf91bb40f1d9b510b5c3bfdb3c302bc5c8f5a68bb783dcfc82",
+      "LF_normalized_text_unchanged": false
+    },
+    "ReplayControlsAndAxioms753.lean": {
+      "original_bytes": 4582,
+      "original_sha256": "604a07802199056cfa4b18bb397991b6596cd049a197772b621f263cc3c6f5ce",
+      "LF_normalized_text_unchanged": false
+    },
+    "SingleEnvironmentContext.lean": {
+      "original_bytes": 31713,
+      "original_sha256": "2b008a3fa7b2fc27a2a0e4153fb48974a3434ce1471cf09a701bffd835b7fa1f",
+      "LF_normalized_text_unchanged": false
+    },
+    "SingleEnvironmentRaw.lean": {
+      "original_bytes": 9272,
+      "original_sha256": "1135160a654d4a71181bdffa1b15d021b79469ec935c6412ab481840769fdbb8",
+      "LF_normalized_text_unchanged": false
+    },
+    "Std3Containment.lean": {
+      "original_bytes": 4312,
+      "original_sha256": "0b4ccc27e8192d984f75bf99d2ac5503d3ad753b7e52c463635b697e375292de",
+      "LF_normalized_text_unchanged": false
+    }
+  },
+  "changed_or_new_Lean_files": [
+    "CanonicalCompleteWitness.lean",
+    "FullImportedBody.lean",
+    "Native435Discover.lean",
+    "Native435ScopeContract.lean",
+    "OfficialReplayModuleBatches.lean",
+    "PortableOwnerKernel.lean",
+    "RawOLeanClosure.lean",
+    "RawOLeanReconciliation.lean",
+    "ReplayControlsAndAxioms753.lean",
+    "SingleEnvironmentContext.lean",
+    "SingleEnvironmentRaw.lean",
+    "Std3Containment.lean"
+  ]
+}

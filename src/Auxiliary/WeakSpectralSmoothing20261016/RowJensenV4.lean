@@ -34,9 +34,11 @@ lemma kernelRow_mul_integrable (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 < R)
     (hg : Integrable g (principalBundleMeasure N)) :
     Integrable (fun r => kernelRow N R q r * g r) (principalBundleMeasure N) := by
   induction q using Quotient.inductionOn with | h z =>
-    apply hg.bdd_mul (kernelRow_measurable N R _).aestronglyMeasurable
-    refine ⟨(InitialGap.RadialRows20261016.rowBound N R z : ℝ) *
-      (∫ w, smoothSeed R z w ∂halfPlaneArea)⁻¹, fun r => ?_⟩
+    apply hg.bdd_mul
+      (c := (InitialGap.RadialRows20261016.rowBound N R z : ℝ) *
+        (∫ w, smoothSeed R z w ∂halfPlaneArea)⁻¹)
+      (kernelRow_measurable N R _).aestronglyMeasurable
+    refine Filter.Eventually.of_forall (fun r => ?_)
     change ‖kernelRow N R (principalProjection N z) r‖ ≤ _
     rw [Real.norm_eq_abs, abs_of_nonneg (kernelRow_bounds N hR z r).1]
     exact (kernelRow_bounds N hR z r).2

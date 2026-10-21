@@ -84,8 +84,9 @@ theorem native_sphere_constants :
     R.ell_pos R.lo_ge horder R.lo_odd R.hi_odd R.theta_nonneg R.theta_le_one
     (by linarith) R.growth m rfl W.rows.u_full W.rows.v_full W.rows.r_full W.rows.z_full
     i0 i0 q rad hrad hquarter
-  simpa only [nativePresentation,ConcreteFamily.specifiedPresentation,ConcreteFamily.actualStarPresentation,
-    cs,Cs,nu,physicalFiberBound,he,Nat.cast_mul,Nat.cast_ofNat] using hh
+  set_option backward.isDefEq.respectTransparency false in
+    simpa only [nativePresentation,ConcreteFamily.specifiedPresentation,ConcreteFamily.actualStarPresentation,
+      cs,Cs,nu,physicalFiberBound,he,Nat.cast_mul,Nat.cast_ofNat] using hh
 
 /-- Genuine actual minimum bounds imply the physical-scale conclusion for
 its native star presentation. All eta and sphere data are proved internally. -/

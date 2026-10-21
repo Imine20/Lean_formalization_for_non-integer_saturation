@@ -1,5 +1,7 @@
 import FractionalDimension.CarrierFineFibers
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Native balls in the original fractional carrier cell graph
 

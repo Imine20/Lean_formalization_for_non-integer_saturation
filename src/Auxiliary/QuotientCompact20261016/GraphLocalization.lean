@@ -137,8 +137,12 @@ theorem derivativeLocalization_norm (N : ℕ) [NeZero N] [hN : Fact (3 ≤ N)]
     (q : PrincipalSurface N) (c : ℂ) (χ : ContDiffBump c) (v : ℂ) (u : HilbertDomain N) :
     ‖derivativeLocalization N q c χ v u‖ ≤
       (‖v‖ + cutoffHeight c χ * derivativeBound c χ v) * ‖u‖ := by
-  have hs : ‖scalarInclusion N u‖ ≤ ‖u‖ := by simpa using scalarLinear_bound N u
-  have hg : ‖gradientProjection N u‖ ≤ ‖u‖ := by simpa using gradientLinear_bound N u
+  have hs : ‖scalarInclusion N u‖ ≤ ‖u‖ := by
+    change ‖scalarLinear N u‖ ≤ ‖u‖
+    simpa only [one_mul] using scalarLinear_bound N u
+  have hg : ‖gradientProjection N u‖ ≤ ‖u‖ := by
+    change ‖gradientLinear N u‖ ≤ ‖u‖
+    simpa only [one_mul] using gradientLinear_bound N u
   change ‖directionL2 v (vectorCutoff N hN.out q c χ (gradientProjection N u)) +
     derivativeCutoff N hN.out q c χ v (scalarInclusion N u)‖ ≤ _
   calc
@@ -163,7 +167,9 @@ theorem graphLocalization_norm (N : ℕ) [NeZero N] [hN : Fact (3 ≤ N)]
       max (cutoffHeight c χ)
         (max (1 + cutoffHeight c χ * derivativeBound c χ 1)
           (1 + cutoffHeight c χ * derivativeBound c χ Complex.I)) * ‖u‖ := by
-  have hs : ‖scalarInclusion N u‖ ≤ ‖u‖ := by simpa using scalarLinear_bound N u
+  have hs : ‖scalarInclusion N u‖ ≤ ‖u‖ := by
+    change ‖scalarLinear N u‖ ≤ ‖u‖
+    simpa only [one_mul] using scalarLinear_bound N u
   have h0 : ‖rectangleTransport a b (scalarCutoff N hN.out q c χ (scalarInclusion N u))‖ ≤
       cutoffHeight c χ * ‖u‖ :=
     (rectangleTransport_norm _ _ _).trans ((scalarCutoff_norm N hN.out q c χ _).trans

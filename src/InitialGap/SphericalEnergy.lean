@@ -12,7 +12,9 @@ theorem radialEnergy_hasDerivAt {lam t : ℝ} {m v a : ℝ → ℝ}
     (hv : HasDerivAt v (-a t * v t - lam * m t) t) :
     HasDerivAt (radialEnergy lam m v) (-2*a t*v t^2) t := by
   convert (hv.pow 2).add ((hm.pow 2).const_mul lam) using 1 <;>
-    dsimp [radialEnergy] <;> ring
+    first
+    | (funext s; rfl)
+    | (dsimp [radialEnergy]; ring)
 
 /-- Energy uniqueness accommodates damping singular at zero: derivatives and
 nonnegative damping are required only for positive time. -/

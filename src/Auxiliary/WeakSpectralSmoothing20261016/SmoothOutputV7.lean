@@ -122,7 +122,7 @@ lemma coordinateOutput_contDiffOn (N : ℕ) [NeZero N] {R : ℝ} (hR : 0 < R)
     have hz : UpperHalfPlane.ofComplex (⟨p.1,p.2⟩ : ℂ) = z :=
       UpperHalfPlane.ofComplex_apply z
     rw [hz]
-    apply UpperHalfPlane.ext'
+    apply UpperHalfPlane.ext_re_im
     · rfl
     · exact Real.exp_log hp
   dsimp only [Function.comp_apply]

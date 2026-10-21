@@ -43,7 +43,16 @@ theorem blockAmplify_krausLinearMap {α β κ : Type*}
     Matrix.conjTranspose_apply, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro k hk
-  exact Finset.sum_comm
+  calc
+    _ = ∑ b : α, ∑ a : α,
+        K k u.1 a * ρ (a,u.2) (b,v.2) * star (K k v.1 b) := by
+      apply Finset.sum_congr rfl
+      intro b hb
+      change (∑ a : α, K k u.1 a * ρ (a,u.2) (b,v.2)) *
+          star (K k v.1 b) =
+        ∑ a : α, K k u.1 a * ρ (a,u.2) (b,v.2) * star (K k v.1 b)
+      rw [Finset.sum_mul]
+    _ = _ := Finset.sum_comm
 
 /-- Completeness of a supplied finite Kraus family DERIVES the genuine abstract
 CP/TP predicates. This lemma is only a sufficient construction method. -/

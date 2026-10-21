@@ -168,7 +168,9 @@ theorem inverse_spectral (a : I → G) {l : ℝ}
     positivity
   · have hp : 0 < energy k := lt_of_le_of_ne (energy_nonneg _) (Ne.symm hz)
     change energy k ≤ _
-    exact (mul_le_mul_right hp).mp (by nlinarith [hsq])
+    by_contra hbad
+    have hprod := mul_pos (sub_pos.mpr (lt_of_not_ge hbad)) hp
+    nlinarith [hsq]
 
 /-- Disjoint labels, rather than set union, preserve repeated generators. -/
 def symmetrize (a : I → G) : I ⊕ I → G := Sum.elim a (fun i => (a i)⁻¹)

@@ -15,9 +15,11 @@ def indexedGeneratorGraph {n : ℕ} {ι : Type*} (g : ι → Pauli n) :
     SimpleGraph (Fin n) where
   Adj q r := q ≠ r ∧ ∃ i : ι, nonidentityAt (g i) q ∧ nonidentityAt (g i) r
   symm := by
+    constructor
     rintro q r ⟨hne, i, hq, hr⟩
     exact ⟨hne.symm, i, hr, hq⟩
   loopless := by
+    constructor
     intro q h
     exact h.1 rfl
 

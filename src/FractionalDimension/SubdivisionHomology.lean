@@ -2,6 +2,8 @@ import FractionalDimension.SubdivisionChainMap
 import FractionalDimension.SubdivisionLiftPairing
 import FractionalDimension.CSSHomology
 
+set_option backward.isDefEq.respectTransparency false
+
 open CategoryTheory
 
 namespace FractionalDimension.Subdivision
@@ -51,7 +53,7 @@ noncomputable def finiteXHomologyEquiv (HX : Matrix X Q F2) (HZ : Matrix Z Q F2)
     (Submodule.quotEquivOfEq _ _ (finiteXBoundaries_eq HX HZ h))
 
 /-- The explicit middle map descends to X homology by the proved outer chain identity. -/
-def liftXQuotient (C : TannerSquares X Q Z F)
+noncomputable def liftXQuotient (C : TannerSquares X Q Z F)
     (hpaths : ∀ (x : X) (q : Q) (z : Z), C.HX x q = 1 → C.HZ z q = 1 →
       ∃! p : F × Fin 2, PathMatch C x q z p)
     (L : ℕ) (hodd : L % 2 = 1) :
@@ -61,7 +63,7 @@ def liftXQuotient (C : TannerSquares X Q Z F)
     exact liftX_maps_boundaries C hpaths L hodd hw)
 
 /-- The dual middle map descends to Z homology. -/
-def liftZQuotient (C : TannerSquares X Q Z F)
+noncomputable def liftZQuotient (C : TannerSquares X Q Z F)
     (hpaths : ∀ (x : X) (q : Q) (z : Z), C.HX x q = 1 → C.HZ z q = 1 →
       ∃! p : F × Fin 2, PathMatch C x q z p)
     (L : ℕ) (hodd : L % 2 = 1) :

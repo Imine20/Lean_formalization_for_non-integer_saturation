@@ -21,9 +21,10 @@ include orth
 
 theorem physicalDimension_eq_homology_card : Module.finrank ℂ (rowCode HX HZ) =
     Nat.card (CSSHomology.XQuotient HX HZ) := by
-  rw [rowCode_eq_cosetCode]
-  exact (physicalDimension _ _ (matrix_orthogonality HX HZ orth)).trans
+  have he := rowCode_eq_cosetCode (fun i j => HX i j) (fun i j => HZ i j)
+  have hd := (physicalDimension _ _ (matrix_orthogonality HX HZ orth)).trans
     (Nat.card_congr (binaryQuotientEquiv HX HZ).toEquiv)
+  exact (congrArg (fun W : Submodule ℂ (Hilbert n) => Module.finrank ℂ W) he).trans hd
 
 theorem physicalDimension_eq_pow_homology : Module.finrank ℂ (rowCode HX HZ) =
     2 ^ Module.finrank F2 (CSSHomology.XQuotient HX HZ) := by

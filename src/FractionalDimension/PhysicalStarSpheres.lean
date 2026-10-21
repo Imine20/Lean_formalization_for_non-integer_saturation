@@ -77,7 +77,7 @@ theorem exact_star_sphere_power_bounds
       convert actual_star_projection_fiber_card_le S ell a b invI invJ u v r z hA hB hu hv hr hz c using 1
       apply congrArg Finset.card
       ext w
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and])
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] <;> rfl)
     p lower upper hlower hupper)
 
 end

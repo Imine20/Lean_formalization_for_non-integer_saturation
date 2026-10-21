@@ -91,7 +91,15 @@ theorem balanced_sphere_upper_cutoff {H : Type*} [Fintype H] {b : ℕ}
   let S := balancedSubdivision lo hi theta m hlo hhi hoddlo hoddhi
   obtain ⟨k, hk0, hkm, hk, hcompare⟩ := exists_cutoff_for_sphere S encode c d (max lo hi) r
     (balancedRatios_le_max lo hi theta m) hr hd
-  exact ⟨k, hk0, hkm, hk, hcompare,
-    sphere_card_upper_bounded_coarse S encode c k r (128*max lo hi) hb hk hcompare⟩
+  refine ⟨k, hk0, hkm, hk, hcompare, ?_⟩
+  have hbound := sphere_card_upper_bounded_coarse S encode c k r (128*max lo hi) hb hk hcompare
+  have hcard
+      (inst : Fintype {e : Cell H S.length // (cellGraph S.ratios encode).dist c e = r}) :
+      @Fintype.card {e : Cell H S.length // (cellGraph S.ratios encode).dist c e = r} inst =
+        Fintype.card {e : Cell H (balancedRatios lo hi theta m).prod //
+          (cellGraph (balancedRatios lo hi theta m) encode).dist c e = r} := by
+    exact @Fintype.card_congr _ _ inst _ (Equiv.cast (by rfl))
+  rw [hcard] at hbound
+  simpa only [S, balancedSubdivision, SubdivisionData.length] using hbound
 
 end FractionalDimension.CarrierGeometry

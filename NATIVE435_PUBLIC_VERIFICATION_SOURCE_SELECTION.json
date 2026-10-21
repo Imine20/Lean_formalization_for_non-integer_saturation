@@ -1,0 +1,116 @@
+{
+  "schema": "NATIVE435_PUBLIC_VERIFICATION_SOURCE_SELECTION_V1",
+  "Lean_version": "4.35.0",
+  "project_modules": 772,
+  "packets": {
+    "lean_audit": {
+      "path": "verification/native435/lean_audit/FROZEN_NATIVE435_AUDIT_LEAN_SOURCE_PACKET002.json",
+      "bytes": 5444,
+      "sha256": "9a1089f086f3165937f000332dd7fa1c4274d00d4fc7a9109127a651b49bd97a",
+      "schema": "NATIVE435_AUDIT_LEAN_PORT_SOURCE_PACKET001",
+      "payload_base": "verification/native435/lean_audit"
+    },
+    "lake_producer": {
+      "path": "verification/native435/lake_producer/FROZEN_PUBLIC772_LAKE435_PRODUCER_SOURCE_PACKET003.json",
+      "bytes": 2197,
+      "sha256": "5e1bc6830394bae76b193bd5758334ae6c20f18e5fbadb7c33be9b511b9e657d",
+      "schema": "FROZEN_PUBLIC772_LAKE435_PRODUCER_SOURCE_PACKET_V3",
+      "payload_base": "verification/native435/lake_producer"
+    },
+    "strong_driver": {
+      "path": "verification/native435/strong_driver/FROZEN_NATIVE435_STRONG_AUDIT_DRIVER_SOURCE_PACKET006.json",
+      "bytes": 3149,
+      "sha256": "d927fee9eb4a750af5881b54d88c97b6595ec2a7e361f86d481df5631ae4b21e",
+      "schema": "FROZEN_NATIVE435_STRONG_AUDIT_DRIVER_SOURCE_PACKET_V6",
+      "payload_base": "verification/native435/strong_driver"
+    }
+  },
+  "strong_driver_packet_inputs": [
+    "lean_audit",
+    "lake_producer"
+  ],
+  "repository_pins": {
+    "README.md": {
+      "bytes": 14258,
+      "sha256": "ee234619477e4c34a19a289f73b8cb97f801f600623a471f020c4c72b705cacf"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 685057,
+      "sha256": "cb9403a0e0d062ac8e379b9dcba48c57e66b20ca0b44602986a96fa73f966f1e"
+    },
+    "dependency-lock.json": {
+      "bytes": 3046,
+      "sha256": "0260db7f2c0f7a55d7322dcf958831028f214b41fa00bc724d74f9ddaf655330"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "lakefile.lean": {
+      "bytes": 37877,
+      "sha256": "1bb8b538309c82386b4722318c1786de88b25a9390d308da61d7b13ad6bba762"
+    },
+    "lake-manifest.json": {
+      "bytes": 3571,
+      "sha256": "afd3283d03f91d8e9e57cc3fd41e53b58e6baa6feac39a398c2233e459e43682"
+    },
+    "scripts/verify_source_manifest.py": {
+      "bytes": 14016,
+      "sha256": "ff4d8cff39d4aeb25c01cc79b8f6d2ecd944c662c8509b67b11b04ea9998ae29"
+    },
+    ".github/workflows/source-integrity.yml": {
+      "bytes": 759,
+      "sha256": "f687d5e2cb7bd39bf3af7029712bfb111ee33bea3047cb2d4bd39b68442df40c"
+    },
+    "scripts/run_phase_v5.py": {
+      "bytes": 15351,
+      "sha256": "e481d853d6f88b66a942f4304ba911e26fa0198f700a2f77a855b1c54325c9d1"
+    },
+    "verification/native435/PROJECT_HEADERS.json": {
+      "bytes": 512491,
+      "sha256": "e9aa9af8917531b4c873ed7c2c4f14346cf282916df51f6d7f805ef3aec0e1be"
+    },
+    "scripts/native435/bootstrap_source435.py": {
+      "bytes": 9878,
+      "sha256": "875de8f8afe4c25f736c7dcfcbf70d402f525ab39feb777574c2e2be7585c711"
+    },
+    "scripts/native435/NATIVE435_DEPENDENCY_PIN_PLAN.json": {
+      "bytes": 5507,
+      "sha256": "7fef0f57d88d493a1f69f441fb5a2847cba89d6d6701d85454ae87fe4c51e1d3"
+    },
+    "scripts/native435/OFFICIAL435_RUNTIME_MEMBER_EXPECTATIONS.json": {
+      "bytes": 6548,
+      "sha256": "5d2b564818b45e0946ecc866a7ef5e409b8391755967448a0fc5c9d858d859d3"
+    },
+    "scripts/native435/portable_setup_common435.py": {
+      "bytes": 8898,
+      "sha256": "7342de942161bf3f7a553568f0566bb8a018f754876b7fc855b7e09a54f14fb6"
+    },
+    "scripts/native435/prepare_dependencies435.py": {
+      "bytes": 13744,
+      "sha256": "d690ae496a77fd57530076dac3914366b5088fea58d8541f6c0725011297dc44"
+    }
+  },
+  "role_sources": {
+    "lake_producer": "verification/native435/lake_producer/build_public_lake435_v3.py",
+    "strong_driver": "verification/native435/strong_driver/strong_audit435.py",
+    "lean_modules": {
+      "Native435ScopeContract": "verification/native435/lean_audit/ported_sources002/Native435ScopeContract.lean",
+      "RawOLeanReconciliation": "verification/native435/lean_audit/ported_sources002/RawOLeanReconciliation.lean",
+      "RawOLeanClosure": "verification/native435/lean_audit/ported_sources002/RawOLeanClosure.lean",
+      "OfficialReplayModuleBatches": "verification/native435/lean_audit/ported_sources002/OfficialReplayModuleBatches.lean",
+      "ReplayControlsAndAxioms753": "verification/native435/lean_audit/ported_sources002/ReplayControlsAndAxioms753.lean",
+      "ProjectionReferenceV2": "verification/native435/lean_audit/ported_sources002/ProjectionReferenceV2.lean",
+      "ImportedRawReachableV2": "verification/native435/lean_audit/ported_sources002/ImportedRawReachableV2.lean",
+      "Std3Containment": "verification/native435/lean_audit/ported_sources002/Std3Containment.lean",
+      "SingleEnvironmentRaw": "verification/native435/lean_audit/ported_sources002/SingleEnvironmentRaw.lean",
+      "CanonicalCompleteWitness": "verification/native435/lean_audit/ported_sources002/CanonicalCompleteWitness.lean",
+      "SingleEnvironmentContext": "verification/native435/lean_audit/ported_sources002/SingleEnvironmentContext.lean",
+      "PortableOwnerKernel": "verification/native435/lean_audit/ported_sources002/PortableOwnerKernel.lean",
+      "Operator30PartsProbe": "verification/native435/lean_audit/ported_sources002/Operator30PartsProbe.lean",
+      "FullImportedBody": "verification/native435/lean_audit/ported_sources002/FullImportedBody.lean",
+      "Native435Discover": "verification/native435/lean_audit/ported_sources002/Native435Discover.lean"
+    }
+  },
+  "qualification_note": "Actual staged Source bytes only; no build, proof, semantic, CI or publication verdict is created by staging."
+}

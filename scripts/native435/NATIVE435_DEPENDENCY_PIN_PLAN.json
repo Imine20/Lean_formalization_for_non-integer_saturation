@@ -1,0 +1,140 @@
+{
+  "schema": "LEAN435_MATHLIB_EXACT_PRIMARY_SOURCE_PIN_PLAN_V1",
+  "UTC": "2026-10-19T18:54:29Z",
+  "Source_only": true,
+  "actual_clone_or_build_acceptance": false,
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "primary_ref_url": "https://api.github.com/repos/leanprover/lean4/git/ref/tags/v4.35.0"
+  },
+  "mathlib": {
+    "tag": "v4.35.0",
+    "url": "https://github.com/leanprover-community/mathlib4",
+    "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "configFile": "lakefile.lean",
+    "manifestFile": "lake-manifest.json",
+    "release": {
+      "url": "https://github.com/leanprover-community/mathlib4/releases/tag/v4.35.0",
+      "tag": "v4.35.0",
+      "published_at": "2026-10-13T15:11:23Z"
+    },
+    "commit": {
+      "url": "https://github.com/leanprover-community/mathlib4/commit/56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "message": "chore: bump toolchain to v4.35.0 (#44806)\n\n\n\nCo-authored-by: Joscha <joscha@plugh.de>",
+      "date": "2026-10-13T13:08:46Z"
+    }
+  },
+  "upstream_manifest_version": "1.3.0",
+  "upstream_packages_directory": ".lake/packages",
+  "fixedToolchain": true,
+  "dependencies": [
+    {
+      "url": "https://github.com/leanprover-community/plausible",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "name": "plausible",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "name": "LeanSearchClient",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/import-graph",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "name": "importGraph",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "name": "proofwidgets",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": false,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "url": "https://github.com/leanprover-community/aesop",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+      "name": "aesop",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "master",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/quote4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "name": "Qq",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "master",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/batteries",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "name": "batteries",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover/lean4-cli",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "name": "Cli",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "v4.35.0",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "total_git_packages_including_mathlib": 9,
+  "recommended_initial_mathlib_patch_set": [],
+  "patch_set_status": "Recommendation for initial native migration only. Fresh native compilation and strong audits remain required; no dependency build has been accepted.",
+  "critical_setup_notes": [
+    "Use this exact mathlib tag commit and all eight manifest-selected commits rather than master or old4.24 pins.",
+    "Preserve complete upstream4.35 sources and module-system visibility declarations; never copy the old full NNRat/Defs or CircleAddChar replacement over4.35.",
+    "Mathlib's package requiresModuleSystem=true and fixedToolchain=true. Its post_update invokes cache get unless MATHLIB_NO_CACHE_ON_UPDATE=1. Avoid uncontrolled lake update; preserve exact dependency-lock membership and the chosen fresh-build contract.",
+    "ProofWidgets commit and its UI build inputs changed. The prior4.24 JS20 resource lock and genuine UI trace receipt do not qualify the new version. The new widgetJsAll/errorOnBuild gate remains real.",
+    "Accepted4.24 objects, old W5761/8963, old compiler/runtime and old native receipts are historical baselines and must not be loaded as new4.35 native project/dependency evidence."
+  ]
+}

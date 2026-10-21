@@ -15,6 +15,7 @@ lemma normalizedSeed_weight_integrable {R : ℝ} (hR : 0 < R) (z : ℍ)
   apply hi.mono' (((smoothSeed_continuous R z).div_const _).mul hf).aestronglyMeasurable
   apply Filter.Eventually.of_forall
   intro w
+  change ‖(smoothSeed R z w / (∫ v, smoothSeed R z v ∂halfPlaneArea)) * f w‖ ≤ _
   rw [norm_mul, Real.norm_eq_abs,
     abs_of_nonneg (div_nonneg (smoothSeed_nonneg R z w) (seed_mass_pos hR z).le)]
   change smoothSeed R z w / _ * ‖f w‖ ≤ _

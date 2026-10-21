@@ -82,7 +82,8 @@ noncomputable def router {b m : ℕ} (S T : PrefixPermutation b m)
       (if i.val < k then S.perm (T.perm x) i else S.perm x i)
       else if i.val < k then T.perm x i else x i := by
   classical
-  simp only [router, hybridEquiv, Equiv.ofBijective_apply, hybrid, routerChoice]
+  change hybrid (routerChoice S T h k) x i = _
+  simp only [hybrid, routerChoice]
   split_ifs <;> rfl
 
 /-- Moving to the next horizontal stage changes only that licensed digit. -/

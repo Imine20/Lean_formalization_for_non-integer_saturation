@@ -121,7 +121,7 @@ theorem actual_original_compact_head (Y : ℝ) :
           apply Finset.sum_le_sum
           intro q _
           rw [ENNReal.ofReal_mul (patchDensityBound_nonneg N q)]
-          exact mul_le_mul_left' (ENNReal.ofReal_le_ofReal (hterm q)) _
+          exact mul_le_mul_right (ENNReal.ofReal_le_ofReal (hterm q)) _
         _ = ENNReal.ofReal (D * ‖B u‖^2) := by
           have hsum := ENNReal.ofReal_sum_of_nonneg (s := Finset.univ)
             (f := fun q : s => patchDensityBound N q * ‖B u‖^2)

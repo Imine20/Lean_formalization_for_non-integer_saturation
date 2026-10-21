@@ -8,15 +8,17 @@ abbrev FaceOccurrence (C : TannerSquares X Q Z F) (q : Q) :=
 
 theorem qCorner_x_incidence (C : TannerSquares X Q Z F) (f : F) (s : Fin 2) :
     C.HX (C.x f) (qCorner C f s)=1 := by
-  fin_cases s
-  · simpa only [qCorner,ite_true] using C.xq0 f
-  · simpa [qCorner] using C.xq1 f
+  unfold qCorner
+  split_ifs
+  · exact C.xq0 f
+  · exact C.xq1 f
 
 theorem qCorner_z_incidence (C : TannerSquares X Q Z F) (f : F) (s : Fin 2) :
     C.HZ (C.z f) (qCorner C f s)=1 := by
-  fin_cases s
-  · simpa only [qCorner,ite_true] using C.zq0 f
-  · simpa [qCorner] using C.zq1 f
+  unfold qCorner
+  split_ifs
+  · exact C.zq0 f
+  · exact C.zq1 f
 
 /-- Unique original path coverage makes the actual face/corner occurrence
 inject into its original X and Z check pair. -/

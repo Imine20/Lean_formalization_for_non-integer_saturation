@@ -72,7 +72,7 @@ theorem exists_actual_pointwise_energy_constant (Y : ℝ) (hY : 4 ≤ Y) :
     _ ≤ 2 * Complex.normSq (ratioGradientY Y z) * (∑ x, (f x) ^ 2) +
         2 * ((4 : ℝ) ^ S.card * D ^ 2 * ((S.card : ℝ) * (4 : ℝ) ^ K) *
           rawEnergy (reducedList (n + 1)) f) := by
-      exact add_le_add_left (mul_le_mul_of_nonneg_left hw (by norm_num)) _
+      exact add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hw (by norm_num : (0 : ℝ) ≤ 2))
     _ = _ := by ring
 
 end

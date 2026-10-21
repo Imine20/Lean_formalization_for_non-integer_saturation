@@ -2,6 +2,8 @@ import FractionalDimension.SphereUpperBound
 
 namespace FractionalDimension.CarrierGeometry
 
+attribute [local instance] Classical.propDecidable
+
 /-- Counting a grid window by its relative quotient, independently of the
 root's location and the global side length. -/
 theorem gridWindow_card_le (s q r M : ℕ) (hq : 0 < q) (hr : r ≤ M*q) :

@@ -36,7 +36,7 @@ theorem scalar_difference_lintegral (N : ℕ) [NeZero N] (f g : compactSmoothSpa
   have hg : MemLp (g : PrincipalSurface N → ℝ) 2 (principalBundleMeasure N) :=
     (smoothScalar_continuous N g g.property.1).memLp_of_hasCompactSupport g.property.2
   have hi : Integrable (fun x => ‖f.val x - g.val x‖ ^ 2) (principalBundleMeasure N) :=
-    (memLp_two_iff_integrable_sq_norm (hf.sub hg).1).mp (hf.sub hg)
+    (memLp_two_iff_integrable_sq_norm (hf.sub hg).aestronglyMeasurable).mp (hf.sub hg)
   have he : ‖scalarOperator N f - scalarOperator N g‖ ^ 2 =
       ∫ x, ‖f.val x - g.val x‖ ^ 2 ∂principalBundleMeasure N := by
     rw [← real_inner_self_eq_norm_sq, L2.inner_def]
@@ -71,10 +71,10 @@ theorem scalar_chart_lintegral_tendsto_zero (N : ℕ) [NeZero N] (hN : 3 ≤ N)
       atTop (𝓝 0) := by
     have hr : Tendsto (fun j => ‖scalarOperator N (f j)‖ ^ 2) atTop (𝓝 (0 : ℝ)) := by
       simpa using hf.norm.pow 2
-    simpa only [ENNReal.ofReal_zero, Function.comp_apply] using
+    simpa only [ENNReal.ofReal_zero, Function.comp_def] using
       (ENNReal.continuous_ofReal.tendsto 0).comp hr
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
-    (fun _ => zero_le _) hbound
+    (fun _ => zero_le) hbound
 
 /-- Every element of the actual L² core has its derived smooth compact
 representative, with exact equality of scalar L² classes. -/

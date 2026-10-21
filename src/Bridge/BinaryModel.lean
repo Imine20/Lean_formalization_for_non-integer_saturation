@@ -74,6 +74,7 @@ theorem correctable_iff_pauli_scalar (R : Finset (Fin n)) :
 theorem matrix_physicalDimension : Module.finrank ℂ (rowCode HX HZ) =
     2 ^ (n - Module.finrank F2 (CSSDistance.rowSpace HZ) -
       Module.finrank F2 (CSSDistance.rowSpace HX)) := by
-  rw [rowCode_eq_cosetCode]
-  exact physicalDimension_pow _ _ (matrix_orthogonality HX HZ orth)
+  have he := rowCode_eq_cosetCode (fun i j => HX i j) (fun i j => HZ i j)
+  have hd := physicalDimension_pow _ _ (matrix_orthogonality HX HZ orth)
+  exact (congrArg (fun W : Submodule ℂ (Hilbert n) => Module.finrank ℂ W) he).trans hd
 end CSSHilbert

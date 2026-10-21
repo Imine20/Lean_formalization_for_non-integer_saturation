@@ -1,5 +1,7 @@
 import FractionalDimension.BalancedSuffixCounting
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace FractionalDimension.CarrierGeometry
 
 /-- Explicit constants depending only on the fixed subdivision and exponent data. -/
@@ -63,7 +65,7 @@ theorem balanced_large_sphere_bounds {H : Type*} [Fintype H] {b : ℕ}
   have huppR : (Fintype.card {d : Cell H S.length // (cellGraph S.ratios encode).dist c d = r} : ℝ) ≤
       ((b^(2*(2*(128*max lo hi)+3)) * (2^(2*(128*max lo hi)+3)*12) *
         (2^(2*(128*max lo hi)+3)*12) * 6 : ℕ) : ℝ) * r * (b:ℝ)^(m-k) := by
-    exact_mod_cast (by simpa only [S, balancedSubdivision, hlen] using hupp)
+    exact_mod_cast (by simpa only [← Nat.card_eq_fintype_card, S, balancedSubdivision, hlen] using hupp)
   have hp : (r:ℝ)^(alpha+1) = (r:ℝ)^alpha * r := by
     rw [Real.rpow_add (by positivity : (0:ℝ) < r), Real.rpow_one]
   constructor

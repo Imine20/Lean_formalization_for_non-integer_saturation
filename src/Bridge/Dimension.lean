@@ -8,9 +8,22 @@ noncomputable def pairing (n : ℕ) : LinearMap.BilinForm (ZMod 2) (Bits n) wher
   toFun a :=
     { toFun := dot a
       map_add' := dot_add_right a
-      map_smul' := by intro c b; fin_cases c <;> simp [dot] }
+      map_smul' := by
+        intro c b
+        fin_cases c
+        · change dot a ((0 : ZMod 2) • b) = (0 : ZMod 2) * dot a b
+          simp [dot]
+        · change dot a ((1 : ZMod 2) • b) = (1 : ZMod 2) * dot a b
+          simp }
   map_add' a b := by apply LinearMap.ext; intro c; exact dot_add_left a b c
-  map_smul' c a := by fin_cases c <;> apply LinearMap.ext <;> intro b <;> simp [dot]
+  map_smul' c a := by
+    apply LinearMap.ext
+    intro b
+    fin_cases c
+    · change dot ((0 : ZMod 2) • a) b = (0 : ZMod 2) * dot a b
+      simp [dot]
+    · change dot ((1 : ZMod 2) • a) b = (1 : ZMod 2) * dot a b
+      simp
 
 theorem pairing_refl (n) : (pairing n).IsRefl := by
   intro a b h
@@ -22,7 +35,13 @@ theorem dot_separates {n} (a : Bits n) (h : ∀ b, dot a b = 0) : a=0 := by
   simpa [dot, Pi.single_apply] using hi
 
 theorem pairing_nondegenerate (n) : (pairing n).Nondegenerate := by
-  intro a ha; exact dot_separates a ha
+  constructor
+  · intro a ha
+    exact dot_separates a ha
+  · intro a ha
+    apply dot_separates a
+    intro b
+    exact (dot_comm a b).trans (ha b)
 
 theorem perp_eq_orthogonal {n} (C : Submodule (ZMod 2) (Bits n)) :
     perp C = (pairing n).orthogonal C := by rfl
@@ -32,8 +51,9 @@ theorem perp_perp {n} (C : Submodule (ZMod 2) (Bits n)) : perp (perp C) = C :=
 
 theorem finrank_perp {n} (C : Submodule (ZMod 2) (Bits n)) :
     Module.finrank (ZMod 2) (perp C) = n - Module.finrank (ZMod 2) C := by
-  have hh := LinearMap.BilinForm.finrank_orthogonal (pairing_nondegenerate n) (pairing_refl n) C
-  simpa [← perp_eq_orthogonal, Module.finrank_pi] using hh
+  rw [perp_eq_orthogonal]
+  have hh := LinearMap.BilinForm.finrank_orthogonal (pairing_nondegenerate n) C
+  simpa [Module.finrank_pi] using hh
 
 theorem physicalDimension_pow {n} (CX CZ : Submodule (ZMod 2) (Bits n))
     (h : CX ≤ perp CZ) :

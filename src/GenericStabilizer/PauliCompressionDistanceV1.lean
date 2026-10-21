@@ -15,7 +15,15 @@ noncomputable section
 variable {n : ℕ}
 
 private theorem sign_neg_of_ne (a b : F2) (h : a ≠ b) : sign a = -sign b := by
-  fin_cases a <;> fin_cases b <;> norm_num [sign] at *
+  have hcases (x : F2) : x = 0 ∨ x = 1 := by
+    fin_cases x
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+  rcases hcases a with rfl | rfl <;> rcases hcases b with rfl | rfl
+  · exact False.elim (h rfl)
+  · simp only [sign_zero, sign_one, neg_neg]
+  · simp only [sign_zero, sign_one]
+  · exact False.elim (h rfl)
 
 /-- Literal mixed-XZ commutation, without choosing an unsigned stabilizer. -/
 theorem P_commute_of_symplectic_zero (p q : Pauli n)

@@ -63,7 +63,9 @@ noncomputable local instance : DecidableEq K := Classical.decEq K
 
 /-- The binary field has no nonzero value other than one. -/
 theorem binary_eq_one {a : F2} (ha : a ≠ 0) : a = 1 := by
-  fin_cases a <;> simp_all
+  fin_cases a
+  · exact (ha rfl).elim
+  · rfl
 
 /-- Binary vectors correspond exactly to their supports. -/
 noncomputable def supportEquiv : (K → F2) ≃ Finset K := by
@@ -182,7 +184,7 @@ variable {K : Type*} [Fintype K]
 theorem binaryDual_finrank (C : Submodule F2 (K → F2)) :
     Module.finrank F2 (binaryDual C) = Fintype.card K - Module.finrank F2 C := by
   change Module.finrank F2 ((dotBilin (K := K)).orthogonal C) = _
-  rw [LinearMap.BilinForm.finrank_orthogonal dotBilin_nondegenerate dotBilin_isRefl]
+  rw [LinearMap.BilinForm.finrank_orthogonal dotBilin_nondegenerate]
   simp
 
 /-- Duality preserves exact uniform counting, with no independence assertion. -/

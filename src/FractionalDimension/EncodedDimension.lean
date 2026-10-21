@@ -15,7 +15,7 @@ theorem stabilizer_finrank_le {n : ℕ} (C : BinaryStabilizer n) :
     rw [C.centralizer_eq_orthogonal]
     exact (LinearMap.BilinForm.finrank_orthogonal
       (B:=symplecticBilin n) (symplecticBilin_nondegenerate n)
-      (symplecticBilin_isRefl n) C.stabilizer).trans (by rw [SeedRank.pauli_finrank])
+      C.stabilizer).trans (by rw [SeedRank.pauli_finrank])
   have hle : Module.finrank F2 C.stabilizer≤Module.finrank F2 C.centralizer :=
     Submodule.finrank_mono C.stabilizer_le_centralizer
   have hambient : Module.finrank F2 C.stabilizer≤2*n := by
@@ -53,10 +53,10 @@ theorem encodedQubits_pos_iff_hasLogical {n : ℕ} (C : BinaryStabilizer n) :
       have hsum := C.encodedQubits_add_rank
       omega
     have hc : Module.finrank F2 C.centralizer=n := by
-      rw [C.centralizer_eq_orthogonal]
+      rw [C.centralizer_eq_orthogonal, symplecticOrthogonal]
       have h := LinearMap.BilinForm.finrank_orthogonal
         (B:=symplecticBilin n) (symplecticBilin_nondegenerate n)
-        (symplecticBilin_isRefl n) C.stabilizer
+        C.stabilizer
       simpa only [SeedRank.pauli_finrank,hr,Nat.mul_sub_left_distrib,Nat.mul_one,
         show 2*n-n=n by omega] using h
     have heq : C.stabilizer=C.centralizer :=

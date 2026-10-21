@@ -1,6 +1,8 @@
 import FractionalDimension.CarrierDigitRouting
 import FractionalDimension.CarrierConfinement
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Actual fine-prefix fibers and their graph diameter
 

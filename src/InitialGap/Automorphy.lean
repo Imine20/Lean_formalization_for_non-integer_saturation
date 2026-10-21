@@ -14,9 +14,11 @@ def lower (N : ℕ) : Matrix.SpecialLinearGroup (Fin 2) ℤ :=
   ⟨!![1, 0; (N : ℤ), 1], by simp⟩
 
 theorem upper_mem (N : ℕ) : upper N ∈ CongruenceSubgroup.Gamma N := by
-  simp [CongruenceSubgroup.Gamma_mem, upper]
+  apply CongruenceSubgroup.Gamma_mem.mpr
+  simp [upper]
 theorem lower_mem (N : ℕ) : lower N ∈ CongruenceSubgroup.Gamma N := by
-  simp [CongruenceSubgroup.Gamma_mem, lower]
+  apply CongruenceSubgroup.Gamma_mem.mpr
+  simp [lower]
 
 theorem upper_action (N : ℕ) (z : ℍ) :
     ((upper N • z : ℍ) : ℂ) = (z : ℂ) + N := by
@@ -106,7 +108,7 @@ is silently promoted to an exact function. -/
 theorem continuous_horizontal (U : ℍ → ℂ) (hc : Continuous U)
     (y : ℝ) (hy : 0 < y) : Continuous (fun x => U (point x y hy)) := by
   apply hc.comp
-  apply Continuous.subtype_mk
+  apply UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
   change Continuous (fun x : ℝ => (⟨x,y⟩ : ℂ))
   convert Complex.continuous_ofReal.add (continuous_const : Continuous (fun _ : ℝ => (y : ℂ) * Complex.I)) using 1
   funext x

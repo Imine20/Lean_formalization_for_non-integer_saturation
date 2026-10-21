@@ -13,8 +13,10 @@ def perp {n} (C : Submodule (ZMod 2) (Bits n)) : Submodule (ZMod 2) (Bits n) whe
   smul_mem' := by
     intro c x hx b hb
     fin_cases c
-    · simp [dot]
-    · simpa using hx b hb
+    · change dot b ((0 : ZMod 2) • x) = 0
+      simp [dot]
+    · change dot b ((1 : ZMod 2) • x) = 0
+      simpa only [one_smul] using hx b hb
 
 /-- The genuine common +1 eigenspace of all supplied original rows. -/
 def rowCode {n} {ι κ : Type*} (hx : ι → Bits n) (hz : κ → Bits n) :
@@ -42,8 +44,11 @@ def xInvariant {n} (f : Hilbert n) : Submodule (ZMod 2) (Bits n) where
   smul_mem' := by
     intro c a ha
     fin_cases c
-    · simp
-    · simpa using ha
+    · change X ((0 : ZMod 2) • a) f = f
+      simp
+    · change X ((1 : ZMod 2) • a) f = f
+      change X a f = f at ha
+      simpa only [one_smul] using ha
 
 def zInvariant {n} (f : Hilbert n) : Submodule (ZMod 2) (Bits n) where
   carrier := {b | Z b f = f}
@@ -55,8 +60,11 @@ def zInvariant {n} (f : Hilbert n) : Submodule (ZMod 2) (Bits n) where
   smul_mem' := by
     intro c b hb
     fin_cases c
-    · simp
-    · simpa using hb
+    · change Z ((0 : ZMod 2) • b) f = f
+      simp
+    · change Z ((1 : ZMod 2) • b) f = f
+      change Z b f = f at hb
+      simpa only [one_smul] using hb
 
 theorem fixed_span_iff {n} {ι κ : Type*} (hx : ι → Bits n) (hz : κ → Bits n)
     (f : Hilbert n) : f ∈ rowCode hx hz ↔

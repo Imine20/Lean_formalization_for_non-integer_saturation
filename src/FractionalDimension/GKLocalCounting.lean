@@ -85,7 +85,8 @@ theorem exists_subspace_dim (V : Submodule F2 (K → F2)) (k : ℕ)
     rintro x ⟨i, rfl⟩
     exact (v i).property
   · have hi := hv.map' V.subtype V.ker_subtype
-    simpa [W, Function.comp_def] using finrank_span_eq_card hi
+    change Module.finrank F2 (Submodule.span F2 (Set.range (fun i : Fin k => (v i).val))) = k
+    exact (finrank_span_eq_card hi).trans (Fintype.card_fin k)
 
 /-- Fixed-dimensional subspaces inside an actual binary subspace. -/
 noncomputable def subspacesWithin (V : Submodule F2 (K → F2)) (k : ℕ) :

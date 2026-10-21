@@ -74,7 +74,7 @@ theorem mem_coarseFloorGrid_of_floor_eq (e : H ≃ DigitWord b js.length) (h : H
   refine Quotient.inductionOn v ?_
   rintro ⟨g,A,B⟩ hf
   have hf' : carrierVertexMk e g (floorFin A) (floorFin B)=carrierVertexMk e h X Y := by
-    simpa only [floorVertex_mk] using hf
+    exact (floorVertex_mk e g A B).symm.trans hf
   obtain ⟨hA,hB,hs⟩ := (carrierVertexMk_eq_iff e g h (floorFin A) (floorFin B) X Y).mp hf'
   have hs' : SheetCompatible js e h g X.val Y.val := by
     apply sheetCompatible_symm

@@ -25,9 +25,10 @@ lemma smoothSeed_hasCompactSupport {R : ℝ} (hR : 0 < R) (z : ℍ) :
 
 lemma normalizedSeed_hasCompactSupport {R : ℝ} (hR : 0 < R) (z : ℍ) :
     HasCompactSupport (normalizedSeed R z) := by
-  simpa only [normalizedSeed, div_eq_mul_inv, Pi.mul_apply] using
-    (smoothSeed_hasCompactSupport hR z).mul_right
-      (f' := fun _ => (∫ w, smoothSeed R z w ∂halfPlaneArea)⁻¹)
+  convert (smoothSeed_hasCompactSupport hR z).mul_right
+    (f' := fun _ => (∫ w, smoothSeed R z w ∂halfPlaneArea)⁻¹) using 1
+  ext w
+  simp only [normalizedSeed, Pi.mul_apply, div_eq_mul_inv]
 
 /-- Local finiteness follows from actual compact transporters, including the center. -/
 lemma normalizedSeed_gamma_locallyFinite (N : ℕ) {R : ℝ} (hR : 0 < R) (z : ℍ) :

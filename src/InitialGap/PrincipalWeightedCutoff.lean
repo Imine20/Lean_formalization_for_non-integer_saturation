@@ -13,17 +13,17 @@ lemma areaWeight_measurable : Measurable areaWeight := by
   fun_prop
 
 lemma ofComplex_measurable : Measurable (UpperHalfPlane.ofComplex : ℂ → ℍ) := by
-  apply measurable_of_restrict_of_restrict_compl
+  apply measurable_of_restrict_of_restrict_compl (s := {w : ℂ | 0 < w.im})
     (isOpen_lt continuous_const Complex.continuous_im).measurableSet
-  · have he : ({w : ℂ | 0 < w.im}).restrict UpperHalfPlane.ofComplex =
+  · have he : ({w : ℂ | 0 < w.im}).domRestrict UpperHalfPlane.ofComplex =
         (fun w => (⟨w.val, w.property⟩ : ℍ)) := by
       funext w
       exact UpperHalfPlane.ofComplex_apply_of_im_pos w.property
     rw [he]
     have hc : Continuous (fun w : {w : ℂ | 0 < w.im} => (⟨w.val, w.property⟩ : ℍ)) :=
-      continuous_subtype_val.subtype_mk _
+      continuous_subtype_val.upperHalfPlaneMk (fun w => w.property)
     exact @Continuous.measurable _ ℍ _ _ _ _ halfPlaneMeasurableSpace halfPlaneBorelSpace _ hc
-  · have he : ({w : ℂ | 0 < w.im}ᶜ).restrict UpperHalfPlane.ofComplex =
+  · have he : ({w : ℂ | 0 < w.im}ᶜ).domRestrict UpperHalfPlane.ofComplex =
         (fun _ => Classical.choice (inferInstance : Nonempty ℍ)) := by
       funext w
       exact UpperHalfPlane.ofComplex_apply_of_im_nonpos (le_of_not_gt w.property)
@@ -45,7 +45,9 @@ theorem chart_area_complex (N : ℕ) (hN : 3 ≤ N) (q : PrincipalSurface N) :
     constructor
     · rintro ⟨z, hz, rfl⟩
       rw [complexChart_target]
-      exact ⟨by simp [complexCoordinate_target], by simpa using hz⟩
+      refine ⟨?_, by simpa using hz⟩
+      rw [complexCoordinate_target]
+      exact ⟨z, rfl⟩
     · intro hw
       rw [complexChart_target] at hw
       exact ⟨complexCoordinate.symm w, hw.2, complexCoordinate_right_inv w hw.1⟩
@@ -151,7 +153,8 @@ theorem weighted_energy_le (N : ℕ) [NeZero N] (hN : 3 ≤ N)
         ∫⁻ x in (principalChart N hN q).source,
           ENNReal.ofReal (‖f x‖ ^ 2) ∂principalBundleMeasure N := by
       rw [chart_lintegral N hN q _ hf]
-    _ ≤ _ := mul_le_mul_left' (lintegral_mono' Measure.restrict_le_self le_rfl) _
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (lintegral_mono' Measure.restrict_le_self le_rfl) (by positivity)
 
 section Hilbert
 variable [InnerProductSpace ℝ E] [InnerProductSpace ℝ F]

@@ -17,12 +17,13 @@ def endpointOverlapGraph (q0 q1 : F → Q) : SimpleGraph F where
   Adj f g := f ≠ g ∧
     (q0 f = q0 g ∨ q0 f = q1 g ∨ q1 f = q0 g ∨ q1 f = q1 g)
   symm := by
+    constructor
     rintro f g ⟨hne, h | h | h | h⟩
     · exact ⟨hne.symm, Or.inl h.symm⟩
     · exact ⟨hne.symm, Or.inr (Or.inr (Or.inl h.symm))⟩
     · exact ⟨hne.symm, Or.inr (Or.inl h.symm)⟩
     · exact ⟨hne.symm, Or.inr (Or.inr (Or.inr h.symm))⟩
-  loopless := by intro f h; exact h.1 rfl
+  loopless := by constructor; intro f h; exact h.1 rfl
 
 /-- Sharing an actual endpoint gives a face-overlap walk, allowing equality. -/
 theorem endpointOverlapGraph_reachable_of_common (q0 q1 : F → Q)

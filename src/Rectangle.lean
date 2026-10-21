@@ -23,6 +23,8 @@ theorem rectangle_fiber_integrable (W a b : ℝ) (hW : 0 ≤ W) (hab : a ≤ b)
     exact hg.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
   have hj := hi.integral_prod_left
   have hk : IntegrableOn (fun x => ∫ y in a..b, g (x,y)) (Icc 0 W) volume := by
+    change Integrable (fun x => ∫ y in a..b, g (x,y))
+      (volume.restrict (Icc 0 W))
     simpa only [intervalIntegral.integral_of_le hab, ← integral_Icc_eq_integral_Ioc] using hj
   exact ((uIcc_of_le hW).symm ▸ hk).intervalIntegrable
 
@@ -47,7 +49,8 @@ theorem rectangle_cutoff_tail (W Y B : ℝ) (hW : 0 ≤ W) (hY : 0 < Y) (hB : 2*
       (fun z hz => pow_ne_zero _ (ne_of_gt (lt_of_lt_of_le hY hz.2.1)))
   have hma := hm.mono (prod_mono_right (Icc_subset_Icc_right hB))
   have hmt := hm.mono (prod_mono_right (Icc_subset_Icc_left hYY))
-  have he := hv.pow 2
+  have he : ContinuousOn (fun z => v z ^ 2) ((Icc 0 W) ×ˢ (Icc Y B)) :=
+    hv.pow 2
   have hei := rectangle_fiber_integrable W Y B hW hYB _ he
   have hmai := rectangle_fiber_integrable W Y (2*Y) hW hYY _ hma
   have hmti := rectangle_fiber_integrable W (2*Y) B hW hB _ hmt

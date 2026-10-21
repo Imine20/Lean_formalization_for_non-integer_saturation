@@ -47,7 +47,8 @@ theorem AxisPlan.restrict_length_le {L s x : ℕ} (A : AxisPlan L s x) (walls : 
     split_ifs with h h' h' <;> first | omega | exact False.elim (h' (hw h))
   unfold AxisPlan.length axisLength
   dsimp [AxisPlan.restrict]
-  omega
+  exact Nat.add_le_add
+    (Nat.add_le_add_left hlo (2 * (A.b - A.a) - coordinateGap x s)) hhi
 
 noncomputable def AxisPlan.coarseOnly {L s x : ℕ} (A : AxisPlan L s x) (js : List ℕ) (k : ℕ) :
     AxisPlan L s x :=

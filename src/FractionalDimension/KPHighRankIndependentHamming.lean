@@ -87,7 +87,9 @@ theorem highRankBad_scaled_le (n u v R t E C : ℕ)
     intro p hp
     obtain ⟨hp, M, hr, hw, hm⟩ := Finset.mem_filter.mp hp
     apply Finset.mem_biUnion.mpr
-    exact ⟨M, Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hw⟩, hr⟩,
+    have hM : M ∈ lowMatrices n t := by
+      simpa only [lowMatrices, Finset.mem_filter, Finset.mem_univ, true_and] using hw
+    exact ⟨M, Finset.mem_filter.mpr ⟨hM, hr⟩,
       Finset.mem_filter.mpr ⟨hp, hm⟩⟩
   calc
     _ ≤ (T.biUnion (fun M => matrixPairs u v M)).card * 2^E :=

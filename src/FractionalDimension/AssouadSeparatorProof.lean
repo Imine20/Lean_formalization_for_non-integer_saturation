@@ -179,7 +179,10 @@ theorem exists_separated_net {N : ℕ} (G : SimpleGraph (Fin N))
   let candidates := U.powerset.filter (fun Z => Separated G Z R)
   have hnonempty : candidates.Nonempty := by
     refine ⟨∅, ?_⟩
-    simp [candidates, Separated]
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_powerset.mpr (Finset.empty_subset U), ?_⟩
+    intro v hv
+    exact (Finset.notMem_empty v hv).elim
   obtain ⟨Z, hZ, hmax⟩ := candidates.exists_max_image Finset.card hnonempty
   have hsub : Z ⊆ U := Finset.mem_powerset.mp (Finset.mem_filter.mp hZ).1
   have hsep : Separated G Z R := (Finset.mem_filter.mp hZ).2

@@ -1,4 +1,5 @@
 import InitialGap.CanonicalCells
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 open MeasureTheory UpperHalfPlane
 open scoped ENNReal MatrixGroups
@@ -7,7 +8,8 @@ open AnalyticDensity20261016
 noncomputable section
 
 lemma complex_vertical_null (a : ℝ) : volume {z : ℂ | z.re = a} = 0 := by
-  have hm := Complex.volume_preserving_equiv_pi.measure_preimage
+  have hm := MeasureTheory.MeasurePreserving.measure_preimage
+    Complex.volume_preserving_equiv_pi
     (s := {f : Fin 2 → ℝ | f 0 = a})
     (isClosed_eq (continuous_apply 0) continuous_const).measurableSet.nullMeasurableSet
   have hz := Measure.pi_hyperplane (fun _ : Fin 2 => (volume : Measure ℝ)) 0 a
@@ -67,7 +69,13 @@ theorem modular_boundary_null : halfPlaneArea (ModularGroup.fd \ ModularGroup.fd
 
 lemma modular_fd_ae_interior : ∀ᵐ z ∂halfPlaneArea, z ∈ ModularGroup.fd ↔ z ∈ ModularGroup.fdo := by
   have hn : ∀ᵐ z ∂halfPlaneArea, z ∉ ModularGroup.fd \ ModularGroup.fdo := by
-    simpa only [ae_iff, not_not] using modular_boundary_null
+    rw [ae_iff]
+    have hs : {z : ℍ | ¬ z ∉ ModularGroup.fd \ ModularGroup.fdo} =
+        ModularGroup.fd \ ModularGroup.fdo := by
+      ext z
+      exact not_not
+    rw [hs]
+    exact modular_boundary_null
   filter_upwards [hn] with z hz
   constructor
   · intro h; by_contra h'; exact hz ⟨h,h'⟩

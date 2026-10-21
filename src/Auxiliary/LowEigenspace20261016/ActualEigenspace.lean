@@ -103,8 +103,9 @@ theorem weak_norm_bound (lam : ℝ) (hlam : 0 ≤ lam) (hlt : lam < 1/8)
 /-- Finite dimension of this actual low weak eigenspace, with no compactness premise. -/
 theorem actual_weakEigenspace_finiteDimensional (lam : ℝ) (hlam : 0 ≤ lam) (hlt : lam < 1/8) :
     FiniteDimensional ℝ (weakEigenspace N lam) :=
-  Auxiliary.CompactBoundedBelow20261016.finiteDimensional_of_compact_bound
-    ((compactHead N).comp (weakEigenspace N lam).subtypeL)
-    ((compactHead_compact N).comp_clm _) (eigenBound lam) (weak_norm_bound N lam hlam hlt)
+  Auxiliary.CompactBoundedBelow20261016.finiteDimensional_submodule_of_compact_bound
+    (compactHead N) (compactHead_compact N)
+    (weakEigenspace N lam) (weakEigenspace_isClosed N lam)
+    (eigenBound lam) (weak_norm_bound N lam hlam hlt)
 
 end Auxiliary.LowEigenspace20261016

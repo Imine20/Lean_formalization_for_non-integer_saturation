@@ -59,15 +59,13 @@ theorem sum_Icc_eq_sum_range_add_one (f : ℕ → ℝ) (t : ℕ) :
     simp only [Finset.mem_Icc]
     omega
   · intro i _ j _ heq
-    dsimp at heq
     omega
   · intro s hs
     simp only [Finset.mem_Icc] at hs
     refine ⟨s-1, ?_, ?_⟩
     · simp only [Finset.mem_range]
       omega
-    · dsimp
-      omega
+    · omega
   · intro i _
     rfl
 
@@ -175,12 +173,12 @@ theorem balls_of_sphere_power_bounds {n : ℕ} (G : SimpleGraph (Fin n))
       ((ball G q t).card : ℝ) =
           1 + ∑ s ∈ Finset.Icc 1 t, ((sphere G q s).card : ℝ) :=
         ball_card_real_eq_one_add_sum G hG q t
-      _ ≤ 1 + Cs * powerSum beta t := add_le_add_left hsumupper 1
+      _ ≤ 1 + Cs * powerSum beta t := add_le_add_right hsumupper 1
       _ ≤ 1 + Cs * (((2 : ℝ) ^ beta / beta) * (t : ℝ) ^ beta) :=
-        add_le_add_left hp 1
+        add_le_add_right hp 1
       _ = 1 + ((2 : ℝ) ^ beta * Cs / beta) * (t : ℝ) ^ beta := by ring
       _ ≤ (t : ℝ) ^ beta + ((2 : ℝ) ^ beta * Cs / beta) * (t : ℝ) ^ beta :=
-        add_le_add_right htone _
+        add_le_add_left htone _
       _ = (1 + (2 : ℝ) ^ beta * Cs / beta) * (t : ℝ) ^ beta := by ring
 
 end FractionalDimension.ShellsToBalls

@@ -102,7 +102,7 @@ theorem integral_affine_incidence_compatible (S : SubdivisionData) (ell : ℕ)
       (affine side S.length q.1.val q.2.val).1 := by omega
   have hy : 2*((affine side S.length q.1.val q.2.val).2/2) =
       (affine side S.length q.1.val q.2.val).2 := by omega
-  simpa only [hx,hy] using h
+  simpa only [hx,hy,affineDataCell] using h
 
 /-- A face-grid representative supplies an actual deduplicated physical
 matrix incidence, independently of its other incident faces. -/

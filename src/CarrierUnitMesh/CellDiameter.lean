@@ -1,6 +1,8 @@
 import FractionalDimension.SphereNormalForm
 import Mathlib.Combinatorics.SimpleGraph.Diam
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 The literal manuscript bound for the original licensed cell-intersection graph J.
 A full horizontal sweep changes every necessary digit, with vertical motion

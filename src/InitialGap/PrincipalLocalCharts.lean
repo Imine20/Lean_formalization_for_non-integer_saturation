@@ -16,7 +16,10 @@ theorem exists_disjoint_neighborhood (N : ℕ) (hN : 3 ≤ N) (x : ℍ) :
   obtain ⟨K,hK,hKnhds⟩ := exists_compact_mem_nhds x
   obtain ⟨V0,hV0K,hV0open,hxV0⟩ := mem_nhds_iff.mp hKnhds
   let bad : Set (CongruenceSubgroup.Gamma N) := {g | (g • ·) '' K ∩ K ≠ ∅}
-  have hfinite : bad.Finite := finite_disjoint_inter_image hK hK
+  have hfinite : bad.Finite := by
+    simpa only [bad, Set.nonempty_iff_ne_empty] using
+      (ProperlyDiscontinuousSMul.finite_disjoint_inter_image
+        (Γ := CongruenceSubgroup.Gamma N) hK hK)
   letI : Fintype bad := hfinite.fintype
   have hlocal (g : CongruenceSubgroup.Gamma N) :
       ∃ V : Set ℍ, IsOpen V ∧ x ∈ V ∧ (g ≠ 1 → Disjoint ((g • ·) '' V) V) := by

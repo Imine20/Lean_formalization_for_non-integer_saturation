@@ -81,8 +81,10 @@ def lastDescended (n : ℕ) (f : G (n+1) → ℝ) : G n → ℝ :=
   descended (lastReduction n) (lastReduction_surjective n) f
 
 theorem lastDescended_pullback (n : ℕ) (f : G (n+1) → ℝ) :
-    lastDescended n f ∘ lastReduction n = lastOld n f :=
-  descended_pullback (lastReduction n) (lastReduction_surjective n) f
+    lastDescended n f ∘ lastReduction n = lastOld n f := by
+  unfold lastDescended lastOld
+  convert descended_pullback (lastReduction n) (lastReduction_surjective n) f using 1 <;>
+    congr 1 <;> exact Subsingleton.elim _ _
 
 theorem last_parts_add (n : ℕ) (f : G (n+1) → ℝ) :
     lastOld n f+lastNew n f=f := by
@@ -159,7 +161,12 @@ theorem lastDescended_mean (n : ℕ) (f : G (n+1) → ℝ) :
   rw [hsum, card_quotient_kernel (lastReduction n) (lastReduction_surjective n)]
   simp only [Nat.cast_mul]
   rw [mul_comm (Fintype.card (G n) : ℝ)]
-  exact mul_div_mul_left _ _ (by exact_mod_cast Fintype.card_ne_zero)
+  refine mul_div_mul_left _ _ ?_
+  norm_cast
+  have hcard (inst : Fintype ↥((lastReduction n).ker)) :
+      @Fintype.card ↥((lastReduction n).ker) inst ≠ 0 :=
+    @Fintype.card_ne_zero ↥((lastReduction n).ker) inst ⟨1⟩
+  exact hcard _
 
 /-- Orthogonality also holds for the probability-normalized pairing. -/
 theorem last_parts_normalized_orthogonal (n : ℕ) (f : G (n+1) → ℝ) :
@@ -184,7 +191,9 @@ theorem poincare_of_prefix_and_last_new (M : ℕ) (g : ℝ)
       · intro f hf
         simpa only [last_reducedList_map] using ih f hf
       · intro f hf hav
-        exact hnew n (by omega) f hav
+        apply hnew n (by omega) f
+        unfold lastOld
+        convert hav using 1 <;> congr 1 <;> exact Subsingleton.elim _ _
 
 /-- Actual finite-prefix + new-tail reduction, with one positive constant chosen
 BEFORE all levels. The output constant is min(prefixGap,g), never a product of

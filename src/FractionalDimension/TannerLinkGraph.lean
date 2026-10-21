@@ -10,10 +10,12 @@ def xLinkGraph (C : TannerSquares X Q Z F) (x : X) :
   Adj a b := ∃ f, C.x f = x ∧
     (C.q0 f = a.val ∧ C.q1 f = b.val ∨ C.q1 f = a.val ∧ C.q0 f = b.val)
   symm := by
+    constructor
     rintro a b ⟨f, hx, h | h⟩
     · exact ⟨f, hx, Or.inr ⟨h.2, h.1⟩⟩
     · exact ⟨f, hx, Or.inl ⟨h.2, h.1⟩⟩
   loopless := by
+    constructor
     rintro a ⟨f, _, h | h⟩
     · exact C.q_ne f (h.1.trans h.2.symm)
     · exact C.q_ne f (h.2.trans h.1.symm)
@@ -23,10 +25,12 @@ def zLinkGraph (C : TannerSquares X Q Z F) (z : Z) :
   Adj a b := ∃ f, C.z f = z ∧
     (C.q0 f = a.val ∧ C.q1 f = b.val ∨ C.q1 f = a.val ∧ C.q0 f = b.val)
   symm := by
+    constructor
     rintro a b ⟨f, hz, h | h⟩
     · exact ⟨f, hz, Or.inr ⟨h.2, h.1⟩⟩
     · exact ⟨f, hz, Or.inl ⟨h.2, h.1⟩⟩
   loopless := by
+    constructor
     rintro a ⟨f, _, h | h⟩
     · exact C.q_ne f (h.1.trans h.2.symm)
     · exact C.q_ne f (h.2.trans h.1.symm)

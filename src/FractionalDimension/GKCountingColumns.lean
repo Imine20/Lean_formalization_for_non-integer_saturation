@@ -149,7 +149,7 @@ theorem counting_clustered_column_budget
       exact (lt_of_not_ge hn).le)
   have ht := global_ordinary_column_clustering a b invI invJ hi CA CB rho Delta la H hr hd ha
     w c r hc hw hsmall
-  exact hb.trans (add_le_add_right (mul_le_mul_of_nonneg_left ht (mul_nonneg hα hd.le)) _)
+  exact hb.trans (add_le_add_left (mul_le_mul_of_nonneg_left ht (mul_nonneg hα hd.le)) _)
 
 /-- Explicit numerical LZ coefficient, without a graph-simplicity assumption. -/
 theorem counting_clustering_coefficient (rho Delta la A : ℝ)

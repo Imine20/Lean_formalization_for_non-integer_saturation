@@ -79,7 +79,7 @@ theorem reciprocal_le_dyadic_pointwise {N : ℤ} (hN : 3≤N) (J : ℕ)
   have hsingle := Finset.single_le_sum
     (f:=fun k:ℕ => if x∈nonidentityBox N ((2:ℤ)^k) then 2/(2:ℝ)^k else 0)
     (s:=Finset.range (J+1)) (a:=j)
-    (fun k hk => by dsimp only; split_ifs <;> positivity) (Finset.mem_range.mpr (by omega))
+    (fun k hk => by split_ifs <;> positivity) (Finset.mem_range.mpr (by omega))
   simpa only [if_pos hjmem] using hsingle
 
 theorem reciprocalHeightMass_le_dyadic (N : ℤ) (hN : 3≤N) (J : ℕ) :

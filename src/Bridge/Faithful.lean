@@ -18,7 +18,15 @@ theorem actualStabilizer_unitary (CX CZ : Submodule (ZMod 2) (Bits n)) (h : CX �
 
 theorem sign_injective : Function.Injective sign := by
   intro s t h
-  fin_cases s <;> fin_cases t <;> norm_num [sign] at *
+  fin_cases s <;> fin_cases t
+  · rfl
+  · change sign (0 : ZMod 2) = sign (1 : ZMod 2) at h
+    rw [sign_zero, sign_one] at h
+    norm_num at h
+  · change sign (1 : ZMod 2) = sign (0 : ZMod 2) at h
+    rw [sign_one, sign_zero] at h
+    norm_num at h
+  · rfl
 
 /-- The canonical complex-operator representation is faithful on binary pairs. -/
 theorem P_injective (a b c d : Bits n) (h : P a b = P c d) : a=c ∧ b=d := by

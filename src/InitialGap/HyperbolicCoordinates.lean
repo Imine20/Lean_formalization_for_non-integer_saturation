@@ -1,5 +1,9 @@
 import InitialGap.HeightRigidity
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 noncomputable section
 namespace InitialGap
@@ -61,14 +65,23 @@ theorem height_deriv_y {c d x y : ℝ} (h : denominatorSq c d x y ≠ 0) :
   have hd := ((hasDerivAt_const y ((c*x+d)^2)).add
     (((hasDerivAt_id y).const_mul c).pow 2))
   convert (hasDerivAt_id y).div hd h using 1 <;>
-    dsimp [transformedHeight, tangentA, denominatorSq] at * <;> ring
+    first
+    | rfl
+    | (simp only [tangentA, denominatorSq, Pi.add_apply, Pi.mul_apply,
+        Pi.pow_apply, id_eq]
+       congr 1
+       ring)
 
 /-- Horizontal derivative of height, including its sign. -/
 theorem height_deriv_x {c d x y : ℝ} (h : denominatorSq c d x y ≠ 0) :
     HasDerivAt (fun t => transformedHeight c d t y) (-tangentB c d x y) x := by
   have hd := ((((hasDerivAt_id x).const_mul c).add_const d).pow 2).add_const ((c*y)^2)
   convert (hasDerivAt_const x y).div hd h using 1 <;>
-    dsimp [transformedHeight, tangentB, denominatorSq] at * <;> ring
+    first
+    | rfl
+    | (simp only [tangentB, denominatorSq, Pi.add_apply, Pi.mul_apply,
+        Pi.pow_apply, id_eq]
+       ring)
 /-- Horizontal derivatives complete the actual conformal Jacobian, using det=1. -/
 theorem horizontal_deriv_x {a b c d x y : ℝ} (had : a*d-b*c=1)
     (h : denominatorSq c d x y ≠ 0) :
@@ -76,18 +89,24 @@ theorem horizontal_deriv_x {a b c d x y : ℝ} (had : a*d-b*c=1)
   have hn := ((((hasDerivAt_id x).const_mul a).add_const b).mul
     (((hasDerivAt_id x).const_mul c).add_const d)).add_const (a*c*y^2)
   have hd := ((((hasDerivAt_id x).const_mul c).add_const d).pow 2).add_const ((c*y)^2)
-  convert hn.div hd h using 1
-  dsimp [horizontalImage, tangentA, denominatorSq] at *
-  congr 1
-  nlinarith [had]
+  convert hn.div hd h using 1 <;>
+    first
+    | rfl
+    | (simp only [tangentA, denominatorSq, Pi.add_apply, Pi.mul_apply,
+        Pi.pow_apply, id_eq]
+       congr 1
+       linear_combination -((c*x+d)^2 - (c*y)^2) * had)
 
 theorem horizontal_deriv_y {a b c d x y : ℝ} (had : a*d-b*c=1)
     (h : denominatorSq c d x y ≠ 0) :
     HasDerivAt (fun t => horizontalImage a b c d x t) (tangentB c d x y) y := by
   have hn := (((hasDerivAt_id y).pow 2).const_mul (a*c)).const_add ((a*x+b)*(c*x+d))
   have hd := (((hasDerivAt_id y).const_mul c).pow 2).const_add ((c*x+d)^2)
-  convert hn.div hd h using 1
-  dsimp [horizontalImage, tangentB, denominatorSq] at *
-  congr 1
-  linear_combination -(2*c*y*(c*x+d))*had
+  convert hn.div hd h using 1 <;>
+    first
+    | rfl
+    | (simp only [tangentB, denominatorSq, Pi.add_apply, Pi.mul_apply,
+        Pi.pow_apply, id_eq]
+       congr 1
+       linear_combination -(2*c*y*(c*x+d))*had)
 end InitialGap

@@ -90,7 +90,9 @@ theorem extract_embed : (extract (X := X) (Y := Y)).comp embed =
 theorem extract_norm : ‖extract (X := X) (Y := Y)‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
   intro v
-  simpa using extractLinear_norm_le v
+  change ‖extractLinear v‖ ≤ 1 * ‖v‖
+  rw [one_mul]
+  exact extractLinear_norm_le v
 
 end Normalization
 

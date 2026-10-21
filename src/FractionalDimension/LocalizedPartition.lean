@@ -457,7 +457,17 @@ theorem regionA_eq_blocks (d : I → Fin n → ℕ) (t : I → ℕ) :
     regionA d t = Finset.univ.biUnion (finiteABlock d t) := by
   classical
   ext v
-  simp [regionA, finiteABlock, ABlock]
+  constructor
+  · intro hv
+    have hv' : IsA d t v := (Finset.mem_filter.mp hv).2
+    apply Finset.mem_biUnion.mpr
+    refine ⟨plus d t v, Finset.mem_univ _, ?_⟩
+    apply Finset.mem_filter.mpr
+    exact ⟨Finset.mem_univ v, hv', rfl⟩
+  · intro hv
+    obtain ⟨f, _, hf⟩ := Finset.mem_biUnion.mp hv
+    apply Finset.mem_filter.mpr
+    exact ⟨Finset.mem_univ v, (Finset.mem_filter.mp hf).2.1⟩
 
 theorem regionA_correctable {C : BinaryStabilizer n} (P : GeneratingPresentation C)
     (x : I → Fin n) (t : I → ℕ) (hG : P.graph.Connected)
@@ -495,7 +505,17 @@ theorem regionB_eq_blocks (d : I → Fin n → ℕ) (t : I → ℕ) :
     regionB d t = Finset.univ.biUnion (finiteBBlock d t) := by
   classical
   ext v
-  simp [regionB, finiteBBlock, BBlock]
+  constructor
+  · intro hv
+    have hv' : IsB d t v := (Finset.mem_filter.mp hv).2
+    apply Finset.mem_biUnion.mpr
+    refine ⟨completed d t v, Finset.mem_univ _, ?_⟩
+    apply Finset.mem_filter.mpr
+    exact ⟨Finset.mem_univ v, hv', rfl⟩
+  · intro hv
+    obtain ⟨f, _, hf⟩ := Finset.mem_biUnion.mp hv
+    apply Finset.mem_filter.mpr
+    exact ⟨Finset.mem_univ v, (Finset.mem_filter.mp hf).2.1⟩
 
 theorem regionB_correctable {C : BinaryStabilizer n} (P : GeneratingPresentation C)
     (x : I → Fin n) (t : I → ℕ) (hG : P.graph.Connected)

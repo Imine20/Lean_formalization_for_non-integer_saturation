@@ -1,5 +1,7 @@
 import FractionalDimension.CarrierFineFibers
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 Concrete licensed coordinate traces for the original carrier graph.
 No alternate adjacency or metric is used. Indices of digits are zero based.
@@ -525,6 +527,8 @@ theorem orient_distance_le {H : Type*} {b : ℕ} (S : SubdivisionData)
       (cellGraph S.ratios encode).dist c d := by
   obtain ⟨p, hp⟩ := (cellGraph_preconnected S encode c d).exists_walk_length_eq_dist
   have hh := SimpleGraph.dist_le (p.map (orientHom S encode fx fy))
+  change (cellGraph S.ratios encode).dist (orientCell fx fy c) (orientCell fx fy d) ≤
+    (p.map (orientHom S encode fx fy)).length at hh
   simpa only [SimpleGraph.Walk.length_map, hp] using hh
 
 /-- Exact reflection invariance, not a quasi-isometric comparison. -/

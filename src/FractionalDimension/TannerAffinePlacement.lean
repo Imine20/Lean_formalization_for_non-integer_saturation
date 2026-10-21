@@ -1,6 +1,8 @@
 import FractionalDimension.CongruenceRouter
 import FractionalDimension.Subdivision
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The manuscript's four affine Tanner-square maps
 

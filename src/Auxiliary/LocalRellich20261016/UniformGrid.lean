@@ -16,8 +16,10 @@ def meshPoint (a b : ℝ) (n i : ℕ) : ℝ := a + (b-a)*(i:ℝ)/(n+1:ℕ)
 
 theorem meshPoint_mono {a b : ℝ} (hab : a ≤ b) (n : ℕ) : Monotone (meshPoint a b n) := by
   intro i j hij
-  exact add_le_add_left (div_le_div_of_nonneg_right
-    (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hij) (sub_nonneg.mpr hab)) (by positivity)) _
+  change a + (b-a)*(i:ℝ)/(n+1:ℕ) ≤ a + (b-a)*(j:ℝ)/(n+1:ℕ)
+  have hden : (0 : ℝ) ≤ ((n+1 : ℕ) : ℝ) := by positivity
+  exact add_le_add_right (div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hij) (sub_nonneg.mpr hab)) hden) a
 
 theorem meshPoint_step (a b : ℝ) (n i : ℕ) :
     meshPoint a b n (i+1) - meshPoint a b n i = (b-a)/(n+1:ℕ) := by

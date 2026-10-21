@@ -113,7 +113,10 @@ theorem high_degree_set_bound (a : I → G) (b : J → G) (la lb d : ℝ)
     have hc : (d^2 * s.card - 4 * (la * lb)^2 * t.card) * s.card ≤ 0 := by
       nlinarith [hsq']
     have : d^2 * s.card - 4 * (la * lb)^2 * t.card ≤ 0 :=
-      (mul_le_mul_right hspos).mp (by simpa using hc)
+      by
+        by_contra hpos
+        have hp := mul_pos (lt_of_not_ge hpos) hspos
+        linarith
     nlinarith
 end CayleyMixing
 end FractionalDimension.GKDistance

@@ -96,12 +96,12 @@ theorem minimumIndexedIntrinsicDimension_eq_finite (C : StabilizerFamily) :
     intro P
     have h := iInf_le (fun Q : IndexedPresentationFamily.{u} C =>
       AssouadDim C.n Q.graphs) (IndexedPresentationFamily.ofPresentationFamily.{u} P)
-    simpa only [IndexedPresentationFamily.lifted_graphs_eq] using h
+    simpa only [minimumIndexedIntrinsicDimension, IndexedPresentationFamily.lifted_graphs_eq] using h
   · apply le_iInf
     intro P
     have h := iInf_le (fun Q : PresentationFamily C =>
       AssouadDim C.n (presentationGraphs Q)) P.toPresentationFamily
-    simpa only [IndexedPresentationFamily.compressed_graphs_eq] using h
+    simpa only [minimumIntrinsicDimension, IndexedPresentationFamily.compressed_graphs_eq] using h
 
 /-- Every arbitrary indexed representation obeys the same dimension lower bound. -/
 theorem all_indexed_presentations_dimension_lower {C : StabilizerFamily} {beta : ℝ}

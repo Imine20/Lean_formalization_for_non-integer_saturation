@@ -1,4 +1,7 @@
 import FractionalDimension.WideMeanZero
+
+set_option backward.isDefEq.respectTransparency false
+
 namespace FractionalDimension.WideMeanZero
 open scoped BigOperators
 open WideReplacement WideCompression WideWordOccurrences CongruenceExpanders

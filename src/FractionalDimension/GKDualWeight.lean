@@ -36,7 +36,13 @@ theorem dual_pureZ_weight
   have hface : dualPauli a (0,faceVector w) =
       (faceVector (w ∘ (dualFace a).symm),0) := by
     have hh := dualPauli_face a 0 w
-    simpa [faceVector] using hh
+    have hzero : faceVector (0 : Face G I J → F2) = 0 := by
+      ext k
+      rfl
+    have hcomp : ((0 : Face G I J → F2) ∘ (dualFace a).symm) = 0 := by
+      funext f
+      rfl
+    simpa only [hzero, hcomp] using hh
   rw [hface] at hlog
   have hb := contradiction_pureX_weight (fun i => (a i)⁻¹) b p q
     (fun k i => r k (p i)) z (fun k i => u k (p i)) v

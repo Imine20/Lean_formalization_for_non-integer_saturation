@@ -1,5 +1,7 @@
 import CarrierUnitMesh.Refined
 
+set_option backward.isDefEq.respectTransparency false
+
 /-! Genuine fine-cell incidence and the coefficient-one metric projection.
 The quotient graph and original cell graph are the previously defined objects. -/
 namespace FractionalDimension.CarrierUnitMesh

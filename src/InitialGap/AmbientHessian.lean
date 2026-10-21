@@ -11,8 +11,11 @@ theorem ambient_hasDerivAt_x {f : ℝ × ℝ → ℝ}
     HasDerivAt (fun x => f (x, p.2)) (fderiv ℝ f p (1, 0)) p.1 := by
   have hd := (hf.contDiffAt (upperCoordinateDomain_isOpen.mem_nhds hp)).differentiableAt
     (by simp)
-  simpa using hd.hasFDerivAt.comp_hasDerivAt p.1
-    ((hasDerivAt_id p.1).prodMk (hasDerivAt_const p.1 p.2))
+  convert hd.hasFDerivAt.comp_hasDerivAt p.1
+    ((hasDerivAt_id p.1).prodMk (hasDerivAt_const p.1 p.2)) using 1 <;>
+    first
+    | rfl
+    | simp [Function.comp_def]
 
 theorem ambient_hasDerivAt_y {f : ℝ × ℝ → ℝ}
     (hf : ContDiffOn ℝ ∞ f upperCoordinateDomain) {p : ℝ × ℝ}
@@ -20,8 +23,11 @@ theorem ambient_hasDerivAt_y {f : ℝ × ℝ → ℝ}
     HasDerivAt (fun y => f (p.1, y)) (fderiv ℝ f p (0, 1)) p.2 := by
   have hd := (hf.contDiffAt (upperCoordinateDomain_isOpen.mem_nhds hp)).differentiableAt
     (by simp)
-  simpa using hd.hasFDerivAt.comp_hasDerivAt p.2
-    ((hasDerivAt_const p.2 p.1).prodMk (hasDerivAt_id p.2))
+  convert hd.hasFDerivAt.comp_hasDerivAt p.2
+    ((hasDerivAt_const p.2 p.1).prodMk (hasDerivAt_id p.2)) using 1 <;>
+    first
+    | rfl
+    | simp [Function.comp_def]
 
 theorem partialXX_eq_hessian {f : ℝ × ℝ → ℝ}
     (hf : ContDiffOn ℝ ∞ f upperCoordinateDomain) {p : ℝ × ℝ}

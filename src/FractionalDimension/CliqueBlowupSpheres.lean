@@ -20,12 +20,13 @@ def blowupGraph {C : Type*} (G : SimpleGraph C) (Q : C → Type*) :
     SimpleGraph (Σ c, Q c) where
   Adj u v := u ≠ v ∧ (u.1 = v.1 ∨ G.Adj u.1 v.1)
   symm := by
+    constructor
     intro u v h
     refine ⟨h.1.symm, ?_⟩
     rcases h.2 with heq | hadj
     · exact Or.inl heq.symm
     · exact Or.inr hadj.symm
-  loopless := by intro u h; exact h.1 rfl
+  loopless := by constructor; intro u h; exact h.1 rfl
 
 /-- Any choice of one point from each fiber gives an actual graph homomorphism. -/
 def sectionHom {C : Type*} (G : SimpleGraph C) (Q : C → Type*)
@@ -50,9 +51,11 @@ theorem exists_lift_walk {C : Type*} {G : SimpleGraph C} {Q : C → Type*}
   let chosen : ∀ c, Q c := Function.update (Function.update defaults c x) d y
   let f := sectionHom G Q chosen
   have hc : f c = (⟨c, x⟩ : Σ c, Q c) := by
-    simp [f, sectionHom, chosen, hne]
+    change (⟨c, chosen c⟩ : Σ c, Q c) = ⟨c, x⟩
+    simp [chosen, hne, Ne.symm hne]
   have hd : f d = (⟨d, y⟩ : Σ c, Q c) := by
-    simp [f, sectionHom, chosen]
+    change (⟨d, chosen d⟩ : Σ c, Q c) = ⟨d, y⟩
+    simp [chosen]
   refine ⟨(p.map f).copy hc hd, ?_⟩
   simp
 
@@ -295,7 +298,7 @@ theorem transfer_sphere_power_bounds {C : Type*} [Fintype C] {G : SimpleGraph C}
           (nu : ℝ) * (((sphere G u.1 1).card : ℝ) + 1) := by
         exact_mod_cast sphere_one_card_upper G Q u nu hnu
       have hbase : ((sphere G u.1 1).card : ℝ) ≤ upper := by simpa using hupper
-      have hstep := mul_le_mul_of_nonneg_left (add_le_add_right hbase 1)
+      have hstep := mul_le_mul_of_nonneg_left (add_le_add_left hbase 1)
         (show (0 : ℝ) ≤ nu by positivity)
       simpa using hmicro.trans hstep
     · have hrtwo : 2 ≤ r := by omega

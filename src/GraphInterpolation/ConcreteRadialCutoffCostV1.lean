@@ -43,7 +43,9 @@ theorem psiY_hasDerivAt (Y y : ℝ) :
       (deriv (fun t : ℝ => bu t) (y / Y)) (y / Y) := hd.differentiableAt.hasDerivAt
   have hinner : HasDerivAt (fun t : ℝ => t / Y) (1 / Y) y :=
     (hasDerivAt_id y).div_const Y
-  simpa only [psiY, Function.comp_def, div_eq_mul_inv, one_mul] using houter.comp y hinner
+  change HasDerivAt (fun t : ℝ => bu (t / Y))
+    (deriv (fun t : ℝ => bu t) (y / Y) / Y) y
+  simpa only [Function.comp_def, div_eq_mul_inv, one_mul] using houter.comp y hinner
 
 theorem psiY_deriv (Y y : ℝ) :
     deriv (psiY Y) y = deriv (fun t : ℝ => bu t) (y / Y) / Y :=

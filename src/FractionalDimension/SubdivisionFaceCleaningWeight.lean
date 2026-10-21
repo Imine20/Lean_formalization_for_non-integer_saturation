@@ -76,8 +76,10 @@ theorem grid_relative_weight_nonincrease {L : ℕ} (hodd : L % 2 = 1)
     _ ≤ weight (mask (fun q => ¬ StrictInterior q) w) + weight (interiorWord w) :=
       Nat.add_le_add_left (weight_cleaned_le_uniform hodd _ hw) _
     _ = weight w := by
-      have h := weight_mask_partition StrictInterior w
-      simpa only [mask, interiorWord, add_comm] using h
+      have h : weight (interiorWord w) +
+          weight (mask (fun q => ¬ StrictInterior q) w) = weight w :=
+        weight_mask_partition StrictInterior w
+      simpa only [add_comm] using h
 
 end FractionalDimension.Subdivision.FaceWeight
 

@@ -93,7 +93,8 @@ theorem native_uniform_sphere_constants (hell : 0 < ell) (haPos : 0 < alpha) :
     congrFun hrecipe m
   have h := balanced_actual_star_sphere_bounds (S m) ell (a m) (b m) invI invJ u v r z hA hB
     hell hlo horder hlodd hhodd ht0 ht1 haPos hgrowth m hSm hu hv hr hz i0 j0 q rad hrad
-  simpa only [cs,Cs,ν,physicalFiberBound,Nat.cast_mul,Nat.cast_ofNat] using h
+  set_option backward.isDefEq.respectTransparency false in
+    simpa only [ConcreteFamily.actualStarPresentation,cs,Cs,ν,physicalFiberBound,Nat.cast_mul,Nat.cast_ofNat] using h
 
 include ha
 

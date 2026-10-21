@@ -1,6 +1,8 @@
 import FractionalDimension.BalancedSuffixCounting
 import FractionalDimension.CarrierAhlfors
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Actual small-radius sphere bounds
 
@@ -65,7 +67,7 @@ theorem actual_sphere_one_nonempty {H : Type*} {b : ℕ}
   · let d : Cell H S.length := ⟨c.sheet, ⟨c.x.val+1, hx⟩, c.y⟩
     have hdist : (cellGraph S.ratios encode).dist c d = 1 := by
       apply monotone_licensed_distance encode c.sheet c.sheet c.x.val c.y.val 1 0
-        (by simpa using hx) c.y.isLt (by omega)
+        (by simpa only [SubdivisionData.length] using hx) c.y.isLt (by omega)
       intro i hi
       exact False.elim (hi rfl)
     exact ⟨d, hdist⟩
@@ -77,7 +79,10 @@ theorem actual_sphere_one_nonempty {H : Type*} {b : ℕ}
       have he : c.x.val-1+1 = c.x.val := by omega
       have hh := monotone_licensed_distance encode c.sheet c.sheet (c.x.val-1) c.y.val 1 0
         (by omega) c.y.isLt (by omega) (by intro i hi; exact False.elim (hi rfl))
-      simpa only [he, Nat.add_zero] using hh
+      have hc : (⟨c.sheet, c.x, c.y⟩ : Cell H S.length) = c := by
+        cases c
+        rfl
+      simpa only [d, he, Nat.add_zero, SubdivisionData.length, Fin.eta, hc] using hh
     exact ⟨d, by rw [SimpleGraph.dist_comm]; exact hdist⟩
 
 /-- Uniform actual sphere lower count at every radius up to half the side.

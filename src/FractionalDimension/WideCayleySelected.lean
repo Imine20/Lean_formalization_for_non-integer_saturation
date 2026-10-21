@@ -1,4 +1,7 @@
 import FractionalDimension.WideSelectedEndpoints
+
+set_option backward.isDefEq.respectTransparency false
+
 namespace FractionalDimension.WideWordOccurrences
 open scoped BigOperators
 open WideReplacement WideCompression CongruenceExpanders

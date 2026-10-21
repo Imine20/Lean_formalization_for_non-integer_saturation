@@ -31,7 +31,6 @@ theorem global_line_update_sum (c0 r0 : G → I → J → F2) (h : G)
     by_cases hg : g = h <;> simp [hg, Function.update]
   rw [he, Finset.sum_update_of_mem (Finset.mem_univ h)]
   have hs := Finset.sum_erase_add Finset.univ (fun g => nonzeroCols (c0 g) + nonzeroRows (r0 g)) (Finset.mem_univ h)
-  dsimp at hs
   simp only [Finset.sdiff_singleton_eq_erase]
   omega
 
