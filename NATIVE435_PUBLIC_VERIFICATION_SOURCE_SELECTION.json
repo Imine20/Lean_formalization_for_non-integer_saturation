@@ -59,8 +59,8 @@
       "sha256": "ff4d8cff39d4aeb25c01cc79b8f6d2ecd944c662c8509b67b11b04ea9998ae29"
     },
     ".github/workflows/source-integrity.yml": {
-      "bytes": 759,
-      "sha256": "f687d5e2cb7bd39bf3af7029712bfb111ee33bea3047cb2d4bd39b68442df40c"
+      "bytes": 758,
+      "sha256": "ee819e1dbfd2a5f300b931004c3c7458c77abeb5e249c254dcda038ae85df7a8"
     },
     "scripts/run_phase_v5.py": {
       "bytes": 15351,

@@ -8,8 +8,8 @@
     },
     {
       "path": ".github/workflows/source-integrity.yml",
-      "bytes": 759,
-      "sha256": "f687d5e2cb7bd39bf3af7029712bfb111ee33bea3047cb2d4bd39b68442df40c"
+      "bytes": 758,
+      "sha256": "ee819e1dbfd2a5f300b931004c3c7458c77abeb5e249c254dcda038ae85df7a8"
     },
     {
       "path": ".gitignore",
@@ -44,7 +44,7 @@
     {
       "path": "NATIVE435_PUBLIC_VERIFICATION_SOURCE_SELECTION.json",
       "bytes": 5693,
-      "sha256": "295c701e91c96da8ff8757538e351a15eed576fb072b093dd45fd8ef26844edb"
+      "sha256": "23e0778ab98667e20c5fef2758fd728006f91660dade4b311f9764eba81f4055"
     },
     {
       "path": "NATIVE435_REPRODUCTION.md",
