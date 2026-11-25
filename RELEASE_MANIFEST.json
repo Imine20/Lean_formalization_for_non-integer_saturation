@@ -17,6 +17,51 @@
       "sha256": "531c9820742f13e0fe83b273b90b70a572daf95bc7f21010304203e58ca7e020"
     },
     {
+      "path": "MANUSCRIPT_CORRESPONDENCE.md",
+      "bytes": 10430,
+      "sha256": "5ab37f7ea00f7a71384edebbf25997ac533e90e354fb31f653e03c83b04e4085"
+    },
+    {
+      "path": "capacity-no-gate/README.md",
+      "bytes": 2695,
+      "sha256": "ec6567d0d04a7229bb8d3f7e34a560c6dea6793cdee5d9ae3dcd91a0b2857a00"
+    },
+    {
+      "path": "capacity-no-gate/src/IntrinsicCapacity/CapacityMetric.lean",
+      "bytes": 7892,
+      "sha256": "fbd147a1656d1341359af2c059896463719014ed5482dcfd3fef55767f5b40f6"
+    },
+    {
+      "path": "capacity-no-gate/src/IntrinsicCapacity/CapacityNoGate.lean",
+      "bytes": 4829,
+      "sha256": "032afeb979ae09a76cf5eca278a91ed485fa2951e32c26ff7b5b794d13ef8217"
+    },
+    {
+      "path": "capacity-no-gate/src/IntrinsicCapacity/CapacityNoGateExample.lean",
+      "bytes": 3032,
+      "sha256": "fa746e8b5cb5995a3ef716362406d25a54df468e93c5e6f3bc626a43309be62e"
+    },
+    {
+      "path": "capacity-no-gate/src/IntrinsicCapacity/CapacityWeakCut.lean",
+      "bytes": 6856,
+      "sha256": "9b726606804154d968de863150585431e93b50a9542db44e6f6ebe0eaf12d526"
+    },
+    {
+      "path": "capacity-no-gate/src/IntrinsicCapacity/CapacityWeakRate.lean",
+      "bytes": 8042,
+      "sha256": "df2e3efd8a4e8046f3e8dbae43ac2c646d9ef7e57953bcbf9d8256d4953ba790"
+    },
+    {
+      "path": "capacity-no-gate/src/IntrinsicCapacity/CapacityWeakSeparator.lean",
+      "bytes": 11569,
+      "sha256": "0c5b4ace432ef850569189a5453f5570c36f388e038e18e8644d7722ee2f68be"
+    },
+    {
+      "path": "capacity-no-gate/verify.sh",
+      "bytes": 1079,
+      "sha256": "ad5e6796b1dd3567e6770dc2c1096c9233b80ee280487276206eaf170bfae50a"
+    },
+    {
       "path": "dependency-lock.json",
       "bytes": 3046,
       "sha256": "0260db7f2c0f7a55d7322dcf958831028f214b41fa00bc724d74f9ddaf655330"
